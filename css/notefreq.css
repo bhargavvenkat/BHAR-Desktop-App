@@ -1,0 +1,583 @@
+/*
+ * Styles for the Note Frequency Chart page (pages/notefreq.html)
+ */
+
+/* ==========================================================================
+   HEADER OVERRIDES - Fix fixed header conflict with sticky table
+   ========================================================================== */
+/* Override dashboard.css fixed header to be relative for this page */
+.main-header {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    z-index: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1rem !important;
+    padding: 1.5rem clamp(1rem, 3.5vw, 3rem) !important;
+    margin: 0 0 2rem !important;
+    background: #161B22 !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Center the header title */
+.header-title {
+    position: static !important;
+    transform: none !important;
+    text-align: center !important;
+}
+
+.header-title h1 {
+    font-family: var(--font-heading) !important;
+    font-weight: 600 !important;
+    font-size: clamp(1.5rem, 4vw, 2.2rem) !important;
+    letter-spacing: 0.15em !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    background: linear-gradient(90deg, #E94B3C, #F9D423) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-fill-color: transparent !important;
+    text-indent: 0.15em !important;
+}
+
+.header-title p {
+    margin: 0.5rem 0 0 !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.2em !important;
+    text-transform: uppercase !important;
+    color: var(--text-muted) !important;
+}
+
+/* Hide hamburger menu and nav from dashboard.css on this page */
+.main-header .hamburger-menu-btn,
+.main-header .header-nav,
+.main-header .btn-secondary {
+    display: none !important;
+}
+
+/* Light mode header override */
+body.light-mode .main-header {
+    background: rgba(255, 255, 255, 0.65) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-mode .main-header .header-title h1 {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    text-fill-color: initial !important;
+    color: var(--title-color) !important;
+    position: relative !important;
+    display: inline-block !important;
+    padding-bottom: 0.5rem !important;
+}
+
+body.light-mode .main-header .header-title h1::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 3px !important;
+    border-radius: 2px !important;
+    background: linear-gradient(90deg, #E94B3C, #F9D423) !important;
+    animation: underline-grow 0.6s 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+}
+
+body.light-mode .main-header .header-title p {
+    color: var(--text-muted) !important;
+}
+
+/* ==========================================================================
+   MAIN CONTENT SPACING
+   ========================================================================== */
+/* Add top padding to main content since header is no longer fixed */
+.dashboard {
+    padding-top: 1rem !important;
+}
+
+/* ==========================================================================
+   CARD STYLING & AESTHETICS (UI Refresh)
+   ========================================================================== */
+.card {
+    animation: fadeSlideUp 0.8s ease-out both;
+    background: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #E94B3C, #F9D423);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: 0;
+    opacity: 0;
+    background-size: 200% 200%;
+    background-position: 150% 150%;
+    transition: opacity 0.3s ease, background-position 0.6s ease-out;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -15px rgba(249, 212, 35, 0.25);
+    border-color: rgba(249, 212, 35, 0.3);
+}
+
+.card:hover::before {
+    opacity: 1;
+    background-position: 50% 50%;
+}
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered animation for card children */
+.note-chart-card h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    color: var(--title-color);
+    margin: 0 0 0.5rem;
+    opacity: 0;
+    animation: textSlideUp 0.6s 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.note-chart-card .hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0 0 1.5rem;
+    opacity: 0;
+    animation: textSlideUp 0.6s 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes textSlideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   NOTE CHART CARD SPECIFIC STYLES
+   ========================================================================== */
+.note-chart-card {
+    max-width: 1400px;
+    margin: 0 auto 2rem;
+}
+
+.note-chart-card td,
+.note-chart-card th {
+    color: #E5E7EB;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.note-chart-card thead th {
+    color: #F9D423;
+    border-bottom: 2px solid #E94B3C;
+}
+
+.note-chart-card th[scope="row"] {
+    color: #F9D423;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   TABLE & INTERACTIVITY STYLES (UI Refresh)
+   ========================================================================== */
+.table-container {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 70vh;
+    position: relative;
+    z-index: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.table-container::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: rgba(249, 212, 35, 0.3);
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(249, 212, 35, 0.5);
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    min-width: 800px;
+}
+
+th, td {
+    padding: 0.875rem 1.125rem;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Column alignment */
+thead th:first-child,
+tbody th {
+    text-align: center;
+    min-width: 80px;
+}
+
+thead th:not(:first-child),
+tbody td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Sticky header styles - now work correctly with relative header */
+thead th {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background-color: #161B22;
+    border-bottom: 2px solid #E94B3C;
+}
+
+/* Sticky first column (Note names) */
+tbody th {
+    font-weight: 600;
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    border-right: 2px solid var(--border-color);
+    /* Thickened opaque background to prevent bleed-through on horizontal scroll */
+    background-color: #0D1117;
+    background-image: linear-gradient(to right, #0D1117 95%, rgba(13, 17, 23, 0));
+    text-align: center;
+    /* Subtle shadow to create visual separation from scrolling content */
+    box-shadow: 4px 0 8px -4px rgba(0, 0, 0, 0.5);
+}
+
+/* Top-left corner cell - highest z-index */
+thead th:first-child {
+    z-index: 5;
+    border-right: 2px solid var(--border-color);
+    background-color: #0D1117;
+    box-shadow: 4px 0 8px -4px rgba(0, 0, 0, 0.5);
+}
+
+/* Row hover - only highlight data cells */
+tbody tr:hover td {
+    background-color: rgba(249, 212, 35, 0.04);
+}
+
+tbody tr:hover th[scope="row"] {
+    background-color: rgba(249, 212, 35, 0.06);
+    color: #F9D423;
+}
+
+/* Alternating row tint for readability */
+tbody tr:nth-child(even) td {
+    background-color: rgba(255, 255, 255, 0.015);
+}
+
+tbody tr:nth-child(even) th[scope="row"] {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+tbody tr:last-child td,
+tbody tr:last-child th {
+    border-bottom: none;
+}
+
+/* Focus styles for keyboard navigation */
+tbody td:focus-visible,
+tbody th:focus-visible {
+    outline: 2px solid #F9D423;
+    outline-offset: -2px;
+    z-index: 6;
+    background-color: rgba(249, 212, 35, 0.1);
+}
+
+/* ==========================================================================
+   SOUND PLAYING VISUAL FEEDBACK (Enhanced)
+   ========================================================================== */
+.note-chart-card .playing {
+    background-color: rgba(249, 212, 35, 0.18) !important;
+    color: #F9D423 !important;
+    animation: pulseGlow 1.5s infinite ease-in-out;
+    box-shadow: inset 3px 0 0 #F9D423;
+    position: relative;
+    z-index: 2;
+}
+
+.note-chart-card .playing::after {
+    content: '♪';
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85em;
+    opacity: 0.8;
+    animation: noteFloat 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: inset 3px 0 0 #F9D423, 0 0 0 rgba(249, 212, 35, 0);
+    }
+    50% {
+        box-shadow: inset 3px 0 0 #F9D423, 0 0 20px rgba(249, 212, 35, 0.4);
+    }
+    100% {
+        box-shadow: inset 3px 0 0 #F9D423, 0 0 0 rgba(249, 212, 35, 0);
+    }
+}
+
+@keyframes noteFloat {
+    0%, 100% { transform: translateY(-50%) translateX(0); opacity: 0.6; }
+    50% { transform: translateY(-50%) translateX(4px); opacity: 1; }
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 768px) {
+    .main-header {
+        padding: 1.25rem 1rem !important;
+        margin: 0 0 1.5rem !important;
+        border-radius: 10px !important;
+    }
+
+    .main-header .header-title h1 {
+        font-size: 1.4rem !important;
+        letter-spacing: 0.1em !important;
+    }
+
+    .main-header .header-title p {
+        font-size: 0.6rem !important;
+    }
+
+    .card {
+        padding: 1.25rem;
+        border-radius: 10px;
+    }
+
+    .note-chart-card h2 {
+        font-size: 1.15rem;
+    }
+
+    .note-chart-card .hint {
+        font-size: 0.8rem;
+    }
+
+    .table-container {
+        border-radius: 8px;
+        max-height: 65vh;
+    }
+
+    table {
+        font-size: 0.8rem;
+        min-width: 700px;
+    }
+
+    th, td {
+        padding: 0.7rem 0.875rem;
+    }
+
+    thead th {
+        font-size: 0.62rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0 1rem;
+    }
+
+    .dashboard {
+        padding-top: 0.5rem !important;
+    }
+
+    .main-header {
+        padding: 1rem 0.75rem !important;
+    }
+
+    .main-header .header-title h1 {
+        font-size: 1.2rem !important;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    th, td {
+        padding: 0.6rem 0.7rem;
+    }
+}
+
+/* ==========================================================================
+   LIGHT MODE OVERRIDES FOR TABLE
+   ========================================================================== */
+body.light-mode .table-container {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .table-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .table-container::-webkit-scrollbar-thumb {
+    background: rgba(233, 75, 60, 0.3);
+}
+
+body.light-mode .table-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(233, 75, 60, 0.5);
+}
+
+body.light-mode th,
+body.light-mode td {
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+    color: #1F2937;
+}
+
+body.light-mode thead th {
+    background-color: #fff;
+    border-bottom-color: #E94B3C;
+    color: #E94B3C;
+}
+
+body.light-mode tbody th {
+    background-color: #fff;
+    background-image: linear-gradient(to right, #fff 95%, rgba(255, 255, 255, 0));
+    border-right: 2px solid rgba(0, 0, 0, 0.08);
+    color: #E94B3C;
+    box-shadow: 4px 0 8px -4px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode thead th:first-child {
+    border-right: 2px solid rgba(0, 0, 0, 0.08);
+    background-color: #fff;
+    box-shadow: 4px 0 8px -4px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode tbody tr:nth-child(even) td {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+body.light-mode tbody tr:nth-child(even) th[scope="row"] {
+    background-color: rgba(0, 0, 0, 0.025);
+}
+
+body.light-mode tbody tr:hover td {
+    background-color: rgba(233, 75, 60, 0.04);
+}
+
+body.light-mode tbody tr:hover th[scope="row"] {
+    background-color: rgba(233, 75, 60, 0.06);
+}
+
+body.light-mode .note-chart-card .playing {
+    background-color: rgba(233, 75, 60, 0.15) !important;
+    color: #E94B3C !important;
+    box-shadow: inset 3px 0 0 #E94B3C;
+}
+
+body.light-mode .note-chart-card .playing::after {
+    color: #E94B3C;
+}
+
+body.light-mode tbody td:focus-visible,
+body.light-mode tbody th:focus-visible {
+    outline-color: #E94B3C;
+    background-color: rgba(233, 75, 60, 0.1);
+}
+
+body.light-mode .card:hover {
+    box-shadow: 0 20px 40px -15px rgba(233, 75, 60, 0.2);
+    border-color: rgba(233, 75, 60, 0.3);
+}
+
+body.light-mode .card::before {
+    background: linear-gradient(135deg, #E94B3C, #F9D423);
+}
+
+body.light-mode .card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .note-chart-card h2,
+    .note-chart-card .hint,
+    .main-header .header-title h1,
+    .main-header .header-title p {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    .note-chart-card .playing {
+        animation: none;
+    }
+
+    .note-chart-card .playing::after {
+        animation: none;
+    }
+
+    th, td,
+    .card::before {
+        transition: none;
+    }
+}

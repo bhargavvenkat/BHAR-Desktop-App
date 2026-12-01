@@ -1,0 +1,611 @@
+/* --- Global Variables & Theme Setup --- */
+:root {
+    --bg-color: #0B0E14;
+    --card-bg-color: #131822;
+    --surface-elevated: #1C2333;
+    --border-color: #2A3241;
+    --text-color: #F0F4F8;
+    --text-muted: #94A3B8;
+    --accent-primary: #F97316;   /* Warm Saffron Orange */
+    --accent-secondary: #FACC15; /* Gold */
+    --accent-glow: rgba(249, 115, 22, 0.18);
+
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-tamil: 'Noto Sans Tamil', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-primary);
+    margin: 0;
+    padding: 2rem 1.25rem 4rem 1.25rem;
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Top Navigation & Controls Bar --- */
+.top-nav-bar {
+    max-width: 1200px;
+    margin: 0 auto 2rem auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    background: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    transform: translateX(-2px);
+}
+
+.controls-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* --- Segmented Language Toggle --- */
+.lang-toggle {
+    display: inline-flex;
+    background: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 4px;
+    position: relative;
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-primary), var(--font-tamil);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.lang-btn.active {
+    background: linear-gradient(135deg, var(--accent-primary), #EA580C);
+    color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(249, 115, 22, 0.35);
+}
+
+.lang-btn:not(.active):hover {
+    color: var(--text-color);
+}
+
+/* --- Theme Toggle Button --- */
+#theme-toggle {
+    background: var(--card-bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#theme-toggle:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+/* --- Page Header & Raga Metadata --- */
+.page-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 3rem auto;
+}
+
+.page-header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.4rem 0;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.page-header h2 {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin: 0 0 1.25rem 0;
+    font-weight: 500;
+}
+
+.raga-tala-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.badge-pill {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    font-family: var(--font-primary), var(--font-tamil);
+}
+
+.badge-pill strong {
+    color: var(--accent-primary);
+}
+
+.page-header .intro-text {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* --- Hub Selection Cards (Bala Padam - 1) --- */
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.75rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hub-card {
+    background: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.hub-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-primary);
+    box-shadow: 0 14px 35px -10px var(--accent-glow);
+}
+
+.hub-card-tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-primary);
+    background: rgba(249, 115, 22, 0.12);
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.hub-card h3 {
+    font-size: 1.65rem;
+    margin: 0 0 0.25rem 0;
+    color: var(--text-color);
+}
+
+.hub-card .tamil-subtitle {
+    font-family: var(--font-tamil);
+    font-size: 1.05rem;
+    color: var(--accent-secondary);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.hub-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0 0 1.5rem 0;
+}
+
+.hub-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+}
+
+/* --- Lesson Cards Grid --- */
+.sarali-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sarali-card {
+    background: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.6rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    animation: card-fade-in 0.4s ease forwards;
+}
+
+.sarali-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(249, 115, 22, 0.5);
+    box-shadow: 0 12px 30px -10px var(--accent-glow);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h2 {
+    color: var(--accent-primary);
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: var(--font-primary), var(--font-tamil);
+}
+
+.lesson-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: var(--surface-elevated);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+/* --- Swara Notation Blocks --- */
+.notation-block {
+    margin-bottom: 1rem;
+}
+
+.notation-block:last-child {
+    margin-bottom: 0;
+}
+
+.pattern-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.45rem;
+    font-family: var(--font-primary), var(--font-tamil);
+}
+
+.swara-lines {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    font-family: var(--font-mono), var(--font-tamil);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--text-color);
+    letter-spacing: 0.03em;
+}
+
+/* Each notation line wraps only between tala segments */
+.swara-line {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.6em;
+}
+
+.swara-line + .swara-line {
+    margin-top: 0.35rem;
+}
+
+.anga {
+    white-space: nowrap;
+}
+
+/* Tamil: use the Tamil font directly, with tighter, cleaner spacing */
+body[data-current-lang="ta"] .swara-lines {
+    font-family: var(--font-tamil);
+    font-size: 1rem;
+    line-height: 1.9;
+    letter-spacing: 0;
+    word-spacing: 0.15em;
+}
+
+/* Highlight Tala Anga bars (| and ||) */
+.tala-bar {
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+/* --- Light Mode Overrides --- */
+body.light-mode {
+    --bg-color: #F4F6F9;
+    --card-bg-color: #FFFFFF;
+    --surface-elevated: #F8FAFC;
+    --border-color: #E2E8F0;
+    --text-color: #0F172A;
+    --text-muted: #475569;
+    --accent-primary: #EA580C;
+    --accent-secondary: #D97706;
+    --accent-glow: rgba(234, 88, 12, 0.12);
+}
+
+body.light-mode .hub-card .tamil-subtitle {
+    color: #B45309;
+}
+
+@keyframes card-fade-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .sarali-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    .swara-lines {
+        font-size: 0.92rem;
+        padding: 0.75rem 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body[data-current-lang="ta"] .swara-lines {
+        font-size: 0.92rem;
+        padding: 0.75rem 0.8rem;
+    }
+}
+
+/* --- Alankaram: tala title & meta chips --- */
+.tala-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0 0 0.6rem 0;
+    font-family: var(--font-primary), var(--font-tamil);
+}
+
+.tala-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.meta-chip {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-family: var(--font-primary), var(--font-tamil);
+}
+
+.meta-chip strong {
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+.meta-chip .mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+}
+/* --- Progress & Gamification --- */
+.progress-wrap {
+    max-width: 560px;
+    margin: 1.5rem auto 0 auto;
+    text-align: left;
+}
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+    gap: 0.5rem;
+}
+.progress-hint {
+    font-size: 0.78rem;
+    opacity: 0.7;
+}
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* --- Card completion state --- */
+.sarali-card.is-completed {
+    border-color: rgba(34, 197, 94, 0.45);
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.15) inset;
+}
+.sarali-card.is-completed .card-header h2::after {
+    content: '  ✓';
+    color: #22C55E;
+    font-size: 0.9em;
+}
+.card-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.complete-toggle {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+.complete-toggle:hover {
+    border-color: #22C55E;
+    color: #22C55E;
+}
+.sarali-card.is-completed .complete-toggle {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: #22C55E;
+    color: #22C55E;
+}
+
+/* --- Transport controls --- */
+.card-transport {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.play-btn {
+    background: linear-gradient(135deg, var(--accent-primary), #EA580C);
+    color: #fff;
+    border: none;
+    padding: 0.45rem 0.95rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 10px var(--accent-glow);
+}
+.play-btn:hover { transform: translateY(-1px); }
+.stop-btn {
+    background: var(--surface-elevated);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.stop-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+.speed-group {
+    display: inline-flex;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+}
+.speed-pill {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.speed-pill.active {
+    background: var(--accent-primary);
+    color: #fff;
+}
+.speed-pill:not(.active):hover { color: var(--text-color); }
+.progress-text {
+    margin-left: auto;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+/* --- Note highlight during playback --- */
+.anga.is-playing {
+    background: var(--accent-glow);
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4) inset;
+    transition: background 0.12s ease;
+}
+.swara-line { position: relative; }
+
+/* --- Card entrance stagger --- */
+.sarali-card { opacity: 0; animation: card-fade-in 0.45s ease forwards; }
+.sarali-grid .sarali-card:nth-child(1) { animation-delay: 0.02s; }
+.sarali-grid .sarali-card:nth-child(2) { animation-delay: 0.06s; }
+.sarali-grid .sarali-card:nth-child(3) { animation-delay: 0.10s; }
+.sarali-grid .sarali-card:nth-child(4) { animation-delay: 0.14s; }
+
+/* --- Light mode tweaks for new elements --- */
+body.light-mode .progress-bar-fill { box-shadow: none; }
+body.light-mode .anga.is-playing { background: rgba(234, 88, 12, 0.12); }
+
+@media (max-width: 768px) {
+    .card-transport { gap: 0.4rem; }
+    .progress-text { margin-left: 0; width: 100%; text-align: right; }
+}
+
