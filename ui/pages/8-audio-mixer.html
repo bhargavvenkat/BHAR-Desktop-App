@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BHAR 8-Track Mixer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="../fonts/google/aa5ecc9daa90530a7923fde60a7faa46.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/8-audio-mixer.css">
+<script src="../vendor/gsap.min.js"></script>
+</head>
+<body>
+<div class="ambient-bg">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+</div>
+
+<div class="app-shell" id="appShell">
+  <!-- TRANSPORT -->
+  <header class="transport-bar glass-panel" id="transportBar">
+    <div class="transport-left">
+      <div class="brand">
+        <div class="brand-mark">◈</div>
+        <div>
+          <div class="brand-name">BHAR 8-TRACK Mixer</div>
+          <div class="brand-sub">8-TRACK Mixer</div>
+        </div>
+      </div>
+
+      <div class="transport-controls">
+        <button class="t-btn" id="btnReturn" title="Return to Zero (Enter)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6L6 12l12 6z"/><rect x="4" y="6" width="2" height="12" rx="1"/></svg></button>
+        <button class="t-btn" id="btnRewind" title="Rewind 4 bars (Shift+←)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 19l-7-7 7-7"/><path d="M21 19l-7-7 7-7"/></svg></button>
+        <button class="t-btn play-main" id="btnPlay" title="Play / Pause (Space)"><svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7z"/></svg><svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+        <button class="t-btn" id="btnStop" title="Stop (Esc)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+      </div>
+
+      <div class="transport-toggles">
+        <button class="toggle-chip" id="btnLoop" title="Cycle / Loop (C)"><span class="chip-icon">⟲</span> LOOP</button>
+        <button class="toggle-chip" id="btnClick" title="Metronome (K)"><span class="chip-icon">♩</span> CLICK</button>
+        <button class="toggle-chip active" id="btnSnap" title="Snap to Grid (S)">⊞ SNAP</button>
+      </div>
+    </div>
+
+    <div class="transport-center">
+      <div class="lcd-display">
+        <div class="lcd-top">
+          <div class="lcd-block">
+            <div class="lcd-label">BAR</div>
+            <div class="lcd-value mono" id="lcdBars">001</div>
+          </div>
+          <div class="lcd-divider"></div>
+          <div class="lcd-block">
+            <div class="lcd-label">TIME</div>
+            <div class="lcd-value mono" id="lcdTime">00:00.000</div>
+          </div>
+          <div class="lcd-divider"></div>
+          <div class="lcd-block editable">
+            <div class="lcd-label">BPM</div>
+            <div class="lcd-value mono bpm-val"><input id="bpmInput" type="number" value="120" min="40" max="240"></div>
+          </div>
+          <div class="lcd-divider"></div>
+          <div class="lcd-block">
+            <div class="lcd-label">SIGNATURE</div>
+            <select id="timeSig" class="lcd-select mono">
+              <option>4/4</option><option>3/4</option><option>6/8</option><option>5/4</option><option>7/8</option>
+            </select>
+          </div>
+        </div>
+        <div class="lcd-bottom">
+          <div class="lcd-pos"><span class="pos-dot"></span><span id="lcdPosInfo">Bar 1 • Free • 120 BPM</span></div>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="transport-right">
+      <div class="master-meter-wrap">
+        <div class="meter-labels"><span>L</span><span>R</span></div>
+        <canvas id="masterMeter" width="28" height="46"></canvas>
+        <div class="meter-db mono" id="masterDb">-∞ dB</div>
+      </div>
+      <div class="vol-group">
+        <div class="vol-label">STEREO OUT</div>
+        <input type="range" id="masterVol" min="0" max="1.2" step="0.01" value="0.85">
+        <div class="vol-read mono" id="masterVolRead">-1.4 dB</div>
+      </div>
+      <div class="header-actions">
+        <button class="ghost-btn" id="btnUndo" title="Undo (⌘Z)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a4 4 0 110 8H11"/></svg></button>
+        <button class="ghost-btn" id="btnRedo" title="Redo (⇧⌘Z)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a4 4 0 100 8h3"/></svg></button>
+        <button class="ghost-btn" id="btnSave"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save</button>
+        <button class="ghost-btn" id="btnLoad">Load</button>
+        <button class="primary-btn" id="btnBounce"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> BOUNCE</button>
+        <button class="ghost-btn" id="btnShortcuts" title="Shortcuts (?)">?</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ARRANGE -->
+  <div class="main-layout">
+    <div class="arrange-shell glass-panel" id="arrangeShell">
+      <div class="ruler-toolbar">
+        <div class="ruler-left">
+          <button class="mini-btn accent" id="btnAddMarker">+ Marker</button>
+          <div class="tool-sep"></div>
+          <div class="edit-actions">
+            <button class="icon-btn sm" id="btnSplit" title="Split at Playhead (⌘J)">✂︎</button>
+            <button class="icon-btn sm" id="btnDup" title="Duplicate (⌘D)">⧉</button>
+            <button class="icon-btn sm danger" id="btnDelRegion" title="Delete (⌫)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+          </div>
+          <div class="zoom-group">
+            <span class="mono label-muted">ZOOM</span>
+            <button class="zoom-btn" id="zoomOutH">−</button>
+            <div class="zoom-track"><div class="zoom-fill" id="zoomFill" style="width:45%"></div></div>
+            <button class="zoom-btn" id="zoomInH">+</button>
+          </div>
+        </div>
+        <div class="ruler-right">
+          <div class="selection-hint mono" id="selHint">No selection • Drag to move • ⌫ to delete</div>
+          <div class="grid-mode mono" id="gridMode">GRID: 1/4</div>
+          <select id="gridSelect" class="mini-select">
+            <option value="0.25">1/16</option><option value="0.5">1/8</option><option value="1" selected>1/4</option><option value="2">1/2</option><option value="4">1 Bar</option><option value="0">Free</option>
+          </select>
+          <div class="loop-display mono" id="loopDisplay" style="display:none">LOOP 1.1 → 5.1</div>
+        </div>
+      </div>
+
+      <div class="marker-track" id="markerTrack">
+        <div class="marker-track-label"><span class="dot"></span> MARKERS</div>
+        <div class="marker-lane" id="markerLane"><div class="marker-ruler" id="markerRuler"></div></div>
+      </div>
+
+      <div class="timeline-ruler-wrap" id="timelineWrap">
+        <div class="track-header-placeholder"><span>TRACKS</span><span class="count mono" id="trackCountBadge">1/8</span></div>
+        <div class="ruler-scroll" id="rulerScroll">
+          <canvas id="rulerCanvas" height="38"></canvas>
+          <div class="playhead" id="playhead"><div class="playhead-line"></div><div class="playhead-head">▼</div><div class="playhead-knob"></div></div>
+          <div class="loop-region" id="loopRegion" style="display:none"><div class="loop-handle left"></div><div class="loop-bar" title="Drag to move loop"></div><div class="loop-handle right"></div></div>
+        </div>
+      </div>
+
+      <div class="tracks-container" id="tracksContainer"></div>
+
+      <div class="add-track-bar">
+        <button class="add-track-btn" id="btnAddTrack"><span>+</span> Add Track <span class="mono count" id="trackCountLabel">1 / 8</span></button>
+        <div class="bottom-meta mono">
+          <span id="playheadMeta">0.00s • 1.1.000</span>
+          <span class="sep">•</span>
+          <span>Select a region and press <kbd>Delete</kbd> to remove • <kbd>⌘ D</kbd> duplicate • <kbd>⌘ J</kbd> split • Arrow keys nudge</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLUGIN MODAL -->
+<div class="modal-overlay" id="modalOverlay" style="display:none">
+  <div class="plugin-modal glass-panel" id="pluginModal">
+    <div class="plugin-header">
+      <div class="plugin-title-wrap">
+        <div class="plugin-icon" id="pluginIcon">◈</div>
+        <div>
+          <div class="plugin-title" id="pluginTitle">Parametric EQ</div>
+          <div class="plugin-sub mono" id="pluginSub">Track 1 • 4-Band</div>
+        </div>
+      </div>
+      <div class="plugin-header-actions">
+        <button class="power-btn on" id="pluginPower" title="Enable / bypass effect">⏻</button>
+        <select id="pluginPresetSelect" class="mini-select"></select>
+        <button class="icon-btn" id="btnCloseModal">✕</button>
+      </div>
+    </div>
+    <div class="plugin-body" id="pluginBody"></div>
+  </div>
+</div>
+
+<!-- SHORTCUTS -->
+<div class="modal-overlay" id="shortcutsOverlay" style="display:none">
+  <div class="shortcuts-panel glass-panel">
+    <div class="shortcuts-head"><h3>Keyboard Shortcuts</h3><button class="icon-btn" id="btnCloseShortcuts">✕</button></div>
+    <div class="shortcuts-grid mono">
+      <div><span>Space</span> Play / Pause</div>
+      <div><span>Esc</span> Stop</div>
+      <div><span>Delete / ⌫</span> Delete selected region</div>
+      <div><span>⌘ D</span> Duplicate region</div>
+      <div><span>⌘ J</span> Split at playhead</div>
+      <div><span>← →</span> Nudge region (grid)</div>
+      <div><span>↑ ↓</span> Move to prev/next track</div>
+      <div><span>⌘ Z</span> Undo</div>
+      <div><span>⇧ ⌘ Z</span> Redo</div>
+      <div><span>S</span> Toggle Snap</div>
+      <div><span>K</span> Click / Metronome</div>
+      <div><span>C</span> Loop</div>
+      <div><span>Drag</span> Move region</div>
+      <div><span>Alt + drag</span> Copy</div>
+      <div><span>Double-click ruler</span> Add marker</div>
+      <div><span>Alt-click marker</span> Set loop</div>
+      <div><span>Shift + drag ruler</span> Draw loop</div>
+      <div><span>Shift-click FX</span> Bypass effect</div>
+      <div><span>Pinch / ⌃ scroll</span> Zoom timeline</div>
+    </div>
+  </div>
+</div>
+
+<div class="ctx-menu glass-panel" id="ctxMenu" style="display:none"></div>
+<div class="toast-stack" id="toastStack"></div>
+
+<input type="file" id="fileInput" accept=".wav,.mp3,.ogg,.flac,.m4a,audio/*" hidden multiple>
+<input type="file" id="sessionInput" accept=".json" hidden>
+
+<script type="module" src="../js/8-audio-mixer.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5f762730aea7fdd',t:'MTc5NTUxMjUxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5f762730aea7fdd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

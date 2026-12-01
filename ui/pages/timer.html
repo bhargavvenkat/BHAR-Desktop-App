@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pomodoro Timer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="../fonts/google/e5749f35af26f9f616d74b402a20bc2d.css" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/timer.css">
+
+    <!-- Data Analytics -->
+    </head>
+<body>
+    <div class="background-aurora"></div>
+    <main class="dashboard">
+        <div class="timer-page-wrapper">
+            <header class="main-header">
+                 <h1 data-tooltip-trigger="pomodoro-benefits">Pomodoro Timer</h1>
+                 <p>A focus tool with an integrated metronome for rhythmic work sessions.</p>
+            </header>
+
+            <div id="timer-app-container">
+                <div class="timer-display-wrapper">
+                    <h2 id="time-display" class="time-display">25:00</h2>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="start-btn" class="control-btn">Start</button>
+                    <button id="pause-btn" class="control-btn">Pause</button>
+                    <button id="reset-btn" class="control-btn">Reset</button>
+                </div>
+
+                <div class="metronome-section">
+                    <div class="metronome-toggle-wrapper">
+                        <input type="checkbox" id="metronome-toggle">
+                        <label for="metronome-toggle">Enable Metronome</label>
+                    </div>
+                    <div id="metronome-controls" class="metronome-controls-wrapper">
+                        <div class="bpm-slider-container">
+                            <label for="bpm-slider">Tempo:</label>
+                            <input type="range" id="bpm-slider" min="40" max="200" step="1" value="60">
+                            <span id="bpm-display" class="bpm-display">60 BPM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="main-footer">
+                <a href="dashboard.html" class="back-link">Back to Dashboard</a>
+            </footer>
+        </div>
+    </main>
+
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <!-- App Config (must load before firebase-init) -->
+    <script src="../js/config.js"></script>
+    <script src="../js/firebase-shim.js"></script>
+    <script src="../js/timer.js"></script>
+</body>
+</html>

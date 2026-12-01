@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bala Padam - 1 | Carnatic Music</title>
+    <link rel="stylesheet" href="../css/bala-padam-1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="../fonts/google/f0c018cbd4f039778cc2efdb3f69d3e4.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="top-nav-bar">
+        <a href="dashboard.html" class="back-link">‹ Dashboard</a>
+        <div class="controls-group">
+            <div class="lang-toggle" role="group" aria-label="Language Switch">
+                <button class="lang-btn active" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="ta">தமிழ்</button>
+            </div>
+            <button id="theme-toggle" aria-label="Toggle light and dark theme">☀ / ☾</button>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1 id="hub-title">Bala Padam - 1</h1>
+        <h2 id="hub-subtitle">Foundational Carnatic Music Curriculum</h2>
+        <div class="raga-tala-badges">
+            <span class="badge-pill"><strong>Rāgā:</strong> Māyā Mālava Goul̲a</span>
+            <span class="badge-pill"><strong>Tālā:</strong> Ādi (8 Beats)</span>
+        </div>
+        <p class="intro-text" id="hub-intro">
+            Select a lesson module below to begin practicing swara alignment, rhythmic stability, and finger technique.
+        </p>
+    </header>
+
+    <main>
+        <div class="hub-grid">
+            <!-- Sarali Varisai Container -->
+            <a href="sarali.html" class="hub-card">
+                <div>
+                    <span class="hub-card-tag">Module 01</span>
+                    <h3>Sarali Varisai</h3>
+                    <span class="tamil-subtitle">சரளி வரிசை</span>
+                    <p id="sarali-card-desc">
+                        14 foundational exercises introducing single-note sequences, octave transitions, and rhythmic phrasing across Sthayis.
+                    </p>
+                </div>
+                <div class="hub-card-footer">
+                    <span>14 Exercises</span>
+                    <span>Start Practice ›</span>
+                </div>
+            </a>
+
+            <!-- Jantai Varisai Container -->
+            <a href="jantai.html" class="hub-card">
+                <div>
+                    <span class="hub-card-tag">Module 02</span>
+                    <h3>Jantai Varisai</h3>
+                    <span class="tamil-subtitle">ஜண்டை வரிசை</span>
+                    <p id="jantai-card-desc">
+                        9 twin-note lessons (SS RR GG) designed to build finger agility, weighted articulation, and gamaka control.
+                    </p>
+                </div>
+                <div class="hub-card-footer">
+                    <span>9 Lessons</span>
+                    <span>Start Practice ›</span>
+                </div>
+            </a>
+
+            <!-- Mel Sthayi Varisai Container -->
+            <a href="mel-stayi.html" class="hub-card">
+                <div>
+                    <span class="hub-card-tag">Module 03</span>
+                    <h3>Mel Sthayi Varisai</h3>
+                    <span class="tamil-subtitle">மேல் ஸ்தாயி வரிசை</span>
+                    <p id="mel-card-desc">
+                        5 upper octave exercises that extend your range up to Ṙ Ġ Ṁ Ṗ, with controlled returns to the middle octave.
+                    </p>
+                </div>
+                <div class="hub-card-footer">
+                    <span>5 Exercises</span>
+                    <span>Start Practice ›</span>
+                </div>
+            </a>
+
+            <!-- Dhatu Varisai Container -->
+            <a href="dhatu-varisai.html" class="hub-card">
+                <div>
+                    <span class="hub-card-tag">Module 04</span>
+                    <h3>Dhatu Varisai</h3>
+                    <span class="tamil-subtitle">தாது வரிசை</span>
+                    <p id="dhatu-card-desc">
+                        2 zig-zag exercises where short note groups shift step by step across the octave.
+                    </p>
+                </div>
+                <div class="hub-card-footer">
+                    <span>2 Exercises</span>
+                    <span>Start Practice ›</span>
+                </div>
+            </a>
+
+            <!-- Alankaram Container -->
+            <a href="alankaram.html" class="hub-card">
+                <div>
+                    <span class="hub-card-tag">Module 05</span>
+                    <h3>Sapta Tala Alankaram</h3>
+                    <span class="tamil-subtitle">சப்த தாள அலங்காரம்</span>
+                    <p id="alankaram-card-desc">
+                        8 alankarams that teach the seven basic talas, from Dhruva to Eka, as one scale pattern in different rhythms.
+                    </p>
+                </div>
+                <div class="hub-card-footer">
+                    <span>8 Alankarams</span>
+                    <span>Start Practice ›</span>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const langBtns = document.querySelectorAll('.lang-btn');
+            const themeToggle = document.getElementById('theme-toggle');
+
+            const copy = {
+                en: {
+                    title: 'Bala Padam - 1',
+                    subtitle: 'Foundational Carnatic Music Curriculum',
+                    intro: 'Select a lesson module below to begin practicing swara alignment, rhythmic stability, and finger technique.',
+                    saraliDesc: '14 foundational exercises introducing single-note sequences, octave transitions, and rhythmic phrasing across Sthayis.',
+                    jantaiDesc: '9 twin-note lessons (SS RR GG) designed to build finger agility, weighted articulation, and gamaka control.',
+                    melDesc: '5 upper octave exercises that extend your range up to Ṙ Ġ Ṁ Ṗ, with controlled returns to the middle octave.',
+                    dhatuDesc: '2 zig-zag exercises where short note groups shift step by step across the octave.',
+                    alankaramDesc: '8 alankarams that teach the seven basic talas, from Dhruva to Eka, as one scale pattern in different rhythms.'
+                },
+                ta: {
+                    title: 'பால பாடம் - 1',
+                    subtitle: 'கர்நாடக இசை அடிப்படைப் பயிற்சிகள்',
+                    intro: 'சுர ஞானம், தாள லயம் மற்றும் விரல் பயிற்சிகளை மேம்படுத்த கீழே உள்ள பாடப் பிரிவைத் தேர்ந்தெடுக்கவும்.',
+                    saraliDesc: 'ஸ்தாயி சுர வரிசைகளையும் தாள அமைப்புகளையும் அறிமுகப்படுத்தும் 14 அடிப்படை சரளி வரிசைப் பயிற்சிகள்.',
+                    jantaiDesc: 'இரட்டைச் சுர அழுத்தத்தையும் விரல் வலிமையையும் மேம்படுத்தும் 9 ஜண்டை வரிசைப் பாடங்கள்.',
+                    melDesc: 'மேல் ஸ்தாயி சுரங்கள் வரை எல்லையை விரிவுபடுத்தி, மத்திய ஸ்தாயிக்கு மென்மையாகத் திரும்பும் 5 பயிற்சிகள்.',
+                    dhatuDesc: 'சுரக் குழுக்கள் படிப்படியாக நகரும் 2 தாது வரிசைப் பயிற்சிகள்.',
+                    alankaramDesc: 'துருவம் முதல் ஏகம் வரை ஏழு அடிப்படைத் தாளங்களை, ஒரே சுர அமைப்பில் பல தாளங்களில் கற்பிக்கும் 8 அலங்காரங்கள்.'
+                }
+            };
+
+            function setLanguage(lang) {
+                localStorage.setItem('bhar_notation_lang', lang);
+                langBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+
+                document.getElementById('hub-title').textContent = copy[lang].title;
+                document.getElementById('hub-subtitle').textContent = copy[lang].subtitle;
+                document.getElementById('hub-intro').textContent = copy[lang].intro;
+                document.getElementById('sarali-card-desc').textContent = copy[lang].saraliDesc;
+                document.getElementById('jantai-card-desc').textContent = copy[lang].jantaiDesc;
+                document.getElementById('mel-card-desc').textContent = copy[lang].melDesc;
+                document.getElementById('dhatu-card-desc').textContent = copy[lang].dhatuDesc;
+                document.getElementById('alankaram-card-desc').textContent = copy[lang].alankaramDesc;
+            }
+
+            const savedLang = localStorage.getItem('bhar_notation_lang') || 'en';
+            setLanguage(savedLang);
+
+            if (localStorage.getItem('theme') === 'light') {
+                document.body.classList.add('light-mode');
+            }
+
+            langBtns.forEach(btn => {
+                btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+            });
+
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('light-mode');
+                localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+            });
+        });
+    </script>
+</body>
+</html>

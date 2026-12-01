@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interval Studio — Visual Music Theory Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="../../fonts/google/6a40bb7e702546f3a95b4b7c8ec4e632.css" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & PREMIUM GLASSMORPHIC SYSTEM (100% SELF-CONTAINED)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --ink-muted: #64748b;
+
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-400: #2dd4bf;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-400: #818cf8;
+      --indigo-500: #6366f1;
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-600: #d97706;
+
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.44) 100%);
+      --glass-inset: linear-gradient(160deg, rgba(255, 255, 255, 0.62) 0%, rgba(241, 245, 249, 0.42) 100%);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --glass-shadow:
+        0 20px 50px -18px rgba(30, 41, 82, 0.16),
+        0 4px 16px -4px rgba(15, 23, 42, 0.06),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.35);
+
+      --radius-2xl: 24px;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(45, 212, 191, 0.32) 0%, transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(129, 140, 248, 0.36) 0%, transparent 44%),
+        radial-gradient(circle at 52% 52%, rgba(216, 180, 254, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 18% 88%, rgba(56, 189, 248, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 84% 88%, rgba(251, 191, 36, 0.22) 0%, transparent 42%),
+        linear-gradient(135deg, #e6eefc 0%, #eef2ff 45%, #e6f7f5 100%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle tactile glass grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Drifting Ambient Glass Aurora Orbs */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      top: -140px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.45), rgba(56, 189, 248, 0.15) 70%);
+      animation: floatOrb1 20s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 520px;
+      height: 520px;
+      top: 12%;
+      right: -150px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.46), rgba(168, 85, 247, 0.16) 70%);
+      animation: floatOrb2 24s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 460px;
+      height: 460px;
+      bottom: -150px;
+      left: 30%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.28), rgba(244, 114, 182, 0.16) 70%);
+      animation: floatOrb3 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(45px, 35px) scale(1.08); }
+    }
+    @keyframes floatOrb2 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-45px, 40px) scale(1.06); }
+    }
+    @keyframes floatOrb3 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(35px, -35px) scale(1.1); }
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--indigo-500);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* =========================================================================
+       2. GLASS SURFACES & SPECULAR RIM EFFECTS
+       ========================================================================= */
+    .glass-panel {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(99, 102, 241, 0.2) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .glass-inset {
+      background: var(--glass-inset);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        0 4px 16px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    .glass-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.44);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow:
+        inset 0 1px 2px rgba(15, 23, 42, 0.06),
+        0 2px 8px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.88) 100%);
+      color: var(--ink);
+      box-shadow:
+        0 4px 12px -2px rgba(15, 23, 42, 0.12),
+        0 1px 2px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* =========================================================================
+       3. STICKY GLASS STUDIO HEADER
+       ========================================================================= */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 30px -16px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.85) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        0 8px 20px -6px rgba(15, 23, 42, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #0f172a 0%, #334155 60%, #4338ca 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--teal-700);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       4. MAIN WORKSPACE LAYOUT
+       ========================================================================= */
+    .workspace {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel-pad {
+      padding: 20px 22px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-teal {
+      background: var(--teal-500);
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22);
+    }
+
+    .dot-indigo {
+      background: var(--indigo-500);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.22);
+    }
+
+    .hint-chip {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .swatch-root { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+    .swatch-step { background: linear-gradient(135deg, #fde68a, #f59e0b); border-radius: 50%; }
+    .swatch-target { background: linear-gradient(135deg, #818cf8, #4f46e5); }
+
+    .glass-action-chip {
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.1), inset 0 1px 0 #fff;
+      transition: all 0.18s ease;
+    }
+
+    .glass-action-chip:hover {
+      background: rgba(255, 255, 255, 0.94);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       5. 1-OCTAVE RESPONSIVE PIANO KEYBOARD (C4 – C5) & SVG PITCH-ARC BRIDGE
+       ========================================================================= */
+    .piano-outer {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .arc-stage {
+      position: relative;
+      height: 76px;
+      width: 100%;
+      pointer-events: none;
+      user-select: none;
+      overflow: visible;
+    }
+
+    .arc-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      transition: opacity 0.25s ease;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .arc-animated {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.25s linear infinite;
+    }
+
+    .arc-badge {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.8) 100%);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 12px 28px -8px rgba(15, 23, 42, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      white-space: nowrap;
+      transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s ease, opacity 0.2s ease;
+    }
+
+    .arc-badge-abbr {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: #5eead4;
+    }
+
+    .arc-badge-name {
+      font-weight: 700;
+    }
+
+    .arc-badge-sep {
+      color: rgba(148, 163, 184, 0.55);
+    }
+
+    .arc-badge-steps {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    .arc-badge-mood {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(45, 212, 191, 0.18);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      color: #99f6e4;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Smoked-Glass Piano Chassis */
+    .piano-chassis {
+      width: 100%;
+      padding: 10px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.84) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 18px 40px -16px rgba(15, 23, 42, 0.45),
+        inset 0 2px 6px rgba(2, 6, 23, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* Exact relative keybed inside chassis so black-key percentages stay exact on every viewport */
+    .piano-stage {
+      position: relative;
+      display: flex;
+      width: 100%;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .white-key {
+      position: relative;
+      flex: 1;
+      height: 196px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, #f8fafc 84%, #e2e8f0 100%);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      border-bottom: 6px solid #94a3b8;
+      border-radius: 0 0 11px 11px;
+      transition: transform 0.06s ease, background 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 11px;
+      z-index: 1;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+      min-width: 0;
+    }
+
+    .white-key:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 86%, #dbeafe 100%);
+    }
+
+    .white-key:active,
+    .white-key.is-playing {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+      box-shadow: inset 0 3px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    /* 1-Octave (8 white keys => 12.5% each, black key ~7.6% wide for authentic tactile feel) */
+    .black-key {
+      position: absolute;
+      top: 0;
+      width: 7.6%;
+      height: 122px;
+      background: linear-gradient(180deg, #334155 0%, #1e293b 78%, #0f172a 100%);
+      border: 1px solid rgba(15, 23, 42, 0.95);
+      border-bottom: 6px solid #020617;
+      border-radius: 0 0 9px 9px;
+      transform: translateX(-50%);
+      transition: transform 0.06s ease, background 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 9px;
+      z-index: 10;
+      box-shadow:
+        0 8px 16px -4px rgba(2, 6, 23, 0.58),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .black-key:active,
+    .black-key.is-playing {
+      transform: translateX(-50%) translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    /* Key State Highlights */
+    .white-key.key-root {
+      background: linear-gradient(180deg, #ccfbf1 0%, #5eead4 82%, #14b8a6 100%) !important;
+      border-color: #0d9488;
+      border-bottom-color: #0f766e;
+      box-shadow: 0 0 18px rgba(20, 184, 166, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .black-key.key-root {
+      background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 82%, #0f766e 100%) !important;
+      border-color: #0f766e;
+      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .white-key.key-target {
+      background: linear-gradient(180deg, #e0e7ff 0%, #a5b4fc 82%, #6366f1 100%) !important;
+      border-color: #4f46e5;
+      border-bottom-color: #4338ca;
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .black-key.key-target {
+      background: linear-gradient(180deg, #818cf8 0%, #4f46e5 82%, #3730a3 100%) !important;
+      border-color: #3730a3;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .white-key.key-unison {
+      background: linear-gradient(135deg, #5eead4 0%, #818cf8 100%) !important;
+      border-color: #0d9488;
+      border-bottom-color: #4338ca;
+    }
+    .black-key.key-unison {
+      background: linear-gradient(135deg, #0d9488 0%, #4f46e5 100%) !important;
+      border-color: #4f46e5;
+    }
+
+    .white-key.key-step {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 86%, #fde68a 100%);
+      border-bottom-color: #f59e0b;
+    }
+    .black-key.key-step {
+      background: linear-gradient(180deg, #78350f 0%, #451a03 86%, #290e02 100%);
+      border-bottom-color: #d97706;
+    }
+
+    .key-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .black-key .key-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .white-key.key-root .key-label,
+    .white-key.key-target .key-label,
+    .white-key.key-unison .key-label {
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .black-key.key-root .key-label,
+    .black-key.key-target .key-label,
+    .black-key.key-unison .key-label {
+      color: #ffffff;
+    }
+
+    .stone-badge {
+      margin-bottom: 6px;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: rgba(254, 243, 199, 0.96);
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+      pointer-events: none;
+    }
+
+    .black-key .stone-badge {
+      width: 20px;
+      height: 20px;
+      font-size: 9px;
+      background: #fde68a;
+      color: #451a03;
+      border-color: #d97706;
+    }
+
+    @keyframes stepPulse {
+      0% { transform: scale(0.75); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.78); }
+      60% { transform: scale(1.25); box-shadow: 0 0 0 9px rgba(245, 158, 11, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .stone-active {
+      animation: stepPulse 0.42s ease-out;
+      background: #f59e0b !important;
+      color: #ffffff !important;
+      border-color: #b45309 !important;
+    }
+
+    @keyframes keyRipple {
+      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.92; }
+      100% { transform: translate(-50%, -50%) scale(2.45); opacity: 0; }
+    }
+
+    .ripple-ring {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--teal-500);
+      pointer-events: none;
+      animation: keyRipple 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 30;
+    }
+
+    /* Interactive Semitone Ruler */
+    .ruler-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ruler-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ruler-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .ruler-cells {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ruler-cell {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.56);
+      color: var(--ink-muted);
+      transition: all 0.16s ease;
+    }
+
+    .ruler-cell:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+    }
+
+    .ruler-cell.is-start {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #fff;
+      border-color: #0f766e;
+      box-shadow: 0 4px 10px -2px rgba(13, 148, 136, 0.45);
+    }
+
+    .ruler-cell.is-end {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #fff;
+      border-color: #4338ca;
+      box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.45);
+    }
+
+    .ruler-cell.is-between {
+      background: rgba(253, 224, 71, 0.48);
+      color: #78350f;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .ruler-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* =========================================================================
+       6. SPACIOUS GLASSMORPHIC SHEET MUSIC STAFF SECTION
+       ========================================================================= */
+    .staff-header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .staff-span-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--indigo-700);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+    }
+
+    .staff-paper-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 16px 16px 12px;
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 250, 255, 0.58) 55%, rgba(240, 253, 250, 0.56) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 8px rgba(99, 102, 241, 0.05),
+        0 10px 26px -14px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .staff-svg {
+      width: 100%;
+      max-width: 680px;
+      min-width: 0;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .staff-footer {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .staff-tip {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .staff-note-summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       7. INTERVAL PRESETS & INSPECTOR GRID
+       ========================================================================= */
+    .explore-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 1024px) {
+      .explore-grid {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .family-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .fam-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+    }
+
+    .fam-open { background: rgba(20, 184, 166, 0.13); color: #0f766e; border-color: rgba(20, 184, 166, 0.28); }
+    .fam-bright { background: rgba(16, 185, 129, 0.13); color: #047857; border-color: rgba(16, 185, 129, 0.28); }
+    .fam-moody { background: rgba(99, 102, 241, 0.13); color: #4338ca; border-color: rgba(99, 102, 241, 0.28); }
+    .fam-tense { background: rgba(244, 63, 94, 0.13); color: #be123c; border-color: rgba(244, 63, 94, 0.28); }
+
+    .interval-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    @media (min-width: 520px) {
+      .interval-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .interval-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .interval-card {
+      position: relative;
+      padding: 11px 12px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    .interval-card:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 20px -10px rgba(15, 23, 42, 0.16);
+    }
+
+    .interval-card.fam-card-open { background: linear-gradient(145deg, rgba(20, 184, 166, 0.14), rgba(255, 255, 255, 0.56)); color: #134e4a; border-color: rgba(20, 184, 166, 0.32); }
+    .interval-card.fam-card-bright { background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(255, 255, 255, 0.56)); color: #064e3b; border-color: rgba(16, 185, 129, 0.32); }
+    .interval-card.fam-card-moody { background: linear-gradient(145deg, rgba(99, 102, 241, 0.14), rgba(255, 255, 255, 0.56)); color: #312e81; border-color: rgba(99, 102, 241, 0.32); }
+    .interval-card.fam-card-tense { background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), rgba(255, 255, 255, 0.56)); color: #881337; border-color: rgba(244, 63, 94, 0.32); }
+
+    .interval-card.is-selected {
+      color: #ffffff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .interval-card.is-selected.fam-card-open { background: linear-gradient(135deg, #14b8a6, #0f766e); border-color: #0f766e; }
+    .interval-card.is-selected.fam-card-bright { background: linear-gradient(135deg, #10b981, #047857); border-color: #047857; }
+    .interval-card.is-selected.fam-card-moody { background: linear-gradient(135deg, #6366f1, #4338ca); border-color: #4338ca; }
+    .interval-card.is-selected.fam-card-tense { background: linear-gradient(135deg, #f43f5e, #be123c); border-color: #be123c; }
+
+    .icard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .icard-abbr {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .icard-st {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-soft);
+    }
+
+    .interval-card.is-selected .icard-st {
+      background: rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+    }
+
+    .icard-name {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    /* Right Inspector Panel */
+    .inspector-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .inspector-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inspector-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .detail-abbr-pill {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.45);
+    }
+
+    .detail-name {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .detail-notes {
+      margin: 6px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .mood-pill {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    /* 4 Playback Deck Buttons */
+    .playback-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 480px) {
+      .playback-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .play-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 11px 8px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid transparent;
+    }
+
+    .play-btn:hover { transform: translateY(-2px); }
+    .play-btn:active { transform: scale(0.97); }
+
+    .play-btn-dark {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.4);
+    }
+
+    .play-btn-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 #fff;
+    }
+
+    .play-btn-teal {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 18px -6px rgba(13, 148, 136, 0.45);
+    }
+
+    .play-btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.42);
+    }
+
+    /* Acoustic Ratio & Consonance Strip */
+    .acoustics-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      margin-bottom: 10px;
+    }
+
+    .acoustics-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .acoustics-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .acoustics-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .consonance-wrap {
+      flex: 1;
+      max-width: 190px;
+    }
+
+    .consonance-track {
+      margin-top: 5px;
+      height: 7px;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+    }
+
+    .consonance-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #14b8a6, #6366f1);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theory-box {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    /* Song Hooks */
+    .hooks-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .hooks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .hooks-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hook-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hook-meta {
+      min-width: 0;
+    }
+
+    .hook-dir {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hook-song {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hook-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .hook-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .hook-btn:active { transform: scale(0.95); }
+    .hook-btn-teal { background: linear-gradient(135deg, #14b8a6, #0d9488); box-shadow: 0 4px 12px -3px rgba(13, 148, 136, 0.45); }
+    .hook-btn-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 4px 12px -3px rgba(79, 70, 229, 0.45); }
+
+    /* =========================================================================
+       8. MOBILE-FIRST RESPONSIVE REFINEMENTS (PERFECT FIT DOWN TO 320px)
+       ========================================================================= */
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+      }
+
+      .brand-title {
+        font-size: 16px;
+      }
+
+      .brand-tag {
+        display: none;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        line-height: 1.3;
+      }
+
+      .workspace {
+        padding: 12px 10px 26px;
+        gap: 14px;
+      }
+
+      .glass-panel {
+        border-radius: 20px;
+      }
+
+      .panel-pad {
+        padding: 14px 12px;
+      }
+
+      .section-header {
+        margin-bottom: 10px;
+        gap: 8px;
+      }
+
+      .hint-chip {
+        font-size: 11px;
+        padding: 4px 9px;
+      }
+
+      .legend-row {
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .glass-action-chip {
+        font-size: 11px;
+        padding: 5px 9px;
+      }
+
+      /* Perfect 1-octave keyboard proportions on phones (zero horizontal scroll) */
+      .arc-stage {
+        height: 62px;
+      }
+
+      .arc-badge {
+        padding: 4px 10px;
+        font-size: 11px;
+        gap: 5px;
+      }
+
+      .arc-badge-mood {
+        display: none;
+      }
+
+      .piano-chassis {
+        padding: 6px;
+        border-radius: 14px;
+      }
+
+      .white-key {
+        height: 148px;
+        border-bottom-width: 5px;
+        border-radius: 0 0 8px 8px;
+        padding-bottom: 8px;
+      }
+
+      .black-key {
+        width: 8%;
+        height: 92px;
+        border-bottom-width: 5px;
+        border-radius: 0 0 7px 7px;
+        padding-bottom: 6px;
+      }
+
+      .key-label {
+        font-size: 10.5px;
+      }
+
+      .black-key .key-label {
+        font-size: 8.5px;
+      }
+
+      .stone-badge {
+        width: 18px;
+        height: 18px;
+        font-size: 9px;
+        margin-bottom: 4px;
+      }
+
+      .black-key .stone-badge {
+        width: 16px;
+        height: 16px;
+        font-size: 8px;
+        margin-bottom: 4px;
+      }
+
+      /* Compact Semitone Ruler on narrow phones */
+      .ruler-bar {
+        margin-top: 10px;
+        padding-top: 10px;
+        gap: 8px;
+      }
+
+      .ruler-cells {
+        gap: 3px;
+      }
+
+      .ruler-cell {
+        width: 22px;
+        height: 22px;
+        font-size: 10px;
+        border-radius: 6px;
+      }
+
+      .ruler-readout {
+        font-size: 11px;
+        padding: 4px 10px;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* Staff paper snug mobile fit */
+      .staff-paper-frame {
+        padding: 10px 8px 8px;
+        border-radius: 14px;
+      }
+
+      .pill-btn {
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+
+      .detail-name {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .white-key { height: 136px; }
+      .black-key { height: 84px; }
+      .key-label { font-size: 9.5px; }
+      .black-key .key-label { font-size: 7.5px; }
+      .ruler-cell { width: 20px; height: 20px; font-size: 9.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Luminous Ambient Glass Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Top Frosted Studio Header -->
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h3l2-7 4 14 4-10 2 3h5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Interval Studio</h1>
+            <span class="brand-tag">Visual Theory Lab</span>
+          </div>
+          <p class="brand-sub">
+            See, hear &amp; measure pitch distances across keyboard, semitone ruler &amp; sheet music staff
+          </p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Accidental Spelling Toggle -->
+        <div class="glass-pill-group" role="group" aria-label="Accidental spelling">
+          <button id="acc-both" class="pill-btn active" type="button">C♯/D♭</button>
+          <button id="acc-sharp" class="pill-btn" type="button">♯</button>
+          <button id="acc-flat" class="pill-btn" type="button">♭</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+
+    <!-- ===================================================================== -->
+    <!-- 1. 1-OCTAVE INTERACTIVE PIANO KEYBOARD (C4 – C5) & SVG PITCH-ARC      -->
+    <!-- ===================================================================== -->
+    <section class="glass-panel panel-pad">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-eyebrow">
+            <span class="status-dot dot-teal"></span>
+            1-Octave Keyboard (C4 – C5)
+          </span>
+          <span id="piano-interaction-hint" class="hint-chip">
+            Tap <strong>any two keys</strong> (or drag) to measure their interval
+          </span>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch swatch-root"></span> Root</span>
+          <span class="legend-item"><span class="swatch swatch-step"></span> Half-Steps</span>
+          <span class="legend-item"><span class="swatch swatch-target"></span> Target</span>
+          <button
+            id="btn-swap-direction"
+            type="button"
+            class="glass-action-chip"
+            title="Toggle between 2-click interval selection and free note audition"
+          >
+            Mode: <span id="click-mode-text" style="color: var(--teal-700);">Set Interval (2-Click)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="piano-outer" class="piano-outer">
+        <!-- Floating Glowing SVG Pitch-Arc Bridge -->
+        <div class="arc-stage">
+          <svg id="pitch-arc-svg" class="arc-svg" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="arcGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0d9488" />
+                <stop offset="50%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#4f46e5" />
+              </linearGradient>
+              <filter id="arcGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <path id="arc-path-glow" d="" fill="none" stroke="url(#arcGradient)" stroke-width="6.5" stroke-linecap="round" opacity="0.3" filter="url(#arcGlow)" />
+            <path id="arc-path-main" d="" fill="none" stroke="url(#arcGradient)" stroke-width="3" stroke-linecap="round" />
+            <path id="arc-path-flow" d="" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.7" class="arc-animated" />
+            <circle id="arc-dot-start" cx="0" cy="0" r="5" fill="#0d9488" stroke="#ffffff" stroke-width="2" />
+            <circle id="arc-dot-end" cx="0" cy="0" r="5" fill="#4f46e5" stroke="#ffffff" stroke-width="2" />
+          </svg>
+
+          <div id="arc-badge" class="arc-badge">
+            <span id="arc-badge-abbr" class="arc-badge-abbr">M3</span>
+            <span id="arc-badge-name" class="arc-badge-name">Major 3rd</span>
+            <span class="arc-badge-sep">|</span>
+            <span id="arc-badge-steps" class="arc-badge-steps">4 st</span>
+            <span id="arc-badge-mood" class="arc-badge-mood">Warm &amp; Bright</span>
+          </div>
+        </div>
+
+        <!-- Smoked-Glass 1-Octave Piano Chassis -->
+        <div class="piano-chassis">
+          <div id="piano-container" class="piano-stage"></div>
+        </div>
+      </div>
+
+      <!-- Clickable Linear Semitone Ruler (0 – 12) -->
+      <div class="ruler-bar">
+        <div class="ruler-left">
+          <span class="ruler-label">Semitone Ruler:</span>
+          <div id="semitone-ruler" class="ruler-cells" role="group" aria-label="Semitone distance selector"></div>
+        </div>
+        <div id="ruler-readout" class="ruler-readout">
+          C4 → E4 = 4 Half-Steps (2 Whole)
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. SPACIOUS SHEET MUSIC STAFF VISUALIZER (MELODIC & HARMONIC MODES)   -->
+    <!-- ===================================================================== -->
+    <section class="glass-panel panel-pad" id="visualizers-grid">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-eyebrow">
+            <span class="status-dot dot-indigo"></span>
+            Sheet Music Staff
+          </span>
+          <span id="staff-span-label" class="staff-span-badge">Skip (Line-Line / Space-Space)</span>
+        </div>
+
+        <div class="staff-header-right">
+          <div class="glass-pill-group" role="group" aria-label="Staff layout style">
+            <button id="staff-layout-melodic" class="pill-btn active" type="button" title="Generous horizontal spacing between notes">
+              Spaced (Melodic)
+            </button>
+            <button id="staff-layout-harmonic" class="pill-btn" type="button" title="Stacked chord engraving with automatic offset for 2nds">
+              Stacked (Harmonic)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frosted Vellum-Glass Musical Staff Stage -->
+      <div class="staff-paper-frame">
+        <svg id="treble-staff-svg" class="staff-svg" viewBox="0 0 580 186" aria-label="Treble clef musical staff">
+          <defs>
+            <linearGradient id="staffBridgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0d9488" />
+              <stop offset="100%" stop-color="#4f46e5" />
+            </linearGradient>
+            <filter id="pillShadow" x="-15%" y="-15%" width="130%" height="145%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.14" />
+            </filter>
+          </defs>
+
+          <!-- 5 Crisp Treble Staff Lines (13px spacing: y = 52, 65, 78, 91, 104) -->
+          <g stroke="#64748b" stroke-opacity="0.62" stroke-width="1.35">
+            <line x1="26" y1="52" x2="554" y2="52" />
+            <line x1="26" y1="65" x2="554" y2="65" />
+            <line x1="26" y1="78" x2="554" y2="78" />
+            <line x1="26" y1="91" x2="554" y2="91" />
+            <line x1="26" y1="104" x2="554" y2="104" />
+          </g>
+
+          <!-- Left Opening Barline -->
+          <line x1="26" y1="52" x2="26" y2="104" stroke="#334155" stroke-width="2.2" />
+
+          <!-- Right Final Double Barline -->
+          <line x1="546" y1="52" x2="546" y2="104" stroke="#64748b" stroke-width="1.4" />
+          <line x1="553" y1="52" x2="553" y2="104" stroke="#334155" stroke-width="3.2" />
+
+          <!-- Crisp Vector Treble Clef (G-Clef centered around G4 line y=91) -->
+          <g transform="translate(40, 29) scale(0.95)" fill="none" stroke="#1e293b" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M 21 93 C 17 101, 6 99, 6 91 C 6 86, 11 83, 15 86 C 17 88, 16 92, 13 92" stroke-width="2.6" />
+            <path d="M 21 93 L 21 15 C 21 5, 29 3, 32 11 C 35 19, 25 32, 16 42 C 7 52, 3 61, 6 71 C 9 80, 20 84, 30 79 C 38 75, 41 64, 35 56 C 29 49, 17 50, 14 58 C 11 65, 16 72, 23 71" stroke-width="3.1" />
+            <circle cx="11" cy="89" r="2.8" fill="#1e293b" stroke="none" />
+          </g>
+
+          <!-- Dynamic Notes, Accidentals, Spacing Slur & Pill Labels -->
+          <g id="staff-dynamic-layer"></g>
+        </svg>
+      </div>
+
+      <div class="staff-footer">
+        <p id="staff-sight-tip" class="staff-tip">
+          Notice how odd intervals (3rds, 5ths, 7ths) sit on matching staff positions (both on lines or both in spaces).
+        </p>
+        <div id="staff-note-summary" class="staff-note-summary">
+          C4 → E4 · Major 3rd (4 st)
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. INTERVAL PRESETS & PLAYBACK INSPECTOR                              -->
+    <!-- ===================================================================== -->
+    <section id="view-explore" class="explore-grid">
+      <!-- Left: 13 Color-Coded Glass Interval Cards -->
+      <div class="glass-panel panel-pad">
+        <div class="section-header">
+          <span class="section-eyebrow">Select Any Interval Preset (0 – 12 Half-Steps)</span>
+          <div class="family-legend">
+            <span class="fam-pill fam-open">Open / Pure</span>
+            <span class="fam-pill fam-bright">Warm / Bright</span>
+            <span class="fam-pill fam-moody">Moody / Dark</span>
+            <span class="fam-pill fam-tense">Tense / Spooky</span>
+          </div>
+        </div>
+        <div id="interval-grid" class="interval-grid"></div>
+      </div>
+
+      <!-- Right: Playback Deck, Acoustics & Playable Song Hooks -->
+      <div class="glass-panel panel-pad inspector-panel">
+        <div>
+          <div class="inspector-top">
+            <div>
+              <div class="inspector-title-row">
+                <span id="detail-abbr" class="detail-abbr-pill">M3</span>
+                <h3 id="detail-name" class="detail-name">Major 3rd</h3>
+              </div>
+              <p id="detail-notes-display" class="detail-notes">
+                From <span style="color: var(--teal-700); font-weight: 800;">C4</span> to <span style="color: var(--indigo-600); font-weight: 800;">E4</span> • 4 Half-Steps
+              </p>
+            </div>
+            <span id="detail-mood-badge" class="mood-pill fam-bright">Warm &amp; Bright</span>
+          </div>
+
+          <!-- 4 Interactive Playback Buttons -->
+          <div class="playback-grid">
+            <button id="btn-play-asc" type="button" class="play-btn play-btn-dark">
+              <span style="color: #5eead4; font-size: 15px;">↗</span>
+              <span>Ascending</span>
+            </button>
+            <button id="btn-play-desc" type="button" class="play-btn play-btn-glass">
+              <span style="color: var(--indigo-600); font-size: 15px;">↘</span>
+              <span>Descending</span>
+            </button>
+            <button id="btn-play-harm" type="button" class="play-btn play-btn-teal">
+              <span style="color: #ccfbf1; font-size: 15px;">⏸</span>
+              <span>Together</span>
+            </button>
+            <button id="btn-step-count" type="button" class="play-btn play-btn-amber">
+              <span class="mono" style="color: #fef3c7; font-size: 11px;">+1+2..</span>
+              <span>Step Count</span>
+            </button>
+          </div>
+
+          <!-- Acoustic Ratio & Consonance Meter -->
+          <div class="acoustics-strip glass-inset">
+            <div class="acoustics-metric">
+              <span class="acoustics-label">Wave Ratio</span>
+              <span id="detail-ratio" class="acoustics-val">5 : 4</span>
+            </div>
+            <div class="consonance-wrap">
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span class="acoustics-label">Consonance</span>
+                <span id="detail-consonance-pct" class="mono" style="font-size: 11px; font-weight: 800; color: var(--indigo-700);">80%</span>
+              </div>
+              <div class="consonance-track">
+                <div id="detail-consonance-bar" class="consonance-fill" style="width: 80%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Theory Insight -->
+          <p id="detail-theory" class="theory-box glass-inset">
+            Four half-steps (two whole steps). The sunny, stable heart of major chords.
+          </p>
+        </div>
+
+        <!-- Famous Song Hooks -->
+        <div>
+          <span class="hooks-label">Famous Song Hooks (Click to Hear Melody)</span>
+          <div class="hooks-grid">
+            <div class="hook-card glass-inset">
+              <div class="hook-meta">
+                <span class="hook-dir" style="color: var(--teal-700);">↗ Ascending Hook</span>
+                <p id="detail-song-asc" class="hook-song" title="Oh When the Saints">"Oh When the Saints"</p>
+              </div>
+              <button id="btn-motif-asc" type="button" class="hook-btn hook-btn-teal" title="Play famous ascending song hook">
+                <span>▶</span><span>Hook</span>
+              </button>
+            </div>
+
+            <div class="hook-card glass-inset">
+              <div class="hook-meta">
+                <span class="hook-dir" style="color: var(--indigo-600);">↘ Descending Hook</span>
+                <p id="detail-song-desc" class="hook-song" title="Swing Low, Sweet Chariot">"Swing Low, Sweet Chariot"</p>
+              </div>
+              <button id="btn-motif-desc" type="button" class="hook-btn hook-btn-indigo" title="Play famous descending song hook">
+                <span>▶</span><span>Hook</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. MUSIC THEORY KNOWLEDGE BASE (1 OCTAVE: C4 – C5)
+     * =========================================================================
+     */
+    const MIN_MIDI = 60; // C4
+    const MAX_MIDI = 72; // C5
+
+    const PIANO_NOTES = [
+      { midi: 60, sharp: 'C4',  flat: 'C4',  both: 'C4',    isBlack: false, diatonicStep: 0, accidental: ''  },
+      { midi: 61, sharp: 'C♯4', flat: 'D♭4', both: 'C♯/D♭', isBlack: true,  diatonicStep: 0, accidental: '♯' },
+      { midi: 62, sharp: 'D4',  flat: 'D4',  both: 'D4',    isBlack: false, diatonicStep: 1, accidental: ''  },
+      { midi: 63, sharp: 'D♯4', flat: 'E♭4', both: 'D♯/E♭', isBlack: true,  diatonicStep: 1, accidental: '♯' },
+      { midi: 64, sharp: 'E4',  flat: 'E4',  both: 'E4',    isBlack: false, diatonicStep: 2, accidental: ''  },
+      { midi: 65, sharp: 'F4',  flat: 'F4',  both: 'F4',    isBlack: false, diatonicStep: 3, accidental: ''  },
+      { midi: 66, sharp: 'F♯4', flat: 'G♭4', both: 'F♯/G♭', isBlack: true,  diatonicStep: 3, accidental: '♯' },
+      { midi: 67, sharp: 'G4',  flat: 'G4',  both: 'G4',    isBlack: false, diatonicStep: 4, accidental: ''  },
+      { midi: 68, sharp: 'G♯4', flat: 'A♭4', both: 'G♯/A♭', isBlack: true,  diatonicStep: 4, accidental: '♯' },
+      { midi: 69, sharp: 'A4',  flat: 'A4',  both: 'A4',    isBlack: false, diatonicStep: 5, accidental: ''  },
+      { midi: 70, sharp: 'A♯4', flat: 'B♭4', both: 'A♯/B♭', isBlack: true,  diatonicStep: 5, accidental: '♯' },
+      { midi: 71, sharp: 'B4',  flat: 'B4',  both: 'B4',    isBlack: false, diatonicStep: 6, accidental: ''  },
+      { midi: 72, sharp: 'C5',  flat: 'C5',  both: 'C5',    isBlack: false, diatonicStep: 7, accidental: ''  }
+    ];
+
+    const INTERVALS = [
+      {
+        semitones: 0, abbr: 'P1', name: 'Perfect Unison', shortName: 'Unison',
+        family: 'open', moodLabel: 'Open & Pure', ratio: '1 : 1', consonancePct: 100,
+        diatonicSpan: 0, staffSpan: 'Same Line/Space (1st)',
+        sightTip: 'Both notes occupy the exact same line or space on the staff—zero vertical distance.',
+        theory: 'Two notes at the exact same pitch. Their sound waves match cycle-for-cycle with zero acoustic friction.',
+        songAsc: '"Happy Birthday" (Hap-py)', motifAsc: [0, 0, 2, 0, 5, 4],
+        songDesc: '"Jingle Bells" (Jin-gle)', motifDesc: [0, 0, 0, 0, 0, 0]
+      },
+      {
+        semitones: 1, abbr: 'm2', name: 'Minor 2nd', shortName: 'Minor 2nd',
+        family: 'tense', moodLabel: 'Tense & Spooky', ratio: '16 : 15', consonancePct: 14,
+        diatonicSpan: 1, staffSpan: 'Adjacent Step (2nd)',
+        sightTip: 'A Minor 2nd sits on neighboring staff positions (line-to-space or space-to-line). Spaced layout keeps accidentals crisp and readable.',
+        theory: 'One single half-step—adjacent piano keys. Sound waves rub closely together, creating suspense and urgency.',
+        songAsc: '"Jaws" Theme', motifAsc: [0, 1, 0, 1, 0, 1],
+        songDesc: '"Für Elise" Opening', motifDesc: [0, -1, 0, -1, 0, -5]
+      },
+      {
+        semitones: 2, abbr: 'M2', name: 'Major 2nd', shortName: 'Major 2nd',
+        family: 'bright', moodLabel: 'Stepwise & Bright', ratio: '9 : 8', consonancePct: 45,
+        diatonicSpan: 1, staffSpan: 'Adjacent Step (2nd)',
+        sightTip: 'A Major 2nd moves one single step up the staff—from a line directly to the adjacent space, or space to line.',
+        theory: 'Two half-steps (one whole step). The standard building block of major scales and smooth stepwise melodies.',
+        songAsc: '"Frère Jacques"', motifAsc: [0, 2, 4, 0],
+        songDesc: '"Three Blind Mice"', motifDesc: [0, -2, -4]
+      },
+      {
+        semitones: 3, abbr: 'm3', name: 'Minor 3rd', shortName: 'Minor 3rd',
+        family: 'moody', moodLabel: 'Moody & Dark', ratio: '6 : 5', consonancePct: 72,
+        diatonicSpan: 2, staffSpan: 'Skip (Line-Line / Space-Space)',
+        sightTip: 'Like all odd intervals, a Minor 3rd jumps from line-to-line or space-to-space, skipping one position.',
+        theory: 'Three half-steps. Gives minor chords their soulful, introspective, and emotionally rich color.',
+        songAsc: '"Smoke on the Water"', motifAsc: [0, 3, 5, 0, 3, 6, 5],
+        songDesc: '"Hey Jude" (Hey Jude)', motifDesc: [0, -3, -3, 0, 2, -5]
+      },
+      {
+        semitones: 4, abbr: 'M3', name: 'Major 3rd', shortName: 'Major 3rd',
+        family: 'bright', moodLabel: 'Warm & Bright', ratio: '5 : 4', consonancePct: 80,
+        diatonicSpan: 2, staffSpan: 'Skip (Line-Line / Space-Space)',
+        sightTip: 'Notice how odd intervals (3rds, 5ths, 7ths) sit on matching staff positions—both on lines or both in spaces.',
+        theory: 'Four half-steps (two whole steps). The sunny, stable heart of major chords.',
+        songAsc: '"Oh When the Saints"', motifAsc: [0, 4, 5, 7],
+        songDesc: '"Swing Low, Sweet Chariot"', motifDesc: [0, -4, 0, -4, -7]
+      },
+      {
+        semitones: 5, abbr: 'P4', name: 'Perfect 4th', shortName: 'Perfect 4th',
+        family: 'open', moodLabel: 'Open & Heroic', ratio: '4 : 3', consonancePct: 88,
+        diatonicSpan: 3, staffSpan: 'Line-to-Space (4th)',
+        sightTip: 'Even intervals (2nds, 4ths, 6ths, 8ths) always pair opposite staff positions: one on a line, one in a space.',
+        theory: 'Five half-steps. Clean, bold, and open—frequently used for fanfares and wedding marches.',
+        songAsc: '"Here Comes the Bride"', motifAsc: [0, 5, 5, 5],
+        songDesc: '"O Come, All Ye Faithful"', motifDesc: [0, -5, 0, 2, -5]
+      },
+      {
+        semitones: 6, abbr: 'TT', name: 'Tritone (A4/d5)', shortName: 'Tritone',
+        family: 'tense', moodLabel: 'Tense & Restless', ratio: '45 : 32', consonancePct: 18,
+        diatonicSpan: 3, staffSpan: 'Split Octave (A4 / d5)',
+        sightTip: 'Depending on spelling, a Tritone looks like either an Augmented 4th (line-space) or Diminished 5th (line-line).',
+        theory: 'Six half-steps (three whole tones)—splits the octave dead in half! Creates dramatic tension begging to resolve.',
+        songAsc: '"The Simpsons" Theme', motifAsc: [0, 6, 7],
+        songDesc: 'Dramatic Siren / "Blue Seven"', motifDesc: [0, -6, 0, -6]
+      },
+      {
+        semitones: 7, abbr: 'P5', name: 'Perfect 5th', shortName: 'Perfect 5th',
+        family: 'open', moodLabel: 'Open & Power', ratio: '3 : 2', consonancePct: 94,
+        diatonicSpan: 4, staffSpan: '2-Line Skip (5th)',
+        sightTip: 'A Perfect 5th always matches line-to-line or space-to-space with one full line or space visibly between them.',
+        theory: 'Seven half-steps. The ultimate harmonic anchor (3:2 wave ratio) behind rock power chords and symphonies.',
+        songAsc: '"Star Wars" Main Theme', motifAsc: [0, 7, 5, 4, 2, 12],
+        songDesc: '"Flintstones" Theme', motifDesc: [0, -7, 2, 0, -7]
+      },
+      {
+        semitones: 8, abbr: 'm6', name: 'Minor 6th', shortName: 'Minor 6th',
+        family: 'moody', moodLabel: 'Bittersweet Leap', ratio: '8 : 5', consonancePct: 68,
+        diatonicSpan: 5, staffSpan: 'Line-to-Space (6th)',
+        sightTip: 'A 6th spans just one step wider than a 5th—shifting from line-to-space (or space-to-line).',
+        theory: 'Eight half-steps. A dramatic, yearning upward leap common in romantic ballads and film scores.',
+        songAsc: '"In My Life" (Intro)', motifAsc: [0, 8, 7, 4],
+        songDesc: '"Love Story" Theme', motifDesc: [0, -8, 0, -8, -7]
+      },
+      {
+        semitones: 9, abbr: 'M6', name: 'Major 6th', shortName: 'Major 6th',
+        family: 'bright', moodLabel: 'Lyrical & Warm', ratio: '5 : 3', consonancePct: 76,
+        diatonicSpan: 5, staffSpan: 'Line-to-Space (6th)',
+        sightTip: 'Major 6ths pair one line note with one space note across a wide, singable leap on the staff.',
+        theory: 'Nine half-steps. Expressive, open, and uplifting—often heard in nostalgic vocal melodies.',
+        songAsc: '"My Bonnie Lies Over..."', motifAsc: [0, 9, 7, 5, 4],
+        songDesc: '"Nobody Knows the Trouble..."', motifDesc: [0, -9, -7, -9]
+      },
+      {
+        semitones: 10, abbr: 'm7', name: 'Minor 7th', shortName: 'Minor 7th',
+        family: 'moody', moodLabel: 'Bluesy & Soulful', ratio: '16 : 9', consonancePct: 42,
+        diatonicSpan: 6, staffSpan: '3-Line Skip (7th)',
+        sightTip: 'A 7th sits just one step inside an octave, landing on matching staff positions (line-line or space-space).',
+        theory: 'Ten half-steps. Essential to blues, jazz, and funk dominant 7th chords—creates groovy forward pull.',
+        songAsc: '"Star Trek" Original Theme', motifAsc: [0, 10, 9, 5, 3],
+        songDesc: '"Watermelon Man" Hook', motifDesc: [0, -10, 0, -10]
+      },
+      {
+        semitones: 11, abbr: 'M7', name: 'Major 7th', shortName: 'Major 7th',
+        family: 'tense', moodLabel: 'Dreamy & Lush', ratio: '15 : 8', consonancePct: 26,
+        diatonicSpan: 6, staffSpan: '3-Line Skip (7th)',
+        sightTip: 'Spot a 7th quickly by noticing it is one single staff position narrower than a full octave.',
+        theory: 'Eleven half-steps—just one half-step shy of the octave! Gives jazz ballads their shimmering, floating color.',
+        songAsc: '"Take On Me" Chorus', motifAsc: [0, 11, 12, 9, 4],
+        songDesc: '"I Love You" (Cole Porter)', motifDesc: [0, -11, -7, -4]
+      },
+      {
+        semitones: 12, abbr: 'P8', name: 'Perfect Octave', shortName: 'Octave',
+        family: 'open', moodLabel: 'Open & Complete', ratio: '2 : 1', consonancePct: 98,
+        diatonicSpan: 7, staffSpan: 'Same Letter (8th)',
+        sightTip: 'An octave always pairs opposite staff positions—if the lower note is on a line, its octave sits in a space.',
+        theory: 'Twelve half-steps—exact 2:1 frequency doubling. Both notes share the same letter name in a higher register.',
+        songAsc: '"Somewhere Over the Rainbow"', motifAsc: [0, 12, 11, 7, 9, 11, 12],
+        songDesc: '"Willow Weep for Me"', motifDesc: [0, -12, -9, -7]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. WEB AUDIO SYNTHESIZER (WARM ELECTRIC PIANO)
+     * =========================================================================
+     */
+    class VisualTheorySynth {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.timers = [];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.36;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 2600;
+          filter.Q.value = 0.7;
+
+          this.masterGain.connect(filter);
+          filter.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      clearTimers() {
+        this.timers.forEach(t => clearTimeout(t));
+        this.timers = [];
+      }
+
+      midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      playNote(midi, duration = 0.85, delaySec = 0, onTrigger = null) {
+        this.init();
+        const now = this.ctx.currentTime + delaySec;
+        const freq = this.midiToFreq(midi);
+
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const osc3 = this.ctx.createOscillator();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc3.type = 'sine';
+
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq, now);
+        osc3.frequency.setValueAtTime(freq * 2, now);
+
+        const g1 = this.ctx.createGain();
+        const g2 = this.ctx.createGain();
+        const g3 = this.ctx.createGain();
+        const env = this.ctx.createGain();
+
+        g1.gain.value = 0.55;
+        g2.gain.value = 0.45;
+        g3.gain.setValueAtTime(0.15, now);
+        g3.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.95, now + 0.014);
+        env.gain.exponentialRampToValueAtTime(0.42, now + 0.24);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc1.connect(g1);
+        osc2.connect(g2);
+        osc3.connect(g3);
+        g1.connect(env);
+        g2.connect(env);
+        g3.connect(env);
+        env.connect(this.masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc3.start(now);
+        osc1.stop(now + duration + 0.05);
+        osc2.stop(now + duration + 0.05);
+        osc3.stop(now + duration + 0.05);
+
+        const timer = setTimeout(() => {
+          triggerKeyVisualRipple(midi, Math.min(duration * 700, 500));
+          if (onTrigger) onTrigger(midi);
+        }, delaySec * 1000);
+        this.timers.push(timer);
+      }
+
+      playInterval(rootMidi, targetMidi, mode = 'ascending') {
+        this.clearTimers();
+        const low = Math.min(rootMidi, targetMidi);
+        const high = Math.max(rootMidi, targetMidi);
+
+        if (mode === 'ascending') {
+          this.playNote(low, 0.85, 0);
+          this.playNote(high, 1.05, 0.48);
+        } else if (mode === 'descending') {
+          this.playNote(high, 0.85, 0);
+          this.playNote(low, 1.05, 0.48);
+        } else if (mode === 'harmonic') {
+          this.playNote(low, 1.3, 0);
+          this.playNote(high, 1.3, 0);
+        }
+      }
+
+      playStepByStep(rootMidi, targetMidi) {
+        this.clearTimers();
+        const low = Math.min(rootMidi, targetMidi);
+        const high = Math.max(rootMidi, targetMidi);
+        const steps = high - low;
+        const stepGap = steps > 7 ? 0.27 : 0.34;
+
+        for (let s = 0; s <= steps; s++) {
+          const midi = low + s;
+          const isLast = s === steps;
+          this.playNote(midi, isLast ? 0.95 : 0.32, s * stepGap, () => {
+            highlightSteppingStone(low, s);
+          });
+        }
+      }
+
+      playMotif(rootMidi, offsets, isDescending = false) {
+        this.clearTimers();
+        let base = rootMidi;
+        if (!isDescending && base + Math.max(...offsets) > MAX_MIDI) base = MIN_MIDI;
+        if (isDescending && base + Math.min(...offsets) < MIN_MIDI) base = MAX_MIDI;
+
+        offsets.forEach((offset, idx) => {
+          const midi = base + offset;
+          const isLast = idx === offsets.length - 1;
+          this.playNote(midi, isLast ? 0.85 : 0.36, idx * 0.34);
+        });
+      }
+    }
+
+    const synth = new VisualTheorySynth();
+
+    /**
+     * =========================================================================
+     * 3. APPLICATION STATE & HELPERS
+     * =========================================================================
+     */
+    const state = {
+      accidentalMode: 'both',      // 'both' | 'sharp' | 'flat'
+      staffLayout: 'melodic',      // 'melodic' (widely spaced) | 'harmonic' (stacked)
+      clickMode: 'interval',       // 'interval' | 'audition'
+      awaitingTargetClick: false,
+      isDraggingKeys: false,
+      rootMidi: 60,                // C4
+      targetMidi: 64               // E4 (Major 3rd default)
+    };
+
+    function getCurrentSemitones() {
+      return Math.abs(state.targetMidi - state.rootMidi);
+    }
+
+    function getIntervalBySemitones(st) {
+      return INTERVALS.find(i => i.semitones === Math.min(12, Math.max(0, st))) || INTERVALS[0];
+    }
+
+    function getNoteByMidi(midi) {
+      return PIANO_NOTES.find(n => n.midi === midi) || PIANO_NOTES[0];
+    }
+
+    function getNoteLabel(noteObj, mode = state.accidentalMode) {
+      if (!noteObj) return '';
+      if (mode === 'sharp') return noteObj.sharp;
+      if (mode === 'flat') return noteObj.flat;
+      return noteObj.both;
+    }
+
+    function getActiveRootMidi() {
+      return Math.min(state.rootMidi, state.targetMidi);
+    }
+
+    function getActiveTargetMidi() {
+      return Math.max(state.rootMidi, state.targetMidi);
+    }
+
+    /**
+     * Smart music-engraving spelling for the staff:
+     * - Respects explicit ♯ or ♭ toggles
+     * - In C♯/D♭ ("both") mode, chooses the diatonically proper accidental
+     *   so Minor 2nds (e.g. C4 -> D♭4), Minor 3rds (C4 -> E♭4), Minor 6ths & 7ths
+     *   render on the true diatonic line/space instead of clashing on the same line!
+     */
+    function getStaffSpelling(noteObj, preferredDiatonicStep = null) {
+      if (!noteObj.isBlack) {
+        return {
+          dStep: noteObj.diatonicStep,
+          accSymbol: '',
+          caption: noteObj.sharp
+        };
+      }
+
+      if (state.accidentalMode === 'flat') {
+        return {
+          dStep: noteObj.diatonicStep + 1,
+          accSymbol: '♭',
+          caption: noteObj.flat
+        };
+      }
+
+      if (state.accidentalMode === 'sharp') {
+        return {
+          dStep: noteObj.diatonicStep,
+          accSymbol: '♯',
+          caption: noteObj.sharp
+        };
+      }
+
+      if (preferredDiatonicStep !== null && noteObj.diatonicStep + 1 === preferredDiatonicStep) {
+        return {
+          dStep: noteObj.diatonicStep + 1,
+          accSymbol: '♭',
+          caption: noteObj.flat
+        };
+      }
+
+      return {
+        dStep: noteObj.diatonicStep,
+        accSymbol: '♯',
+        caption: noteObj.sharp
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 4. 1-OCTAVE INTERACTIVE PIANO KEYBOARD & SVG PITCH-ARC BRIDGE
+     * =========================================================================
+     */
+    function buildPiano() {
+      const container = document.getElementById('piano-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const whiteNotes = PIANO_NOTES.filter(n => !n.isBlack);
+      const totalWhite = whiteNotes.length; // 8 white keys (C4 to C5)
+
+      whiteNotes.forEach(note => {
+        const keyEl = document.createElement('button');
+        keyEl.type = 'button';
+        keyEl.dataset.midi = note.midi;
+        keyEl.className = 'white-key';
+        keyEl.innerHTML = `
+          <span class="stone-badge hidden"></span>
+          <span class="key-label"></span>
+        `;
+        attachKeyEvents(keyEl, note.midi);
+        container.appendChild(keyEl);
+      });
+
+      PIANO_NOTES.filter(n => n.isBlack).forEach(note => {
+        const whiteIndexBefore = PIANO_NOTES.filter(n => !n.isBlack && n.midi < note.midi).length;
+        const leftPct = (whiteIndexBefore / totalWhite) * 100;
+
+        const keyEl = document.createElement('button');
+        keyEl.type = 'button';
+        keyEl.dataset.midi = note.midi;
+        keyEl.style.left = `${leftPct}%`;
+        keyEl.className = 'black-key';
+        keyEl.innerHTML = `
+          <span class="stone-badge hidden"></span>
+          <span class="key-label"></span>
+        `;
+        attachKeyEvents(keyEl, note.midi);
+        container.appendChild(keyEl);
+      });
+
+      window.addEventListener('pointerup', () => {
+        state.isDraggingKeys = false;
+      });
+    }
+
+    function attachKeyEvents(keyEl, midi) {
+      keyEl.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        state.isDraggingKeys = true;
+        handlePianoKeyInteraction(midi, false);
+      });
+
+      keyEl.addEventListener('pointerenter', () => {
+        if (state.isDraggingKeys) {
+          handlePianoKeyInteraction(midi, true);
+        }
+      });
+    }
+
+    function handlePianoKeyInteraction(midi, isDrag) {
+      synth.playNote(midi, 0.75, 0);
+
+      if (state.clickMode === 'audition') {
+        return;
+      }
+
+      if (isDrag) {
+        state.targetMidi = midi;
+        state.awaitingTargetClick = false;
+        syncAllVisualizers();
+        return;
+      }
+
+      if (!state.awaitingTargetClick) {
+        state.rootMidi = midi;
+        state.targetMidi = midi;
+        state.awaitingTargetClick = true;
+        document.getElementById('piano-interaction-hint').innerHTML =
+          `Root set to <strong>${getNoteLabel(getNoteByMidi(midi))}</strong> — now tap a <strong>target key</strong>`;
+      } else {
+        if (midi < state.rootMidi) {
+          state.targetMidi = state.rootMidi;
+          state.rootMidi = midi;
+        } else {
+          state.targetMidi = midi;
+        }
+        state.awaitingTargetClick = false;
+        document.getElementById('piano-interaction-hint').innerHTML =
+          `Tap <strong>any two keys</strong> (or drag) to measure their interval`;
+        synth.playInterval(state.rootMidi, state.targetMidi, 'ascending');
+      }
+
+      syncAllVisualizers();
+    }
+
+    function triggerKeyVisualRipple(midi, durationMs = 450) {
+      const keyEl = document.querySelector(`#piano-container [data-midi="${midi}"]`);
+      if (!keyEl) return;
+
+      keyEl.classList.add('is-playing');
+      setTimeout(() => keyEl.classList.remove('is-playing'), Math.min(durationMs, 350));
+
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple-ring';
+      ripple.style.left = '50%';
+      ripple.style.top = '45%';
+      keyEl.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 700);
+    }
+
+    function highlightSteppingStone(lowMidi, stepIndex) {
+      document.querySelectorAll('#piano-container .stone-badge').forEach(badge => {
+        badge.classList.remove('stone-active');
+      });
+      const targetBadge = document.querySelector(`#piano-container [data-midi="${lowMidi + stepIndex}"] .stone-badge`);
+      if (targetBadge) {
+        targetBadge.classList.remove('hidden');
+        if (!targetBadge.textContent) targetBadge.textContent = `+${stepIndex}`;
+        targetBadge.classList.add('stone-active');
+      }
+    }
+
+    function updatePianoAndArc() {
+      const container = document.getElementById('piano-container');
+      const outer = document.getElementById('piano-outer');
+      if (!container || !outer) return;
+
+      const lowMidi = getActiveRootMidi();
+      const highMidi = getActiveTargetMidi();
+      const semitones = highMidi - lowMidi;
+      const interval = getIntervalBySemitones(semitones);
+
+      PIANO_NOTES.forEach(note => {
+        const el = container.querySelector(`[data-midi="${note.midi}"]`);
+        if (!el) return;
+
+        el.classList.remove('key-root', 'key-target', 'key-unison', 'key-step');
+        const labelEl = el.querySelector('.key-label');
+        const badgeEl = el.querySelector('.stone-badge');
+
+        if (labelEl) {
+          labelEl.textContent = note.isBlack
+            ? (state.accidentalMode === 'flat' ? note.flat.replace(/[45]/g, '') : note.sharp.replace(/[45]/g, ''))
+            : getNoteLabel(note);
+        }
+
+        if (badgeEl) {
+          badgeEl.classList.add('hidden');
+          badgeEl.classList.remove('stone-active');
+          badgeEl.textContent = '';
+        }
+
+        if (note.midi === lowMidi && note.midi === highMidi) {
+          el.classList.add('key-unison');
+        } else if (note.midi === lowMidi) {
+          el.classList.add('key-root');
+        } else if (note.midi === highMidi) {
+          el.classList.add('key-target');
+        } else if (note.midi > lowMidi && note.midi < highMidi) {
+          el.classList.add('key-step');
+          if (badgeEl) {
+            badgeEl.textContent = `+${note.midi - lowMidi}`;
+            badgeEl.classList.remove('hidden');
+          }
+        }
+      });
+
+      const svg = document.getElementById('pitch-arc-svg');
+      const arcGlow = document.getElementById('arc-path-glow');
+      const arcMain = document.getElementById('arc-path-main');
+      const arcFlow = document.getElementById('arc-path-flow');
+      const dotStart = document.getElementById('arc-dot-start');
+      const dotEnd = document.getElementById('arc-dot-end');
+      const badge = document.getElementById('arc-badge');
+
+      if (!svg) return;
+
+      const outerRect = outer.getBoundingClientRect();
+      const startEl = container.querySelector(`[data-midi="${lowMidi}"]`);
+      const endEl = container.querySelector(`[data-midi="${highMidi}"]`);
+
+      if (startEl && endEl && outerRect.width > 0) {
+        const r1 = startEl.getBoundingClientRect();
+        const r2 = endEl.getBoundingClientRect();
+
+        const x1 = r1.left - outerRect.left + r1.width / 2;
+        const x2 = r2.left - outerRect.left + r2.width / 2;
+        const svgHeight = svg.clientHeight || 76;
+        const yBase = svgHeight - 5;
+
+        const spanRatio = Math.min(1, Math.abs(x2 - x1) / Math.max(1, outerRect.width));
+        const apexY = Math.max(18, yBase - (22 + spanRatio * 28));
+        const cx = (x1 + x2) / 2;
+        const cy = apexY - (yBase - apexY) * 0.35;
+
+        const d = lowMidi === highMidi
+          ? `M ${x1} ${yBase} C ${x1 - 22} ${apexY - 10}, ${x1 + 22} ${apexY - 10}, ${x1} ${yBase}`
+          : `M ${x1} ${yBase} Q ${cx} ${cy}, ${x2} ${yBase}`;
+
+        arcGlow.setAttribute('d', d);
+        arcMain.setAttribute('d', d);
+        arcFlow.setAttribute('d', d);
+
+        dotStart.setAttribute('cx', x1);
+        dotStart.setAttribute('cy', yBase);
+        dotEnd.setAttribute('cx', x2);
+        dotEnd.setAttribute('cy', yBase);
+
+        document.getElementById('arc-badge-abbr').textContent = interval.abbr;
+        document.getElementById('arc-badge-name').textContent = interval.name;
+        document.getElementById('arc-badge-steps').textContent = `${semitones} st`;
+        document.getElementById('arc-badge-mood').textContent = interval.moodLabel;
+
+        // Dynamically clamp floating pill inside container width so it never clips on mobile
+        const halfBadge = Math.min((badge.offsetWidth || 180) / 2 + 6, outerRect.width / 2);
+        const clampedLeft = Math.max(halfBadge, Math.min(outerRect.width - halfBadge, cx));
+        badge.style.left = `${clampedLeft}px`;
+        badge.style.top = `${Math.max(2, apexY - 24)}px`;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. CLICKABLE SEMITONE RULER & SPACIOUS SHEET MUSIC STAFF ENGRAVING
+     * =========================================================================
+     */
+    function renderSemitoneRuler(semitones) {
+      const container = document.getElementById('semitone-ruler');
+      container.innerHTML = '';
+
+      for (let i = 0; i <= 12; i++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'ruler-cell';
+        cell.title = `Select ${i} half-step${i === 1 ? '' : 's'} (${getIntervalBySemitones(i).name})`;
+
+        if (i === 0) cell.classList.add('is-start');
+        else if (i === semitones) cell.classList.add('is-end');
+        else if (i < semitones) cell.classList.add('is-between');
+
+        cell.textContent = i;
+        cell.addEventListener('click', () => selectIntervalSemitones(i));
+        container.appendChild(cell);
+      }
+
+      const rNote = getNoteByMidi(getActiveRootMidi());
+      const tNote = getNoteByMidi(getActiveTargetMidi());
+      const wholeSteps = (semitones / 2).toFixed(semitones % 2 === 0 ? 0 : 1);
+      document.getElementById('ruler-readout').textContent =
+        `${getNoteLabel(rNote)} → ${getNoteLabel(tNote)} = ${semitones} Half-Steps (${wholeSteps} Whole)`;
+    }
+
+    /**
+     * SPACIOUS, COLLISION-FREE MUSICAL STAFF RENDERER
+     * - 180px horizontal separation in Spaced (Melodic) mode so Minor 2nds,
+     *   accidentals, stems, ledger lines, and labels never crowd or overlap.
+     * - Classic music-engraving offset for 2nds & staggered accidentals in Stacked (Harmonic) mode.
+     */
+    function renderMusicalStaff(rootMidi, targetMidi) {
+      const layer = document.getElementById('staff-dynamic-layer');
+      const spanBadge = document.getElementById('staff-span-label');
+      const tipEl = document.getElementById('staff-sight-tip');
+      const summaryEl = document.getElementById('staff-note-summary');
+
+      layer.innerHTML = '';
+
+      const lowMidi = Math.min(rootMidi, targetMidi);
+      const highMidi = Math.max(rootMidi, targetMidi);
+      const semitones = highMidi - lowMidi;
+      const interval = getIntervalBySemitones(semitones);
+
+      const rNote = getNoteByMidi(lowMidi);
+      const tNote = getNoteByMidi(highMidi);
+
+      const stepToY = (dStep) => 117 - dStep * 6.5;
+
+      const rSpell = getStaffSpelling(rNote);
+      const expectedTargetStep = rSpell.dStep + interval.diatonicSpan;
+      const tSpell = getStaffSpelling(tNote, expectedTargetStep);
+
+      const drawLedgerLines = (cx, dStep) => {
+        let out = '';
+        for (let s = 0; s >= dStep; s -= 2) {
+          const ly = stepToY(s);
+          out += `<line x1="${cx - 17}" y1="${ly}" x2="${cx + 17}" y2="${ly}" stroke="#334155" stroke-width="1.65" stroke-linecap="round" />`;
+        }
+        for (let s = 12; s <= dStep; s += 2) {
+          const ly = stepToY(s);
+          out += `<line x1="${cx - 17}" y1="${ly}" x2="${cx + 17}" y2="${ly}" stroke="#334155" stroke-width="1.65" stroke-linecap="round" />`;
+        }
+        return out;
+      };
+
+      const drawNoteheadAndStem = (cx, dStep, colorHex, stemDir = 'auto') => {
+        const cy = stepToY(dStep);
+        const dir = stemDir === 'auto' ? (dStep < 6 ? 'up' : 'down') : stemDir;
+        let svg = drawLedgerLines(cx, dStep);
+
+        svg += `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="9" transform="rotate(-18 ${cx} ${cy})" fill="${colorHex}" opacity="0.14" />`;
+        svg += `<ellipse cx="${cx}" cy="${cy}" rx="8.4" ry="6" transform="rotate(-20 ${cx} ${cy})" fill="${colorHex}" />`;
+
+        if (dir === 'up') {
+          svg += `<line x1="${cx + 7.6}" y1="${cy - 1}" x2="${cx + 7.6}" y2="${cy - 37}" stroke="${colorHex}" stroke-width="2" stroke-linecap="round" />`;
+        } else {
+          svg += `<line x1="${cx - 7.6}" y1="${cy + 1}" x2="${cx - 7.6}" y2="${cy + 37}" stroke="${colorHex}" stroke-width="2" stroke-linecap="round" />`;
+        }
+
+        return { svg, cy, dir };
+      };
+
+      const drawAccidental = (ax, cy, symbol, colorHex) => {
+        if (!symbol) return '';
+        return `
+          <text
+            x="${ax}"
+            y="${cy + 6.5}"
+            text-anchor="middle"
+            font-size="21"
+            font-weight="700"
+            fill="${colorHex}"
+            style="user-select:none;"
+          >${symbol}</text>
+        `;
+      };
+
+      const drawCaptionPill = (px, roleLabel, noteCaption, colorHex, bgHex, borderHex) => {
+        const text = `${roleLabel} · ${noteCaption}`;
+        const width = Math.max(88, text.length * 7.2 + 22);
+        return `
+          <g filter="url(#pillShadow)">
+            <rect
+              x="${px - width / 2}"
+              y="146"
+              width="${width}"
+              height="26"
+              rx="13"
+              fill="${bgHex}"
+              stroke="${borderHex}"
+              stroke-width="1.2"
+            />
+            <text
+              x="${px}"
+              y="163"
+              text-anchor="middle"
+              font-size="11.5"
+              font-family="JetBrains Mono, ui-monospace, monospace"
+              font-weight="700"
+              fill="${colorHex}"
+            >${text}</text>
+          </g>
+        `;
+      };
+
+      spanBadge.textContent = interval.staffSpan;
+      tipEl.textContent = interval.sightTip;
+      summaryEl.textContent = `${rSpell.caption} → ${tSpell.caption} · ${interval.name} (${semitones} st)`;
+
+      if (state.staffLayout === 'melodic') {
+        // GENEROUS HORIZONTAL SPACING (180px apart) — zero collision for m2, M2, P1, or accidentals
+        const x1 = 215;
+        const x2 = 395;
+
+        const n1 = drawNoteheadAndStem(x1, rSpell.dStep, '#0d9488');
+        const n2 = drawNoteheadAndStem(x2, tSpell.dStep, '#4f46e5');
+
+        const acc1 = drawAccidental(x1 - 26, n1.cy, rSpell.accSymbol, '#0d9488');
+        const acc2 = drawAccidental(x2 - 26, n2.cy, tSpell.accSymbol, '#4f46e5');
+
+        const midX = (x1 + x2) / 2;
+        const top1 = n1.dir === 'up' ? n1.cy - 37 : n1.cy - 9;
+        const top2 = n2.dir === 'up' ? n2.cy - 37 : n2.cy - 9;
+        const slurStartX = n1.dir === 'up' ? x1 + 12 : x1 + 10;
+        const slurEndX = n2.dir === 'up' ? x2 + 4 : x2 - 12;
+        const slurStartY = top1 - 6;
+        const slurEndY = top2 - 6;
+        const highestTop = Math.min(slurStartY, slurEndY);
+        const badgeY = Math.max(4, Math.min(28, highestTop - 26));
+        const arcControlY = Math.max(2, badgeY - 2);
+
+        const bridgeSvg = `
+          <path
+            d="M ${slurStartX} ${slurStartY} Q ${midX} ${arcControlY}, ${slurEndX} ${slurEndY}"
+            fill="none"
+            stroke="url(#staffBridgeGrad)"
+            stroke-width="2"
+            stroke-linecap="round"
+            opacity="0.58"
+          />
+          <g filter="url(#pillShadow)">
+            <rect x="${midX - 44}" y="${badgeY}" width="88" height="23" rx="11.5" fill="#0f172a" fill-opacity="0.92" stroke="rgba(255,255,255,0.28)" />
+            <text x="${midX}" y="${badgeY + 15.5}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="700" fill="#5eead4">
+              ${interval.abbr} · ${semitones}st
+            </text>
+          </g>
+        `;
+
+        const cap1 = drawCaptionPill(x1, 'Root', rSpell.caption, '#0f766e', 'rgba(240, 253, 250, 0.95)', 'rgba(20, 184, 166, 0.45)');
+        const cap2 = drawCaptionPill(x2, 'Target', tSpell.caption, '#4338ca', 'rgba(238, 242, 255, 0.95)', 'rgba(99, 102, 241, 0.45)');
+
+        layer.innerHTML = bridgeSvg + acc1 + acc2 + n1.svg + n2.svg + cap1 + cap2;
+      } else {
+        // STACKED (HARMONIC) MODE — Classic music-engraving offset for 2nds & staggered accidentals
+        const centerX = 305;
+        const diatonicDiff = Math.abs(tSpell.dStep - rSpell.dStep);
+        const isUnisonSamePos = semitones === 0;
+        const isAdjacentSecond = !isUnisonSamePos && diatonicDiff <= 1;
+
+        let x1 = centerX;
+        let x2 = centerX;
+        let stem1 = 'auto';
+        let stem2 = 'auto';
+
+        if (isUnisonSamePos) {
+          x1 = centerX - 16;
+          x2 = centerX + 16;
+        } else if (isAdjacentSecond) {
+          const avgStep = (rSpell.dStep + tSpell.dStep) / 2;
+          stem1 = avgStep < 6 ? 'up' : 'down';
+          stem2 = stem1;
+          x1 = centerX - 8;
+          x2 = centerX + 8;
+        }
+
+        const n1 = drawNoteheadAndStem(x1, rSpell.dStep, '#0d9488', stem1);
+        const n2 = drawNoteheadAndStem(x2, tSpell.dStep, '#4f46e5', stem2);
+
+        let acc1X = Math.min(x1, x2) - 26;
+        let acc2X = Math.min(x1, x2) - 26;
+        if (rSpell.accSymbol && tSpell.accSymbol && Math.abs(n1.cy - n2.cy) < 26) {
+          acc1X = Math.min(x1, x2) - 46;
+          acc2X = Math.min(x1, x2) - 24;
+        }
+
+        const acc1 = drawAccidental(acc1X, n1.cy, rSpell.accSymbol, '#0d9488');
+        const acc2 = drawAccidental(acc2X, n2.cy, tSpell.accSymbol, '#4f46e5');
+
+        const midY = (n1.cy + n2.cy) / 2;
+        const badgeX = Math.max(x1, x2) + 34;
+        const harmonicBadge = `
+          <path
+            d="M ${Math.max(x1, x2) + 18} ${n2.cy} C ${Math.max(x1, x2) + 27} ${n2.cy}, ${Math.max(x1, x2) + 27} ${n1.cy}, ${Math.max(x1, x2) + 18} ${n1.cy}"
+            fill="none"
+            stroke="url(#staffBridgeGrad)"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            opacity="0.65"
+          />
+          <g filter="url(#pillShadow)">
+            <rect x="${badgeX}" y="${midY - 12}" width="84" height="24" rx="12" fill="#0f172a" fill-opacity="0.9" stroke="rgba(255,255,255,0.28)" />
+            <text x="${badgeX + 42}" y="${midY + 4}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="700" fill="#5eead4">
+              ${interval.abbr} · ${semitones}st
+            </text>
+          </g>
+        `;
+
+        const cap1 = drawCaptionPill(230, 'Root', rSpell.caption, '#0f766e', 'rgba(240, 253, 250, 0.95)', 'rgba(20, 184, 166, 0.45)');
+        const cap2 = drawCaptionPill(380, 'Target', tSpell.caption, '#4338ca', 'rgba(238, 242, 255, 0.95)', 'rgba(99, 102, 241, 0.45)');
+
+        layer.innerHTML = acc1 + acc2 + n1.svg + n2.svg + harmonicBadge + cap1 + cap2;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. PRESET CARDS & INSPECTOR RENDERING
+     * =========================================================================
+     */
+    function selectIntervalSemitones(semitones) {
+      let root = Math.min(state.rootMidi, state.targetMidi);
+      if (root + semitones > MAX_MIDI) {
+        root = MAX_MIDI - semitones;
+      }
+      state.rootMidi = root;
+      state.targetMidi = root + semitones;
+      state.awaitingTargetClick = false;
+      document.getElementById('piano-interaction-hint').innerHTML =
+        `Tap <strong>any two keys</strong> (or drag) to measure their interval`;
+      syncAllVisualizers();
+      synth.playInterval(state.rootMidi, state.targetMidi, 'ascending');
+    }
+
+    function renderIntervalCards() {
+      const grid = document.getElementById('interval-grid');
+      grid.innerHTML = '';
+      const activeSt = getCurrentSemitones();
+
+      INTERVALS.forEach(interval => {
+        const isSelected = interval.semitones === activeSt;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `interval-card fam-card-${interval.family}${isSelected ? ' is-selected' : ''}`;
+
+        btn.innerHTML = `
+          <div class="icard-top">
+            <span class="icard-abbr">${interval.abbr}</span>
+            <span class="icard-st">${interval.semitones}st</span>
+          </div>
+          <div class="icard-name">${interval.shortName}</div>
+        `;
+
+        btn.addEventListener('click', () => selectIntervalSemitones(interval.semitones));
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateExploreInspector() {
+      const semitones = getCurrentSemitones();
+      const interval = getIntervalBySemitones(semitones);
+      const rNote = getNoteByMidi(getActiveRootMidi());
+      const tNote = getNoteByMidi(getActiveTargetMidi());
+
+      document.getElementById('detail-abbr').textContent = interval.abbr;
+      document.getElementById('detail-name').textContent = interval.name;
+      document.getElementById('detail-notes-display').innerHTML = `
+        From <span style="color: var(--teal-700); font-weight: 800;">${getNoteLabel(rNote)}</span>
+        to <span style="color: var(--indigo-600); font-weight: 800;">${getNoteLabel(tNote)}</span>
+        • ${semitones} Half-Step${semitones === 1 ? '' : 's'}
+      `;
+
+      const moodBadge = document.getElementById('detail-mood-badge');
+      moodBadge.textContent = interval.moodLabel;
+      moodBadge.className = `mood-pill fam-${interval.family}`;
+
+      document.getElementById('detail-ratio').textContent = interval.ratio;
+      document.getElementById('detail-consonance-pct').textContent = `${interval.consonancePct}%`;
+      document.getElementById('detail-consonance-bar').style.width = `${interval.consonancePct}%`;
+
+      document.getElementById('detail-theory').textContent = interval.theory;
+      const ascEl = document.getElementById('detail-song-asc');
+      ascEl.textContent = interval.songAsc;
+      ascEl.title = interval.songAsc;
+
+      const descEl = document.getElementById('detail-song-desc');
+      descEl.textContent = interval.songDesc;
+      descEl.title = interval.songDesc;
+    }
+
+    function syncAllVisualizers() {
+      const rMidi = getActiveRootMidi();
+      const tMidi = getActiveTargetMidi();
+      const semitones = Math.abs(tMidi - rMidi);
+
+      updatePianoAndArc();
+      renderSemitoneRuler(semitones);
+      renderMusicalStaff(rMidi, tMidi);
+      renderIntervalCards();
+      updateExploreInspector();
+    }
+
+    /**
+     * =========================================================================
+     * 7. EVENT WIRING & INITIALIZATION
+     * =========================================================================
+     */
+    function setActivePill(activeId, groupIds) {
+      groupIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('active', id === activeId);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildPiano();
+      syncAllVisualizers();
+
+      window.addEventListener('resize', updatePianoAndArc);
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => updatePianoAndArc());
+        ro.observe(document.getElementById('piano-outer'));
+      }
+
+      // Accidental Spelling
+      ['both', 'sharp', 'flat'].forEach(mode => {
+        document.getElementById(`acc-${mode}`).addEventListener('click', () => {
+          state.accidentalMode = mode;
+          setActivePill(`acc-${mode}`, ['acc-both', 'acc-sharp', 'acc-flat']);
+          syncAllVisualizers();
+        });
+      });
+
+      // Staff Layout Toggle (Spaced Melodic vs Stacked Harmonic)
+      document.getElementById('staff-layout-melodic').addEventListener('click', () => {
+        state.staffLayout = 'melodic';
+        setActivePill('staff-layout-melodic', ['staff-layout-melodic', 'staff-layout-harmonic']);
+        syncAllVisualizers();
+      });
+
+      document.getElementById('staff-layout-harmonic').addEventListener('click', () => {
+        state.staffLayout = 'harmonic';
+        setActivePill('staff-layout-harmonic', ['staff-layout-melodic', 'staff-layout-harmonic']);
+        syncAllVisualizers();
+      });
+
+      // Keyboard Click Mode Toggle
+      document.getElementById('btn-swap-direction').addEventListener('click', () => {
+        state.clickMode = state.clickMode === 'interval' ? 'audition' : 'interval';
+        state.awaitingTargetClick = false;
+        document.getElementById('click-mode-text').textContent =
+          state.clickMode === 'interval' ? 'Set Interval (2-Click)' : 'Free Play Notes';
+      });
+
+      // Playback Deck
+      document.getElementById('btn-play-asc').addEventListener('click', () => {
+        synth.playInterval(state.rootMidi, state.targetMidi, 'ascending');
+      });
+      document.getElementById('btn-play-desc').addEventListener('click', () => {
+        synth.playInterval(state.rootMidi, state.targetMidi, 'descending');
+      });
+      document.getElementById('btn-play-harm').addEventListener('click', () => {
+        synth.playInterval(state.rootMidi, state.targetMidi, 'harmonic');
+      });
+      document.getElementById('btn-step-count').addEventListener('click', () => {
+        synth.playStepByStep(state.rootMidi, state.targetMidi);
+      });
+
+      // Playable Song Hooks
+      document.getElementById('btn-motif-asc').addEventListener('click', () => {
+        const interval = getIntervalBySemitones(getCurrentSemitones());
+        synth.playMotif(getActiveRootMidi(), interval.motifAsc, false);
+      });
+      document.getElementById('btn-motif-desc').addEventListener('click', () => {
+        const interval = getIntervalBySemitones(getCurrentSemitones());
+        synth.playMotif(getActiveTargetMidi(), interval.motifDesc, true);
+      });
+
+      // Spacebar shortcut to replay current interval
+      window.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName)) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          synth.playInterval(state.rootMidi, state.targetMidi, 'ascending');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

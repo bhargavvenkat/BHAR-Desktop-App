@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Theory of Harmony — Interactive Summary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="../../fonts/google/043eaf733d8e363f4af7b4cb0c49b159.css" rel="stylesheet">
+<script src="../../vendor/gsap.min.js"></script>
+<script src="../../vendor/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#0e1020; --bg2:#1a1340; --ink:#eef0ff; --mute:#a9aed0;
+  --glass:rgba(255,255,255,.07); --edge:rgba(255,255,255,.16);
+  --a:#7aa2ff; --b:#c58bff; --c:#ffc86b;
+  --serif:'Fraunces',Georgia,serif; --sans:'Outfit',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#eef0fb;--bg2:#dcd6f7;--ink:#1b1d3a;--mute:#555a82;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.9);--a:#3d63d8;--b:#8a4fd6;--c:#c9801a}
+}
+:root[data-theme="light"]{--bg:#eef0fb;--bg2:#dcd6f7;--ink:#1b1d3a;--mute:#555a82;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.9);--a:#3d63d8;--b:#8a4fd6;--c:#c9801a}
+:root[data-theme="dark"]{--bg:#0e1020;--bg2:#1a1340;--ink:#eef0ff;--mute:#a9aed0;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.16);--a:#7aa2ff;--b:#c58bff;--c:#ffc86b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);font:300 17px/1.65 var(--sans);min-height:100vh;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;pointer-events:none}
+.o1{width:460px;height:460px;background:var(--a);top:-120px;left:-100px}
+.o2{width:520px;height:520px;background:var(--b);bottom:-160px;right:-120px}
+.o3{width:300px;height:300px;background:var(--c);top:45%;left:55%;opacity:.25}
+main,header,footer{position:relative;z-index:1}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;max-width:94vw;overflow-x:auto}
+nav a,nav button{color:var(--ink);text-decoration:none;font:400 14px var(--sans);padding:8px 14px;border-radius:999px;border:0;background:none;cursor:pointer;white-space:nowrap;transition:background .25s}
+nav a:hover,nav button:hover,nav a.on{background:var(--glass)}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:90px 0 30px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:10px}
+.hero{min-height:100vh;display:grid;align-content:center;padding-top:110px}
+.hero p.lead{max-width:600px;color:var(--mute);margin:22px 0 30px;font-size:1.15rem}
+.hero .by{font-family:var(--serif);font-style:italic;color:var(--c);margin-bottom:14px;font-size:1.1rem}
+.ratio-row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:8px 16px;border-radius:999px;font:400 14px var(--sans)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:linear-gradient(120deg,var(--a),var(--b));color:#fff;text-decoration:none;font-weight:500}
+.sub{color:var(--mute);max-width:640px;margin-bottom:28px}
+/* monochord */
+.mono{padding:28px}
+.mono .out{display:flex;gap:28px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.big{font:400 clamp(2.6rem,7vw,4rem)/1 var(--serif)}
+.note{font:italic 400 1.6rem var(--serif);color:var(--c)}
+.mono svg{width:100%;height:110px;display:block}
+input[type=range]{width:100%;accent-color:var(--b);margin:6px 0 14px}
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.series button{padding:8px 4px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;font:400 13px var(--sans);transition:transform .2s,background .2s}
+.series button:hover{transform:translateY(-3px)}
+.series button.on{background:linear-gradient(120deg,var(--a),var(--b));color:#fff}
+.series em{display:block;font:italic 400 15px var(--serif)}
+/* monochord audio */
+.audio{margin-top:18px;padding-top:16px;border-top:1px solid var(--edge)}
+.abtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.abtns button{padding:9px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;font:400 14px var(--sans);transition:background .25s,transform .2s}
+.abtns button:hover{transform:translateY(-2px)}
+.abtns button.go{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.abtns .tog{display:flex;gap:7px;align-items:center;color:var(--mute);font-size:14px;cursor:pointer;margin-left:6px}
+.abtns .tog input{accent-color:var(--b);width:16px;height:16px}
+.explain{margin-top:12px;color:var(--mute);min-height:4.4em}
+.explain b{color:var(--c);font-weight:500}
+.tip{font-size:.85rem;color:var(--mute);margin-top:6px;opacity:.85}
+/* chapters */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{padding:9px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;font:400 14px var(--sans);transition:background .25s}
+.tabs button[aria-selected=true]{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.panel{padding:30px}
+.panel h3{font-size:1.8rem;margin-bottom:6px}
+.panel .q{font:italic 400 1rem var(--serif);color:var(--c);margin-bottom:14px}
+.panel ul{padding-left:20px}.panel li{margin:7px 0}
+.pg{color:var(--mute);font-size:.9rem;margin-top:14px}
+/* concepts */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{padding:7px 15px;border-radius:999px;border:1px solid var(--edge);background:none;color:var(--ink);cursor:pointer;font:400 14px var(--sans)}
+.filters button.on{background:var(--glass);border-color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{padding:24px;cursor:pointer;transform-style:preserve-3d;will-change:transform}
+.card h3{font-size:1.35rem;margin-bottom:8px}
+.card p{color:var(--mute);font-size:.97rem}
+.card .more{max-height:0;overflow:hidden;opacity:0;color:var(--ink);font-size:.95rem}
+.card.open .more{opacity:1}
+.card .tag{float:right;font-size:.8rem;color:var(--c)}
+/* stats + summary */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{padding:22px;text-align:center}.stat b{display:block;font:400 2.6rem/1.1 var(--serif);color:var(--a)}
+.stat span{color:var(--mute);font-size:.92rem}
+.ten{counter-reset:t;display:grid;gap:12px}
+.ten li{list-style:none;padding:16px 20px 16px 62px;position:relative;counter-increment:t}
+.ten li::before{content:counter(t);position:absolute;left:18px;top:12px;font:400 1.7rem var(--serif);color:var(--b)}
+footer{padding:50px 22px 70px;text-align:center;color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<nav class="glass" aria-label="Sections">
+  <a href="#top" class="on">Overview</a><a href="#monochord">Monochord</a><a href="#chapters">Chapters</a><a href="#concepts">Concepts</a><a href="#summary">Summary</a>
+  <button id="theme" aria-label="Toggle light and dark theme">Theme</button>
+</nav>
+
+<header id="top" class="wrap hero">
+  <p class="by">Ernst Levy · edited by Siegmund Levarie</p>
+  <h1>A Theory<br>of Harmony</h1>
+  <p class="lead">Levy builds harmony from the structure of a single tone. Divide a string by whole numbers, and the major and minor triads, the cadences and the tonal functions all follow from it.</p>
+  <div class="ratio-row"><span class="chip glass">Octave 1:2</span><span class="chip glass">Fifth 2:3</span><span class="chip glass">Major third 4:5</span></div>
+  <p style="margin-top:30px"><a class="btn" href="#monochord">Try the experiment</a></p>
+</header>
+
+<main class="wrap">
+  <section id="monochord">
+    <h2>The monochord experiment</h2>
+    <p class="sub">Levy’s starting point (Chapter 1): divide a string by 2 to 16 and listen to what each division gives. The note names below are the book’s series for a string tuned to c. Divisions 7, 11, 13 and 14 fall between known tones.</p>
+    <div class="glass mono">
+      <div class="out"><span class="big" id="rt">1/1</span><span class="note" id="nt">c</span><span id="ds" style="color:var(--mute)"></span></div>
+      <svg viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="20" y1="55" x2="780" y2="55" stroke="var(--mute)" stroke-width="3" id="str"/>
+        <rect x="14" y="30" width="12" height="50" rx="4" fill="var(--ink)"/>
+        <rect id="bridge" x="774" y="30" width="12" height="50" rx="4" fill="var(--c)"/>
+      </svg>
+      <input type="range" id="div" min="1" max="16" value="1" aria-label="String division">
+      <div class="series" id="series"></div>
+      <div class="audio">
+        <div class="abtns">
+          <button id="pl1" class="go">▶ Play this tone</button>
+          <button id="pl2">Whole string, then this</button>
+          <button id="pl3">Both together</button>
+          <button id="pl4">Play 1→16</button>
+          <label class="tog"><input type="checkbox" id="snd" checked> Sound on</label>
+        </div>
+        <p class="explain" id="exp" aria-live="polite"></p>
+        <p class="tip">Tip: “Whole string, then this” shows and plays the full string first, so you can hear how the shorter string rises. Try “Both together” on 2, 3 and 5 to hear the octave, fifth and third blend.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <h2>Chapter by chapter</h2>
+    <p class="sub">Nine chapters, each opened by a quotation from a Pythagorean or classical source.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="glass panel" id="panel" aria-live="polite"></div>
+  </section>
+
+  <section id="concepts">
+    <h2>Key concepts</h2>
+    <p class="sub">Select a card to expand it. Use the filters to focus on one theme.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="summary">
+    <h2>The book in numbers</h2>
+    <div class="stats" style="margin:18px 0 40px">
+      <div class="glass stat"><b data-n="9">0</b><span>chapters</span></div>
+      <div class="glass stat"><b data-n="16">0</b><span>index of the diatonic scale</span></div>
+      <div class="glass stat"><b data-n="31">0</b><span>notes in the full tone list</span></div>
+      <div class="glass stat"><b data-n="12">0</b><span>tempered tones</span></div>
+    </div>
+    <h2>Levy’s ten-point summary</h2>
+    <ol class="ten" id="ten" style="padding:0;margin-top:18px"></ol>
+  </section>
+</main>
+
+<footer>Summary of Ernst Levy, <em>A Theory of Harmony</em> (SUNY Press, 1985), based on the pages provided.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const chapters=[
+{t:"1 · Tone structure",q:"The Oneness was the beginning of everything. (Diogenes Laërtius)",p:"pp. 1–9",
+ l:["Music happens in the soul; tone is a psycho-physical fact, so theory rests on experiment.","A sonometer (monochord) divided by 2 to 16 gives the senarius series, the first six ratios.","Octave, fifth and third correspond to the numbers 2, 3 and 5.","The overtone series is treated as a coincidence, not the foundation. Theory comes from number operations.","The Tabula Pythagorica interweaves ascending (major) and descending (minor) series."]},
+{t:"2 · Polarity",q:"There were from the beginning two causes of things. (Hippolytus)",p:"pp. 11–17",
+ l:["Two explanations of major and minor: polarity theory and turbidity theory.","Turbidity treats minor as a clouded major, but undertones do not occur in nature.","Polarity treats major and minor as reciprocal, equal forms of the triad. Levy sides with it.","Telluric gravity explains why we hear the minor chord from its top, as F minor rather than C minor.","Absolute conception (generator) and telluric adaptation (gravity) pull against each other."]},
+{t:"3 · The triad",q:"To Shang-Ti, the Highest… (Shu-King)",p:"pp. 19–35",
+ l:["A chord is an organised agglomeration of tones, shaped by one or more generators.","The fifth is “presexual”; adding the third magnetises it and gives the triad a mode.","The third is named the determinant, with the minor third as its complement.","A major triad tends to become dominant, a minor triad subdominant, which yields the primary cadences.","Frequency counts in the dominantic table show tonal hierarchy; inversions are “defective series”."]},
+{t:"4 · Consonance–dissonance",q:"The Similar and the Like would not need harmony. (Philolaos)",p:"pp. 37–41",
+ l:["The triad is the only naturally consonant chord; all others are dissonant.","A triad can still be used as a dissonance, and other chords as consonances.","The pair ontic–gignetic describes the psychological side: being versus becoming."]},
+{t:"5 · The natural seventh",q:"Seven blazing lamps were burning. (Revelation 4:5)",p:"pp. 43–49",
+ l:["The minor seventh makes a chord characteristic: dominant (major) or subdominant (minor).","Levy argues the seventh meant in the seventh chord is the natural seventh (ratio 7).","It reveals the latent dynamism of the triad and can set off chain reactions.","A diagram locates natural-seventh chords in the Pythagorean table."]},
+{t:"6 · Temperament",q:"Nature proceeds from ideas. (Goethe)",p:"pp. 51–63",
+ l:["Harmonic perception senses proportions; melodic perception is logarithmic.","Stacking pure fifths never closes on the octave, which leaves the Pythagorean comma.","Tempering stylises matter: it represents the infinite within the definite.","Tempered intervals suggest norms but are not norms; new scales should come from new harmonic norms."]},
+{t:"7 · Functions of intervals",q:"Were there no tones of different pitch, there could be no harmony. (Heraclitus)",p:"pp. 65–73",
+ l:["Everything is defined through the triad and its constituents, fifth and third.","The index 45 bounds the diatonic intervals (F♯ and G♭ at the edge).","New terms: wholetone as countercomplement, plus the semitone and tritone relations.","A synoptic table of symbols covers the diatonic intervals from C."]},
+{t:"8 · Functions of triads",q:"The world is One; it began to develop from the middle. (Philolaos)",p:"pp. 75–79",
+ l:["The determinant is a direct function, not merely a “relative” chord.","A♭ major in C is the subdeterminant; A minor can still be called the tonic relative.","A table gives each triad’s function in absolute conception and telluric adaptation, plus chromatic chords."]},
+{t:"9 · Nontriadic & compound chords",q:"The ever-moving Divine and the everchanging Mortal. (Philolaos)",p:"pp. 81–92",
+ l:["Chords are classed as indeterminate, determinate with one generator, or with several.","Indeterminate: fifths and fourths, which are preharmonic.","Compound chords include ninth chords, the symmetric determinant chord and the Tristan chord.","Polytonality is analysed as coordinated generators, with short-lived effects."]}
+];
+const concepts=[
+{n:"Senarius",c:"Structure",d:"The first six whole numbers (1–6), whose ratios give octave, fifth and third.",m:"Its wider sense includes every number derived from the first six, limited by an index. The diatonic scale has index 16."},
+{n:"Tabula Pythagorica",c:"Structure",d:"A table where overtone (major) and undertone (minor) series interpenetrate.",m:"Every tone sits at the crossing of a major and a minor series; identity rays can be used as a dividing canon on the monochord."},
+{n:"Polarity",c:"Polarity",d:"Major and minor are reciprocal, equally valid triads.",m:"Reciprocation reproduces an interval in the opposite direction; inversion reproduces a tone in the opposite direction."},
+{n:"Telluric gravity",c:"Polarity",d:"Our inner sense of “down” changes how we hear chords.",m:"It is why the minor chord generated by C is heard as F minor."},
+{n:"Absolute conception ○",c:"Polarity",d:"Harmony seen purely through generators.",m:"In this view there are only dominants; the term subdominant arises in telluric adaptation ⊕."},
+{n:"Determinant",c:"Chords",d:"The third that sets the mode of the triad.",m:"Its reciprocal is the subdeterminant. The minor third is the determinant’s complement."},
+{n:"Complementation",c:"Chords",d:"Inversion inside the fifth.",m:"As a fourth complements a fifth in the octave, a minor third complements the major third in the fifth."},
+{n:"Primary cadences",c:"Chords",d:"A major triad tends toward dominant, a minor toward subdominant.",m:"The oscillation is perpetual; the cadence closes only by a countercurrent or by passing to the opposite side."},
+{n:"Ontic vs gignetic",c:"Perception",d:"Seeing a phenomenon as being versus as becoming.",m:"Consonance and dissonance are natural qualities; ontic–gignetic names the interpretive ones."},
+{n:"Natural seventh",c:"Chords",d:"The seventh partial, used as the seventh in the dominant seventh chord.",m:"It melts into the chord when played in Just intonation, while a tempered seventh stands out."},
+{n:"Temperament",c:"Tuning",d:"A compromise that fits the norms into the octave.",m:"The Pythagorean comma shows pure fifths can’t close the circle. Tempered tones suggest norms but are not norms."},
+{n:"Harmonic norms",c:"Perception",d:"Universal, psychologically real measures such as “octaveness” and “thirdness”.",m:"Levy holds they are discovered, never discarded; they form a hierarchy from the octave toward indistinctness."}
+];
+const tens=["Tone has a structure, testable on the physical level (dividing a string) and the musical level.","Major and minor express the general principle of polarity.","The triad is the norm of our tonal system; the third has a direct function equal in dignity to the fifth.","A major triad tends to function as dominant, a minor triad as subdominant.","A chord is a conglomerate organised by one or several generators.","Ontic–gignetic marks psychological consonance and dissonance, apart from the natural pair.","The seventh in the dominant seventh chord is the natural seventh.","The minor third is the complement of the determinant in the fifth, as the fourth is of the fifth in the octave.","Temperament arises from the need to represent the infinite within the definite.","Traditional and new nomenclature is indicated by shorthand symbols."];
+
+/* monochord */
+const names=["c","c","g","c","e","g","b♭ (low)","c","d","e","f♯ (low)","g","a♭ (low)","b♭ (low)","b","c"];
+const oct=["unison","octave","fifth","double octave","third","fifth","not in the system","octave","wholetone","third","not in the system","fifth","not in the system","not in the system","major seventh","octave"];
+const ser=$("#series"),rng=$("#div");
+for(let i=1;i<=16;i++){const b=document.createElement("button");b.innerHTML=`1/${i}<em>${names[i-1].split(" ")[0]}</em>`;b.onclick=()=>{stopSeries();rng.value=i;setDiv(i);if(snd.checked)playN(i)};ser.append(b)}
+function setDiv(n){
+  n=+n;$("#rt").textContent="1/"+n;$("#nt").textContent=names[n-1];$("#ds").textContent=oct[n-1];
+  const x=20+760/n-6;
+  gsap.to("#bridge",{attr:{x:x+0},duration:.6,ease:"elastic.out(1,.6)"});
+  gsap.to("#str",{attr:{x2:20+760/n},duration:.6,ease:"power3.out"});
+  gsap.fromTo("#str",{attr:{"stroke-width":7}},{attr:{"stroke-width":3},duration:.9,ease:"elastic.out(1,.3)"});
+  [...ser.children].forEach((b,i)=>b.classList.toggle("on",i===n-1));
+  $("#exp").innerHTML=explain(n);
+}
+/* ---- audio feedback for the string ---- */
+const F0=130.81,NN=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
+const snd=$("#snd");let ac,lastT=0,serT=[],serOn=false;
+function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();return ac}
+function tone(f,t0,dur=1.7,vol=.2){
+  const a=ctx(),out=a.createGain();out.gain.value=vol*Math.min(1,Math.pow(F0*2/f,.3));out.connect(a.destination);
+  for(let k=1;k<=6;k++){const fk=f*k;if(fk>9000)break;
+    const o=a.createOscillator(),g=a.createGain(),pk=(1/k)*(k%2?1:.7);o.frequency.value=fk;
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(pk,t0+.008);
+    g.gain.exponentialRampToValueAtTime(.0005,t0+dur/(1+.45*(k-1)));
+    o.connect(g).connect(out);o.start(t0);o.stop(t0+dur+.05)}
+}
+function vibrate(){gsap.fromTo("#str",{y:-9},{y:0,duration:1.4,ease:"elastic.out(1,.12)"})}
+function playN(n){tone(F0*n,ctx().currentTime+.02);vibrate()}
+function explain(n){
+  const f=F0*n,m=69+12*Math.log2(f/440),r=Math.round(m),c=Math.round((m-r)*100),nm=NN[((r%12)+12)%12]+(Math.floor(r/12)-1);
+  if(n===1)return`<b>Whole string.</b> It vibrates at ${F0.toFixed(1)} Hz, the note c. Every other tone is measured against this one.`;
+  const sys=oct[n-1]==="not in the system";
+  let t=`Cutting the string to <b>1/${n}</b> of its length makes it vibrate <b>${n}×</b> faster: ${f.toFixed(1)} Hz, close to ${nm}. `;
+  t+=sys?`This tone falls between the tones of our system, so Levy gives it no name.`:`Octave-reduced, the book calls it the <b>${oct[n-1]}</b> of c.`;
+  if(!sys&&c!==0)t+=` The pure ratio sits ${Math.abs(c)}¢ ${c>0?"sharp":"flat"} of the piano key. That gap is what temperament compromises on.`;
+  return t;
+}
+function stopSeries(){serOn=false;serT.forEach(clearTimeout);serT=[];$("#pl4").textContent="Play 1→16"}
+function show(n){rng.value=n;setDiv(n)}
+$("#pl1").onclick=()=>{stopSeries();playN(+rng.value)};
+$("#pl2").onclick=()=>{stopSeries();const n=+rng.value;if(n===1){playN(1);return}
+  show(1);playN(1);serT.push(setTimeout(()=>{show(n);playN(n)},1300))};
+$("#pl3").onclick=()=>{stopSeries();const n=+rng.value,t=ctx().currentTime+.02;tone(F0,t,2.2);tone(F0*n,t,2.2);vibrate()};
+$("#pl4").onclick=()=>{if(serOn){stopSeries();return}
+  serOn=true;$("#pl4").textContent="■ Stop";
+  for(let i=1;i<=16;i++)serT.push(setTimeout(()=>{show(i);playN(i);if(i===16)serT.push(setTimeout(stopSeries,900))},(i-1)*700))};
+rng.oninput=e=>{stopSeries();setDiv(e.target.value);const now=performance.now();if(snd.checked&&now-lastT>140){lastT=now;playN(+e.target.value)}};
+
+/* chapters */
+const tabs=$("#tabs"),panel=$("#panel");
+function showCh(i){
+  const c=chapters[i];
+  [...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+  panel.innerHTML=`<h3>${c.t}</h3><p class="q">${c.q}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join("")}</ul><p class="pg">${c.p}</p>`;
+  gsap.fromTo(panel.children,{y:18,opacity:0},{y:0,opacity:1,stagger:.08,duration:.5,ease:"power2.out"});
+  gsap.from(panel.querySelectorAll("li"),{x:-14,opacity:0,stagger:.07,delay:.15,duration:.45});
+}
+chapters.forEach((c,i)=>{const b=document.createElement("button");b.role="tab";b.textContent=c.t.split(" · ")[0]+" · "+c.t.split(" · ")[1].split(" ")[0];b.title=c.t;b.onclick=()=>showCh(i);tabs.append(b)});
+
+/* concepts */
+const grid=$("#grid"),fl=$("#filters");
+const cats=["All",...new Set(concepts.map(c=>c.c))];
+cats.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c;if(!i)b.className="on";b.onclick=()=>{[...fl.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");drawCards(c)};fl.append(b)});
+function drawCards(cat){
+  grid.innerHTML="";
+  concepts.filter(c=>cat==="All"||c.c===cat).forEach(c=>{
+    const d=document.createElement("article");d.className="glass card";d.tabIndex=0;
+    d.innerHTML=`<span class="tag">${c.c}</span><h3>${c.n}</h3><p>${c.d}</p><div class="more"><p style="margin-top:10px;color:var(--ink)">${c.m}</p></div>`;
+    const tg=()=>{const o=d.classList.toggle("open");gsap.to(d.querySelector(".more"),{maxHeight:o?200:0,opacity:o?1:0,duration:.45,ease:"power2.inOut"})};
+    d.onclick=tg;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}};
+    d.onmousemove=e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(d,{rotationY:x*8,rotationX:-y*8,transformPerspective:700,duration:.3})};
+    d.onmouseleave=()=>gsap.to(d,{rotationX:0,rotationY:0,duration:.5});
+    grid.append(d);
+  });
+  gsap.from(grid.children,{scale:.92,opacity:0,stagger:.05,duration:.45,ease:"back.out(1.6)"});
+}
+
+/* summary list */
+tens.forEach(t=>{const li=document.createElement("li");li.className="glass";li.textContent=t;$("#ten").append(li)});
+
+/* theme */
+$("#theme").onclick=()=>{const r=document.documentElement,dark=getComputedStyle(r).getPropertyValue("--bg").trim()==="#0e1020";r.dataset.theme=dark?"light":"dark"};
+
+/* init + animation */
+showCh(0);drawCards("All");setDiv(1);
+if(window.gsap){
+  gsap.registerPlugin(ScrollTrigger);
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    gsap.timeline({defaults:{ease:"power3.out"}})
+      .from("nav",{y:-60,opacity:0,duration:.7})
+      .from(".hero .by",{opacity:0,y:20,duration:.6},"-=.3")
+      .from(".hero h1",{opacity:0,y:50,duration:1,skewY:3},"-=.3")
+      .from(".hero .lead",{opacity:0,y:20,duration:.7},"-=.5")
+      .from(".chip",{opacity:0,scale:.7,stagger:.12,duration:.5,ease:"back.out(2)"},"-=.3")
+      .from(".hero .btn",{opacity:0,y:16,duration:.5},"-=.2");
+    gsap.to(".o1",{x:160,y:120,duration:14,repeat:-1,yoyo:true,ease:"sine.inOut"});
+    gsap.to(".o2",{x:-140,y:-100,duration:16,repeat:-1,yoyo:true,ease:"sine.inOut"});
+    gsap.to(".o3",{x:-120,y:80,duration:11,repeat:-1,yoyo:true,ease:"sine.inOut"});
+    gsap.from(".mono",{scrollTrigger:{trigger:".mono",start:"top 85%"},y:60,opacity:0,duration:.9});
+    gsap.from(".ten li",{scrollTrigger:{trigger:".ten",start:"top 85%"},x:-40,opacity:0,stagger:.08,duration:.6});
+    gsap.from(".stat",{scrollTrigger:{trigger:".stats",start:"top 88%"},y:30,opacity:0,stagger:.1,duration:.6});
+  }
+  document.querySelectorAll("[data-n]").forEach(el=>{
+    const o={v:0};
+    gsap.to(o,{v:+el.dataset.n,duration:1.6,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 92%"},onUpdate:()=>el.textContent=Math.round(o.v)});
+  });
+  document.querySelectorAll("nav a").forEach(a=>{
+    const t=document.querySelector(a.getAttribute("href"));
+    ScrollTrigger.create({trigger:t,start:"top 55%",end:"bottom 55%",onToggle:s=>s.isActive&&(document.querySelectorAll("nav a").forEach(x=>x.classList.remove("on")),a.classList.add("on"))});
+  });
+}
+</script>
+</body>
+</html>

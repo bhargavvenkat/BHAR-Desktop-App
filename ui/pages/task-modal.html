@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- This is a component, not a full page -->
+<div id="task-modal-overlay" class="auth-modal-overlay">
+    <div class="auth-modal-content">
+        <button id="close-task-modal-btn" class="close-modal-btn" aria-label="Close">×</button>
+        
+        <h2>What are you working on?</h2>
+        <p class="modal-subtitle">Give your focus session a name to stay on track.</p>
+        
+        <form id="task-name-form">
+            <div class="form-group">
+                <label for="task-name-input">Task Name</label>
+                <input type="text" id="task-name-input" name="task" required autocomplete="off" placeholder="e.g., Design new UI, Study Chapter 5...">
+            </div>
+            
+            <button type="submit" class="btn-primary">Start Session</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,384 @@
+/* === IMPORTS & FONTS === */
+@import url('../fonts/google/6e7cce6b4f49b30ff1a41922c3670456.css');
+
+@font-face {
+    font-family: 'Bravura';
+    src: url('../assets/fonts/bravura/Bravura.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* === FIERY ROOT VARIABLES === */
+:root {
+    --aurora-sky-deep: #281403; /* Deep, dark orange-brown */
+    --aurora-sky-panel: rgba(40, 20, 3, 0.75); /* Semi-transparent panel color */
+    
+    --aurora-primary-accent: #f97316; /* Bright Orange */
+    --aurora-secondary-accent: #facc15; /* Bright Yellow/Gold */
+    --aurora-tertiary-accent: #fb923c; /* Medium Orange */
+    
+    --aurora-text-main: #f8f8f2; /* Off-white for text */
+    --aurora-text-muted: #fed7aa; /* Light peachy-orange for muted text */
+    
+    --aurora-border: #78350f; /* Warm, muted brown-orange */
+
+    --orb-gradient-start: #451a03; /* Dark, rich orange-brown for orb center */
+    --orb-gradient-end: #281403; /* Deepest dark brown for orb edge */
+    --orb-highlight-color: rgba(249, 115, 22, 0.7); /* Main accent for highlights */
+
+    --font-main: 'Poppins', sans-serif;
+    --font-music: 'Bravura', sans-serif;
+}
+
+/* === RESET & BACKGROUND === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--aurora-text-main);
+    background-color: var(--aurora-sky-deep); /* Fallback */
+    background-image: url('../assets/img/music-of-spheres.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+/* === LAYOUT === */
+.aurora-container {
+    display: grid;
+    height: 100vh;
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "menu kitchen"
+        "menu counter";
+    background-color: rgba(40, 20, 3, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+.rhythm-menu { grid-area: menu; }
+.rhythm-core { grid-area: kitchen; }
+.music-counter { grid-area: counter; }
+
+/* === RHYTHM MENU === */
+.rhythm-menu {
+    display: flex;
+    /* MODIFICATION: Removed background and border */
+    background-color: transparent;
+    border-right: none;
+    padding: 2rem 0;
+    flex-direction: column;
+}
+
+.rhythm-menu header {
+    padding: 0 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.rhythm-menu h2 {
+    font-size: 2rem;
+    color: var(--aurora-tertiary-accent);
+    font-weight: 700;
+}
+
+#menu-list {
+    list-style-type: none;
+}
+
+#menu-list li a {
+    display: block;
+    color: var(--aurora-text-main);
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    border-left: 5px solid transparent;
+    transition: background-color 0.2s ease, border-left-color 0.2s ease;
+}
+
+#menu-list li a:hover {
+    background-color: rgba(251, 146, 60, 0.1);
+    box-shadow: inset 5px 0 0 var(--aurora-tertiary-accent);
+}
+
+#menu-list li a.active {
+    background-color: rgba(249, 115, 22, 0.15);
+    color: var(--aurora-primary-accent);
+    border-left-color: var(--aurora-primary-accent);
+}
+
+/* === RHYTHM CORE === */
+.rhythm-core {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.lesson-header h1 {
+    font-size: 3.5rem;
+    color: var(--aurora-primary-accent);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+}
+
+.note-type {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--aurora-text-muted);
+    margin-bottom: 0.75rem;
+    opacity: 0.9;
+}
+
+.orb-display {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+#orb-container {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(ellipse at center, var(--orb-gradient-start) 0%, var(--orb-gradient-end) 100%);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 15px rgba(255, 255, 255, 0.05),
+        0 0 20px rgba(249, 115, 22, 0.2);
+}
+
+.orb-crust {
+    fill: none;
+    stroke: var(--aurora-border);
+    stroke-width: 4;
+}
+
+.orb-cheese {
+    fill: url(#orb-gradient);
+}
+
+.orb-highlight-slice {
+    fill: transparent;
+    stroke: none;
+    transition: fill 0.15s ease;
+}
+
+.orb-highlight-slice.is-active {
+    fill: var(--orb-highlight-color);
+    filter: drop-shadow(0 0 4px var(--aurora-primary-accent));
+}
+
+/* === CONTROLS === */
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#play-button {
+    position: relative;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 1.5rem;
+    padding: 0.8rem 3rem;
+    border-radius: 50px;
+    border: 2px solid var(--aurora-primary-accent);
+    background-color: transparent;
+    color: var(--aurora-primary-accent);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+#play-button:hover {
+    background-color: var(--aurora-primary-accent);
+    color: var(--aurora-text-main);
+    box-shadow: 0 0 20px var(--aurora-primary-accent);
+}
+
+#play-button:active::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(249, 115, 22, 0.2);
+    transform: translate(-50%, -50%) scale(0);
+    border-radius: 50%;
+    animation: ripple 0.5s ease-out;
+    z-index: -1;
+}
+
+@keyframes ripple {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* === ENHANCED TEMPO CONTROL === */
+#tempo-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    height: 6px;
+    background: var(--aurora-border);
+    border-radius: 3px;
+    outline: none;
+    transition: opacity .2s;
+}
+#tempo-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--aurora-primary-accent);
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid var(--aurora-text-main);
+    transition: box-shadow 0.2s;
+}
+#tempo-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--aurora-primary-accent);
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid var(--aurora-text-main);
+    transition: box-shadow 0.2s;
+}
+#tempo-slider:hover::-webkit-slider-thumb { box-shadow: 0 0 10px var(--aurora-primary-accent); }
+#tempo-slider:hover::-moz-range-thumb { box-shadow: 0 0 10px var(--aurora-primary-accent); }
+
+
+/* === MUSIC COUNTER === */
+.music-counter {
+    /* MODIFICATION: Removed background and border */
+    background-color: transparent;
+    border-top: none;
+    padding: 1.5rem 2rem;
+}
+
+.music-counter h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--aurora-text-muted);
+}
+
+#notation-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#staff-display {
+    height: 100px;
+    background-image:
+        linear-gradient(to bottom, transparent 19px, var(--aurora-border) 20px),
+        linear-gradient(to bottom, transparent 39px, var(--aurora-border) 40px),
+        linear-gradient(to bottom, transparent 59px, var(--aurora-border) 60px),
+        linear-gradient(to bottom, transparent 79px, var(--aurora-border) 80px);
+    background-size: 100% 20px;
+    background-repeat: repeat-y;
+    border-left: 2px solid var(--aurora-text-main);
+    border-right: 2px solid var(--aurora-text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-left: 40px; /* Add padding to make space for the time signature */
+}
+
+/* NEW: Styles for Time Signature */
+.time-signature {
+    position: absolute;
+    left: 12px;
+    top: 20px; /* Aligns with the top line of the staff */
+    height: 60px; /* Spans the middle three spaces of the staff */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif; /* Use a clear sans-serif font */
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: var(--aurora-text-main);
+    line-height: 0.95;
+    z-index: 5;
+}
+
+#playhead {
+    position: absolute;
+    top: -10px;
+    bottom: -10px;
+    left: 0;
+    width: 3px;
+    background-color: var(--aurora-secondary-accent);
+    border-radius: 2px;
+    box-shadow: 0 0 10px var(--aurora-secondary-accent);
+    transition: left 0.05s linear;
+}
+
+.music-note {
+    font-family: var(--font-music);
+    font-size: 3rem;
+    color: var(--aurora-text-main);
+    transition: all 0.1s ease;
+    line-height: 1;
+    position: relative;
+    top: 0.35em;
+}
+
+.music-note.is-active {
+    color: var(--aurora-primary-accent);
+    text-shadow: 0 0 10px var(--aurora-primary-accent);
+    transform: scale(1.05);
+}
+
+#staff-display.is-dense .music-note {
+    font-size: 2.7rem;
+    top: 0.2em;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 850px) {
+    body { overflow: auto; }
+    .aurora-container {
+        display: grid;
+        height: auto;
+        min-height: 100vh;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            "menu"
+            "kitchen"
+            "counter";
+    }
+    .rhythm-menu { padding: 1rem 0; background-color: var(--aurora-sky-panel); }
+    .rhythm-core { padding: 2rem 1rem; min-height: 60vh; }
+    #orb-container { width: 280px; height: 280px; }
+    .lesson-header h1 { font-size: 2.5rem; }
+    .controls { flex-direction: column; gap: 1.5rem; }
+    .music-counter { padding: 1.5rem 1rem; background-color: var(--aurora-sky-panel); }
+}

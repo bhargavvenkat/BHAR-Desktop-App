@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BHAR Dashboard</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://identitytoolkit.googleapis.com https://firestore.googleapis.com https://www.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self';">
+
+    <!-- Data Analytics -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-WHQH2P2RMQ'); // <<< MAKE SURE THIS IS G-WHQH2P2RMQ
+    </script>
+
+
+ <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/logo-icon-192.png">
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0D1117">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/logo-icon-192.png">
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts request -->
+    <link href="fonts/google/1be5dac93db69895065296e3f1ff685f.css" rel="stylesheet">
+
+    <!-- Your Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0D1117">
+    <link rel="apple-touch-icon" href="/assets/img/logo-icon.png">
+</head>
+<body>
+    <div class="background-aurora"></div>
+
+    <div id="landing-page" class="no-select">
+        <div class="logo-container">
+            <img src="assets/img/logo.png" alt="B-H-A-R Logo" class="landing-logo">
+            <span class="ripple"></span>
+            <span class="ripple"></span>
+            <span class="ripple"></span>
+        </div>
+        <button id="enter-button" class="btn-enter">Enter</button>
+    </div>
+
+    <!-- The dashboard element is no longer needed on this page -->
+    <main class="dashboard hidden"></main>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- App Config (must load before firebase-init) -->
+    <script src="js/config.js"></script>
+
+    <!-- Your Firebase Init Script -->
+    <script src="js/firebase-shim.js"></script>
+
+    <!-- Your Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+
+    </body>
+</html>

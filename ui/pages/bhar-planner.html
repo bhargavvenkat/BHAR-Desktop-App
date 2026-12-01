@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BHAR Planner — a compact kanban board for tasks, ideas, meetings and releases.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://*.gstatic.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src 'self';">
+    <title>BHAR Planner — Studio Board</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="../fonts/google/b93c3e7097578d6c2b83a381145d7cc8.css" rel="stylesheet">
+
+    <!-- GSAP + Flip Plugin via CDN -->
+    <script src="../vendor/gsap.min.js"></script>
+    <script src="../vendor/Flip.min.js"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../css/bhar-planner.css">
+
+    <!-- Firebase config (must load before the module script) -->
+    <script src="../js/config.js"></script>
+</head>
+<body>
+    <!-- Ambient Pastel Mesh Background -->
+    <div id="ambient-bg" class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Main Application Shell -->
+    <div id="app-shell" class="app-shell">
+        <!-- Mobile Sidebar Backdrop (inside the shell so it stacks below the drawer) -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <!-- Navigation Sidebar -->
+        <aside id="sidebar" class="sidebar glass-shell" role="navigation" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo-wrap">
+                        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="18" rx="2" fill="currentColor"/>
+                            <rect x="14" y="3" width="7" height="11" rx="2" fill="currentColor" opacity="0.75"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="brand-text">BHAR Planner</span>
+                        <span class="brand-sub">Studio Workspace</span>
+                    </div>
+                </div>
+                <button class="btn-icon mobile-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Workspace views">
+                <div class="nav-section-label">BOARD</div>
+                <button class="nav-item active" data-view="kanban" aria-current="page">
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="4.5" height="16" rx="1.2" fill="currentColor"/>
+                        <rect x="9.75" y="4" width="4.5" height="11" rx="1.2" fill="currentColor" opacity="0.8"/>
+                        <rect x="16.5" y="4" width="4.5" height="14" rx="1.2" fill="currentColor" opacity="0.6"/>
+                    </svg>
+                    <span>Studio Board</span>
+                    <span class="nav-badge" id="sidebar-total-count">0</span>
+                </button>
+
+                <div class="nav-section-label" style="margin-top: var(--space-4);">QUICK FILTERS</div>
+                <button class="nav-filter-item active" data-quick-filter="all">
+                    <span class="dot dot-all"></span>
+                    <span>All Cards</span>
+                </button>
+                <button class="nav-filter-item" data-quick-filter="high">
+                    <span class="dot dot-high"></span>
+                    <span>High Priority</span>
+                </button>
+                <button class="nav-filter-item" data-quick-filter="task">
+                    <span class="dot dot-task"></span>
+                    <span>Tasks</span>
+                </button>
+                <button class="nav-filter-item" data-quick-filter="idea">
+                    <span class="dot dot-idea"></span>
+                    <span>Ideas</span>
+                </button>
+                <button class="nav-filter-item" data-quick-filter="meeting">
+                    <span class="dot dot-meeting"></span>
+                    <span>Meetings</span>
+                </button>
+            </nav>
+
+            <!-- Workspace Completion Widget -->
+            <div class="progress-widget glass-card">
+                <div class="progress-header">
+                    <span class="progress-title">Completion</span>
+                    <span class="progress-percent" id="progress-percent">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+                <p class="progress-caption" id="progress-caption">0 of 0 cards done</p>
+            </div>
+
+            <div class="sidebar-footer glass-card">
+                <div class="user-profile" id="user-profile">
+                    <div class="user-avatar" id="user-avatar">B</div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Guest</span>
+                        <span class="user-email" id="user-email">Not signed in</span>
+                    </div>
+                    <button class="btn-icon user-signout-btn" id="user-signout-btn" title="Sign out" aria-label="Sign out" hidden>
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <polyline points="16 17 21 12 16 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Viewport -->
+        <main id="workspace" class="workspace" role="main">
+            <!-- Top Bar -->
+            <header class="top-bar glass-shell">
+                <div class="top-bar-left">
+                    <button class="btn-icon mobile-menu-btn glass-card" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="4" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <div class="title-block">
+                        <div class="breadcrumb">Workspace / <span>Planner</span></div>
+                        <h1 class="page-title" id="page-title">Studio Board</h1>
+                    </div>
+                </div>
+
+                <div class="top-bar-right">
+                    <div class="sync-status glass-card" id="sync-status" aria-live="polite">
+                        <span class="sync-indicator" id="sync-indicator"></span>
+                        <span class="sync-text" id="sync-text">Connecting…</span>
+                    </div>
+                    <button class="btn btn-primary" id="global-add-btn" aria-label="Add new card" disabled>
+                        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                            <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                        </svg>
+                        <span id="global-add-label">New Card</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- View: Kanban Board -->
+            <section id="view-kanban" class="view-container active" role="region" aria-label="Studio Kanban Board">
+                <!-- Sign-in Gate -->
+                <div class="auth-gate" id="auth-gate" hidden>
+                    <div class="auth-gate-card glass-card">
+                        <div class="auth-gate-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22">
+                                <rect x="4" y="10" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="12" cy="15" r="1.4" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h2 class="auth-gate-title" id="auth-gate-title">Sign in to your studio board</h2>
+                        <p class="auth-gate-text" id="auth-gate-text">Your cards are stored in Firestore and stay in sync across every device.</p>
+
+                        <form class="auth-form" id="planner-signin-form" autocomplete="on">
+                            <label class="auth-field">
+                                <span>Email</span>
+                                <input type="email" id="planner-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                            </label>
+                            <label class="auth-field">
+                                <span>Password</span>
+                                <input type="password" id="planner-password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+                            </label>
+                            <p class="auth-error" id="planner-auth-error" role="alert" hidden></p>
+                            <button class="btn btn-primary auth-submit" type="submit" id="planner-signin-btn">
+                                <span class="btn-text">Sign in</span>
+                                <span class="btn-loader" hidden></span>
+                            </button>
+                        </form>
+                        <p class="auth-footnote">New to BHAR? <a href="../index.html">Create an account</a></p>
+                    </div>
+                </div>
+
+                <!-- Filter & View Properties Bar -->
+                <div class="kanban-toolbar glass-card" id="kanban-toolbar" hidden>
+                    <div class="kanban-filters">
+                        <div class="filter-group search-group">
+                            <label for="filter-search" class="visually-hidden">Search cards</label>
+                            <div class="search-wrapper">
+                                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                                    <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <input type="search" id="filter-search" class="filter-input" placeholder="Search cards, tags, people… (⌘K)" aria-label="Search cards">
+                            </div>
+                        </div>
+
+                        <div class="filter-row-selects">
+                            <div class="filter-group select-group">
+                                <label for="filter-type" class="visually-hidden">Filter by category</label>
+                                <select id="filter-type" class="filter-select" aria-label="Filter by category">
+                                    <option value="">All Categories</option>
+                                    <option value="task">Task</option>
+                                    <option value="idea">Idea</option>
+                                    <option value="meeting">Meeting</option>
+                                    <option value="research">Research</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group select-group">
+                                <label for="filter-priority" class="visually-hidden">Filter by priority</label>
+                                <select id="filter-priority" class="filter-select" aria-label="Filter by priority">
+                                    <option value="">All Priorities</option>
+                                    <option value="high">High</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="low">Low</option>
+                                </select>
+                            </div>
+
+                            <div class="toolbar-actions">
+                                <button class="btn btn-ghost btn-sm" id="clear-filters-btn" hidden>Reset</button>
+                                <button class="btn btn-ghost btn-icon" id="kanban-view-toggle" aria-label="Toggle compact view" title="Toggle compact card view">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                        <rect x="3" y="4" width="7" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                        <rect x="14" y="4" width="7" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                        <rect x="3" y="15" width="7" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                        <rect x="14" y="15" width="7" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Stage Switcher Pills (Visible on Mobile/Tablet) -->
+                <div class="mobile-stage-tabs" id="mobile-stage-tabs" role="tablist" aria-label="Jump to column" hidden>
+                    <button class="stage-tab active" data-jump-status="todo" role="tab">To Do <span id="tab-count-todo">0</span></button>
+                    <button class="stage-tab" data-jump-status="doing" role="tab">In Progress <span id="tab-count-doing">0</span></button>
+                    <button class="stage-tab" data-jump-status="done" role="tab">Done <span id="tab-count-done">0</span></button>
+                </div>
+
+                <!-- Interactive Kanban Columns -->
+                <div class="kanban-board" id="kanban-board" role="list" aria-label="Kanban columns" hidden>
+                    <!-- Columns rendered dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         Card Detail View — full-page AppFlowy-style row page
+         Rendered by openCardDetail() in js/bhar-planner.js
+         ===================================================================== -->
+    <section id="card-detail-view" class="card-detail-view" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+        <div class="detail-surface">
+            <header class="detail-topbar">
+                <div class="detail-breadcrumbs" aria-label="Breadcrumb">
+                    <button type="button" class="crumb-board" id="detail-board-crumb">Studio Board</button>
+                    <svg class="crumb-sep" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><polyline points="9 6 15 12 9 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="crumb-status" id="detail-status-crumb">To Do</span>
+                    <svg class="crumb-sep" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><polyline points="9 6 15 12 9 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="crumb-current" id="detail-title-crumb">Card</span>
+                </div>
+                <div class="detail-topbar-actions">
+                    <button type="button" class="detail-icon-btn" id="detail-favorite-btn" aria-label="Add to favorites" aria-pressed="false" title="Favorite">
+                        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                            <polygon points="12 3 14.9 8.9 21.4 9.9 16.7 14.5 17.8 21 12 17.9 6.2 21 7.3 14.5 2.6 9.9 9.1 8.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="detail-icon-btn detail-icon-danger" id="detail-delete-btn" aria-label="Delete card" title="Delete card">
+                        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                            <polyline points="4 7 20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <span class="detail-actions-divider" aria-hidden="true"></span>
+                    <button type="button" class="detail-back-btn" id="detail-close-btn">
+                        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><polyline points="15 18 9 12 15 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Back to board</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="detail-scroll" id="detail-scroll">
+                <div class="detail-body">
+                    <h1 id="detail-title" class="detail-title" contenteditable="true" role="textbox" aria-label="Card title" spellcheck="true" data-placeholder="Untitled card"></h1>
+
+                    <div class="detail-properties" id="detail-properties" aria-label="Card properties"></div>
+
+                    <div class="detail-add-property-wrap">
+                        <button type="button" class="detail-add-property-btn" id="detail-add-property-btn">
+                            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                            New property
+                        </button>
+
+                        <div class="add-property-popover" id="add-property-popover" hidden>
+                            <div class="popover-field">
+                                <label for="new-property-name">Name</label>
+                                <input type="text" id="new-property-name" placeholder="e.g. Client" maxlength="60" autocomplete="off">
+                            </div>
+                            <div class="popover-field">
+                                <label for="new-property-type">Type</label>
+                                <select id="new-property-type">
+                                    <option value="text">Text</option>
+                                    <option value="select">Select / Tag</option>
+                                    <option value="date">Date</option>
+                                    <option value="checkbox">Checkbox</option>
+                                    <option value="url">URL</option>
+                                </select>
+                            </div>
+                            <div class="popover-field" id="new-property-options-wrap" hidden>
+                                <label for="new-property-options">Options</label>
+                                <input type="text" id="new-property-options" placeholder="Comma-separated, e.g. Low, Medium, High" autocomplete="off">
+                            </div>
+                            <div class="popover-actions">
+                                <button type="button" class="btn btn-ghost btn-sm" id="new-property-cancel">Cancel</button>
+                                <button type="button" class="btn btn-primary btn-sm" id="new-property-submit">Add property</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section class="detail-comments" aria-label="Comments">
+                        <div class="detail-section-heading">
+                            <h2>Comments</h2>
+                            <span class="comment-count" id="detail-comment-count">0</span>
+                        </div>
+                        <div class="comment-list" id="detail-comment-list"></div>
+
+                        <form class="comment-form" id="detail-comment-form" autocomplete="off">
+                            <div class="comment-input-wrap">
+                                <span class="comment-avatar" id="detail-comment-avatar">Y</span>
+                                <input type="text" id="detail-comment-input" class="comment-input" placeholder="Reply or mention with @" aria-label="Write a comment" maxlength="500">
+                                <button type="submit" class="btn btn-primary btn-sm comment-send" id="detail-comment-send">Send</button>
+                            </div>
+                            <div class="mention-popover" id="mention-popover" role="listbox" aria-label="Mention a teammate" hidden></div>
+                        </form>
+                    </section>
+
+                    <hr class="detail-divider">
+
+                    <div class="blocks-editor" id="blocks-editor" aria-label="Card document"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slash command menu (fixed, positioned under the caret) -->
+        <div class="slash-menu" id="slash-menu" role="listbox" aria-label="Insert block" hidden></div>
+    </section>
+
+    <!-- Global Modals Container -->
+    <div id="modals-container" aria-live="polite"></div>
+
+    <!-- Card Details Modal Template -->
+    <template id="editor-modal-template">
+        <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+            <div class="modal-container glass-popover editor-modal">
+                <button class="modal-close" type="button" aria-label="Close editor">&times;</button>
+
+                <form class="editor-form" id="editor-form">
+                    <div class="modal-header-block">
+                        <span class="modal-eyebrow">CARD DETAILS</span>
+                        <h2 id="editor-modal-title" class="visually-hidden">Card details</h2>
+                        <input type="text" name="title" id="item-title" class="modal-title-input" placeholder="Card title" required maxlength="120" aria-label="Card title">
+                    </div>
+
+                    <input type="hidden" name="itemId" id="item-id">
+
+                    <!-- Properties -->
+                    <div class="property-section">
+                        <div class="property-section-label">Properties</div>
+                        <div class="property-grid">
+                            <label class="property-field">
+                                <span class="property-label">Status</span>
+                                <select name="status" id="item-status" class="property-control">
+                                    <option value="todo">To Do</option>
+                                    <option value="doing">In Progress</option>
+                                    <option value="done">Done</option>
+                                </select>
+                            </label>
+
+                            <label class="property-field">
+                                <span class="property-label">Priority</span>
+                                <select name="priority" id="item-priority" class="property-control">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </label>
+
+                            <label class="property-field">
+                                <span class="property-label">Category</span>
+                                <select name="type" id="item-type-select" class="property-control">
+                                    <option value="task">Task</option>
+                                    <option value="idea">Idea</option>
+                                    <option value="meeting">Meeting</option>
+                                    <option value="research">Research</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </label>
+
+                            <label class="property-field">
+                                <span class="property-label">Due date</span>
+                                <input type="date" name="dueDate" id="item-due" class="property-control">
+                            </label>
+
+                            <label class="property-field">
+                                <span class="property-label">Assignee</span>
+                                <input type="text" name="assignee" id="item-assignee" class="property-control" placeholder="Name or team" autocomplete="off">
+                            </label>
+
+                            <label class="property-field">
+                                <span class="property-label">Tags</span>
+                                <input type="text" name="tags" id="item-tags" class="property-control" placeholder="e.g. research, client" autocomplete="off">
+                            </label>
+                        </div>
+                    </div>
+
+                    <label class="form-group description-group">
+                        <span class="form-label">Description</span>
+                        <textarea name="description" id="item-description" class="form-textarea" placeholder="Add context, links or next steps…" rows="4"></textarea>
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-ghost editor-delete-btn" id="editor-delete-btn" hidden>Delete card</button>
+                        <div class="actions-right">
+                            <button type="button" class="btn btn-ghost" id="editor-cancel-btn">Cancel</button>
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-text">Save card</span>
+                                <span class="btn-loader" hidden></span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <!-- Application Script -->
+    <script type="module" src="../js/bhar-planner.js"></script>
+</body>
+</html>

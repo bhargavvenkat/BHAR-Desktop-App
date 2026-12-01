@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "name": "BHAR Music — 8-Track Mini DAW",
+    "version": "1.0.0",
+    "author": "BHAR Music Studio",
+    "sampleRate": 48000,
+    "maxTracks": 8
+  },
+  "defaults": {
+    "bpm": 120,
+    "timeSignature": "4/4",
+    "key": "C minor",
+    "masterVolume": 0.85,
+    "metronomeVolume": 0.4
+  },
+  "trackColors": [
+    "#00F0FF",
+    "#7C3AED",
+    "#F43F5E",
+    "#FACC15",
+    "#22C55E",
+    "#FB923C",
+    "#38BDF8",
+    "#E879F9"
+  ],
+  "trackPresets": [
+    { "name": "Lead Vox", "color": "#00F0FF", "icon": "🎙️" },
+    { "name": "Backing Vox", "color": "#7C3AED", "icon": "🎤" },
+    { "name": "Electric Guitar", "color": "#F43F5E", "icon": "🎸" },
+    { "name": "Bass", "color": "#FACC15", "icon": "🎸" },
+    { "name": "Drums", "color": "#22C55E", "icon": "🥁" },
+    { "name": "Keys / Synth", "color": "#FB923C", "icon": "🎹" },
+    { "name": "Strings / Pad", "color": "#38BDF8", "icon": "🎻" },
+    { "name": "FX / Ambience", "color": "#E879F9", "icon": "✨" }
+  ],
+  "eqPresets": {
+    "Vocal Clarity": {
+      "hpFreq": 85, "hpQ": 0.7,
+      "lowMidFreq": 320, "lowMidGain": -1.5, "lowMidQ": 1.2,
+      "highMidFreq": 2800, "highMidGain": 2.8, "highMidQ": 1.8,
+      "shelfFreq": 10000, "shelfGain": 1.5
+    },
+    "Warm Bass": {
+      "hpFreq": 32, "hpQ": 0.7,
+      "lowMidFreq": 120, "lowMidGain": 3.2, "lowMidQ": 0.9,
+      "highMidFreq": 800, "highMidGain": -2.0, "highMidQ": 1.5,
+      "shelfFreq": 6000, "shelfGain": -1.0
+    },
+    "Drum Punch": {
+      "hpFreq": 45, "hpQ": 0.7,
+      "lowMidFreq": 180, "lowMidGain": 2.0, "lowMidQ": 1.0,
+      "highMidFreq": 4000, "highMidGain": 3.0, "highMidQ": 1.4,
+      "shelfFreq": 12000, "shelfGain": 2.0
+    },
+    "Master Bright": {
+      "hpFreq": 28, "hpQ": 0.7,
+      "lowMidFreq": 250, "lowMidGain": 0.5, "lowMidQ": 0.8,
+      "highMidFreq": 3500, "highMidGain": 1.2, "highMidQ": 1.2,
+      "shelfFreq": 14000, "shelfGain": 2.5
+    },
+    "Flat": {
+      "hpFreq": 20, "hpQ": 0.7,
+      "lowMidFreq": 500, "lowMidGain": 0, "lowMidQ": 1,
+      "highMidFreq": 2000, "highMidGain": 0, "highMidQ": 1,
+      "shelfFreq": 8000, "shelfGain": 0
+    },
+    "Lo-Fi Radio": {
+      "hpFreq": 320, "hpQ": 0.9,
+      "lowMidFreq": 600, "lowMidGain": -3.0, "lowMidQ": 2.0,
+      "highMidFreq": 2200, "highMidGain": 4.0, "highMidQ": 1.1,
+      "shelfFreq": 5000, "shelfGain": -6.0
+    }
+  },
+  "reverbPresets": {
+    "Room": { "decay": 0.9, "preDelay": 0.008, "damping": 0.65, "mix": 0.22, "diffusion": 0.7, "type": "room" },
+    "Hall": { "decay": 3.2, "preDelay": 0.025, "damping": 0.45, "mix": 0.32, "diffusion": 0.85, "type": "hall" },
+    "Plate": { "decay": 1.6, "preDelay": 0.012, "damping": 0.3, "mix": 0.28, "diffusion": 0.6, "type": "plate" },
+    "Chamber": { "decay": 2.1, "preDelay": 0.018, "damping": 0.55, "mix": 0.25, "diffusion": 0.75, "type": "chamber" },
+    "Cathedral": { "decay": 5.0, "preDelay": 0.04, "damping": 0.35, "mix": 0.38, "diffusion": 0.9, "type": "hall" },
+    "Ambience": { "decay": 0.45, "preDelay": 0.003, "damping": 0.8, "mix": 0.15, "diffusion": 0.5, "type": "room" }
+  },
+  "compressorPresets": {
+    "Vocal Gentle": { "threshold": -18, "ratio": 3, "attack": 0.012, "release": 0.12, "knee": 12, "makeup": 3 },
+    "Drum Smash": { "threshold": -24, "ratio": 8, "attack": 0.003, "release": 0.08, "knee": 4, "makeup": 6 },
+    "Glue Bus": { "threshold": -14, "ratio": 2.5, "attack": 0.03, "release": 0.25, "knee": 18, "makeup": 2 },
+    "Limit": { "threshold": -6, "ratio": 20, "attack": 0.001, "release": 0.05, "knee": 0, "makeup": 0 }
+  },
+  "markerTemplates": [
+    { "name": "Intro", "duration": 8, "color": "#7C3AED" },
+    { "name": "Verse 1", "duration": 16, "color": "#00F0FF" },
+    { "name": "Pre-Chorus", "duration": 8, "color": "#FB923C" },
+    { "name": "Chorus", "duration": 16, "color": "#F43F5E" },
+    { "name": "Verse 2", "duration": 16, "color": "#00F0FF" },
+    { "name": "Bridge", "duration": 8, "color": "#22C55E" },
+    { "name": "Drop", "duration": 16, "color": "#E879F9" },
+    { "name": "Outro", "duration": 8, "color": "#9CA3AF" }
+  ],
+  "delaySyncOptions": [
+    { "label": "Free", "value": "free" },
+    { "label": "1/4", "value": 0.25 },
+    { "label": "1/8", "value": 0.125 },
+    { "label": "1/8D", "value": 0.1875 },
+    { "label": "1/16", "value": 0.0625 },
+    { "label": "1/16T", "value": 0.0416 }
+  ],
+  "timeSignatures": ["4/4", "3/4", "6/8", "7/8", "5/4"],
+  "bpmRange": { "min": 40, "max": 240, "default": 120 }
+}

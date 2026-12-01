@@ -1,0 +1,21 @@
+/**
+ * Font-Face Declarations for Leland Font Family
+ * This file loads the custom fonts needed for the Rhythmarium application.
+ */
+
+@font-face {
+  font-family: 'Leland';
+  /* The path is relative from /css up to root, then down into assets */
+  src: url('../assets/fonts/muse-font/Leland.woff2') format('woff2'),
+       url('../assets/fonts/muse-font/Leland.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Leland Text';
+  src: url('../assets/fonts/muse-font/LelandText.woff2') format('woff2'),
+       url('../assets/fonts/muse-font/LelandText.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}

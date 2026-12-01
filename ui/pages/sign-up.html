@@ -1,0 +1,36 @@
+<div id="sign-up-modal-overlay" class="auth-modal-overlay">
+    <div class="auth-modal-content">
+        <button id="close-signup-modal-btn" class="close-modal-btn" aria-label="Close">×</button>
+        
+        <h2>Create an Account</h2>
+        <p class="modal-subtitle"></p>
+        
+        <form id="sign-up-form">
+            <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name" name="name" required autocomplete="name">
+            </div>
+
+            <div class="form-group">
+                <label for="signup-mobile">Mobile No.</label>
+                <input type="tel" id="signup-mobile" name="mobile" required autocomplete="tel">
+            </div>
+            
+            <div class="form-group">
+                <label for="signup-email">Email Address</label>
+                <input type="email" id="signup-email" name="email" required autocomplete="email">
+            </div>
+            
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" name="password" required autocomplete="new-password">
+            </div>
+            
+            <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+        
+        <div class="form-footer">
+            <p>Already have an account? <a href="#" id="go-to-signin-btn">Sign In</a></p>
+        </div>
+    </div>
+</div>

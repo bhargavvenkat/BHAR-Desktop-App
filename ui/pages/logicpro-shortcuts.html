@@ -1,0 +1,183 @@
+<!-- /Users/bhargav/Documents/Websites/BHAR Music/pages/logicpro-shortcuts.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Pro 13 Key Command Studio | BHAR Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="../fonts/google/d8a1b6df1baf76c34d749105abad19d4.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/logicpro-shortcuts.css" />
+  <script src="../vendor/gsap.min.js" defer></script>
+  <script src="../vendor/Flip.min.js" defer></script>
+</head>
+<body>
+  <!-- Ambient Background Orbs for Glassmorphism -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="daw-shell">
+    <!-- Top Glass Transport & Header Bar -->
+    <header class="transport-bar glass-panel">
+      <div class="brand-cluster">
+        <div class="rec-dot" aria-hidden="true"></div>
+        <div>
+          <span class="brand-tag">BHAR MUSIC // DAW LAB</span>
+          <h1 data-i18n="appTitle">Logic Pro 13 Key Command Studio</h1>
+        </div>
+      </div>
+
+      <!-- Frosted Glass Counter Display -->
+      <div class="lcd-display" role="status" aria-live="polite">
+        <div class="lcd-cell">
+          <span class="lcd-label" data-i18n="lcdTotal">COMMANDS</span>
+          <span class="lcd-value" id="lcd-total-count">000</span>
+        </div>
+        <div class="lcd-divider"></div>
+        <div class="lcd-cell">
+          <span class="lcd-label" data-i18n="lcdMastered">MASTERED</span>
+          <span class="lcd-value lcd-green" id="lcd-mastered-count">000</span>
+        </div>
+        <div class="lcd-divider"></div>
+        <div class="lcd-cell">
+          <span class="lcd-label" data-i18n="lcdStreak">STREAK</span>
+          <span class="lcd-value lcd-amber" id="lcd-streak-count">00</span>
+        </div>
+      </div>
+
+      <!-- Controls: Mode Switch & Fixed-Geometry EN/TA Toggle -->
+      <div class="header-controls">
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-btn active" data-mode="explore" role="tab" aria-selected="true" data-i18n="modeExplore">Explore</button>
+          <button class="mode-btn" data-mode="flashcards" role="tab" aria-selected="false" data-i18n="modeFlashcards">Flashcards</button>
+          <button class="mode-btn" data-mode="quiz" role="tab" aria-selected="false" data-i18n="modeQuiz">Speed Drill</button>
+        </div>
+
+        <button id="lang-toggle" class="lang-switch" type="button" aria-label="Switch Language between English and Tamil">
+          <span class="lang-pill-slider" aria-hidden="true"></span>
+          <span class="lang-opt active" data-lang="en">EN</span>
+          <span class="lang-opt" data-lang="ta">தமிழ்</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MacBook Keyboard Visualizer -->
+    <section class="keyboard-rack glass-panel" aria-label="MacBook Keyboard Visualizer">
+      <div class="rack-header">
+        <span class="rack-title" data-i18n="kbTitle">MACBOOK KEYBOARD VISUALIZER — Click any card or press keys</span>
+        <div class="rack-controls">
+          <button id="toggle-kb-btn" class="mini-glass-btn" type="button" data-i18n="hideKb">Hide Keyboard</button>
+        </div>
+      </div>
+
+      <div class="keyboard-viewport" id="keyboard-viewport">
+        <div class="macbook-deck" id="mac-keyboard">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Control Strip (Visible in Explore Mode) -->
+    <section class="filter-bar glass-panel" id="explore-controls">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search function, key (e.g. Command-U, Marker, Solo)..." data-i18n-placeholder="searchPlaceholder" />
+        <button id="clear-search" class="clear-btn hidden" type="button" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="modifier-filters" aria-label="Filter by Modifier Key">
+        <span class="filter-label" data-i18n="modFilter">Modifiers:</span>
+        <button class="mod-pill" data-mod="Command">⌘ Cmd</button>
+        <button class="mod-pill" data-mod="Option">⌥ Opt</button>
+        <button class="mod-pill" data-mod="Control">⌃ Ctrl</button>
+        <button class="mod-pill" data-mod="Shift">⇧ Shift</button>
+      </div>
+
+      <div class="category-pills" id="category-pills" role="tablist">
+        <!-- Category buttons injected via JS -->
+      </div>
+    </section>
+
+    <!-- Main Workspace Viewport -->
+    <main class="workspace">
+      <!-- 1. EXPLORE VIEW -->
+      <section id="view-explore" class="view-panel active">
+        <div class="results-meta">
+          <span id="results-counter">Showing 201 shortcuts</span>
+          <label class="mastered-filter-toggle">
+            <input type="checkbox" id="hide-mastered-chk" />
+            <span data-i18n="hideMastered">Hide Mastered</span>
+          </label>
+        </div>
+        <div class="shortcuts-grid" id="shortcuts-grid">
+          <!-- Cards populated via JS -->
+        </div>
+      </section>
+
+      <!-- 2. FLASHCARDS VIEW -->
+      <section id="view-flashcards" class="view-panel hidden">
+        <div class="flashcard-stage">
+          <div class="flashcard-meta">
+            <span id="fc-progress">Card 1 / 201</span>
+            <select id="fc-category-select" class="daw-select" aria-label="Select Flashcard Category"></select>
+          </div>
+
+          <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-front glass-panel">
+                <span class="fc-badge" id="fc-cat-badge">Transport & Recording</span>
+                <h2 id="fc-question">Record</h2>
+                <p class="fc-hint" data-i18n="fcTapHint">Click or press Space to reveal key command</p>
+              </div>
+              <div class="flashcard-back glass-panel">
+                <div class="fc-keys" id="fc-answer-keys"></div>
+                <p class="fc-desc" id="fc-answer-desc"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-actions">
+            <button id="fc-prev" class="daw-btn" type="button" data-i18n="btnPrev">← Previous</button>
+            <button id="fc-mark-mastered" class="daw-btn daw-btn-success" type="button" data-i18n="btnMastered">✓ Mark Mastered</button>
+            <button id="fc-shuffle" class="daw-btn" type="button" data-i18n="btnShuffle">⇄ Shuffle</button>
+            <button id="fc-next" class="daw-btn daw-btn-primary" type="button" data-i18n="btnNext">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SPEED DRILL QUIZ VIEW -->
+      <section id="view-quiz" class="view-panel hidden">
+        <div class="quiz-stage">
+          <div class="quiz-header">
+            <span class="quiz-tag" data-i18n="quizTag">STUDIO REFLEX DRILL</span>
+            <div class="quiz-score-pill glass-panel">
+              <span data-i18n="quizScore">Score:</span> <strong id="quiz-score">0</strong>
+            </div>
+          </div>
+
+          <div class="quiz-prompt-card glass-panel">
+            <span class="quiz-cat" id="quiz-category">Markers</span>
+            <h2 id="quiz-question">Create Marker Without Rounding</h2>
+            <p id="quiz-explanation">Drops a new marker at the exact unrounded playhead position.</p>
+          </div>
+
+          <div class="quiz-options" id="quiz-options">
+            <!-- 4 interactive shortcut choices -->
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module"  src="../js/logicpro-shortcuts.js"></script>
+</body>
+</html>

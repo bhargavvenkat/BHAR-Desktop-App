@@ -1,0 +1,14 @@
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Node (if ever used)
+node_modules/
+
+# Local env
+.env
+backend/.env

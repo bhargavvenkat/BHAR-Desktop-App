@@ -1,0 +1,97 @@
+/* css/action-handler.css */
+
+:root {
+    --aurora-color-1: #a78bfa; /* Your primary purple */
+    --aurora-color-2: #3b82f6; /* A nice blue */
+    --aurora-color-3: #14b8a6; /* A cool teal */
+    --aurora-color-4: #ec4899; /* A vibrant pink */
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden; /* No sideways scroll; vertical scroll stays available so nothing gets cropped */
+    background-color: #111827; /* Fallback background */
+    color: #fff;
+    font-family: sans-serif; /* Use your --font-body variable if defined globally */
+}
+
+.aurora-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.4;
+    filter: blur(100px);
+    overflow: hidden;
+}
+
+.aurora-background::before,
+.aurora-background::after {
+    content: '';
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    will-change: transform;
+    animation: aurora-flow 25s linear infinite;
+}
+
+.aurora-background::before {
+    background: radial-gradient(circle, var(--aurora-color-1), transparent 60%);
+    top: -20%;
+    left: -20%;
+}
+
+.aurora-background::after {
+    background: radial-gradient(circle, var(--aurora-color-2), var(--aurora-color-4), transparent 60%);
+    bottom: -20%;
+    right: -20%;
+    animation-delay: -12s;
+    animation-direction: alternate;
+}
+
+@keyframes aurora-flow {
+    0% { transform: translateX(20%) translateY(10%) rotate(0deg); }
+    50% { transform: translateX(-20%) translateY(-10%) rotate(180deg); }
+    100% { transform: translateX(20%) translateY(10%) rotate(360deg); }
+}
+
+.action-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh; /* Fallback */
+    min-height: 100dvh; /* Grows with content instead of clipping it */
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+/* Make sure the content box sits on top with a backdrop blur */
+.action-container .auth-modal-content {
+    background-color: rgba(31, 41, 55, 0.7); /* Slightly more transparent */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Mobile: let the card run edge to edge and grow with its content */
+@media (max-width: 600px) {
+    .action-container {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .action-container .auth-modal-content {
+        height: auto;
+        min-height: 100dvh;
+        margin: 0;
+    }
+}

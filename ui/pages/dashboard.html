@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard | Sound & Music Research</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://identitytoolkit.googleapis.com https://firestore.googleapis.com https://www.google-analytics.com https://www.googletagmanager.com; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self';">
+
+    <!-- Corrected relative paths -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="icon" type="image/png" href="../assets/img/logo-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="../fonts/google/d7ffff527de2e9dc5c86793aea66c4db.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <!-- Data Analytics -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-WHQH2P2RMQ'); // <<< MAKE SURE THIS IS G-WHQH2P2RMQ
+    </script>
+
+</head>
+<body class="dash-page">
+    <div class="background-aurora"></div>
+
+    <!-- Side Navigation Menu -->
+    <div id="side-nav-container" class="side-nav-container no-select">
+        <nav id="side-nav" class="side-nav" aria-label="Handbook menu">
+            <header class="side-nav-header">
+                <h2>Hello, <span id="nav-user-name">Guest</span></h2>
+                <button id="close-nav-btn" class="close-nav-btn" aria-label="Close Menu">×</button>
+            </header>
+            <div class="side-nav-content">
+                <section class="nav-group">
+                <ul>
+                    <li><a href="bhar-theory.html">BHAR Learn<span class="nav-arrow">›</span></a></li>
+                </ul>
+                </section>
+                <ul>
+                    <li><a href="bhar-instruments.html">BHAR Apply <span class="nav-arrow">›</span></a></li>
+                </ul>
+                </section>
+                 <ul>
+                    <li><a href="archives.html">BHAR Archives<span class="nav-arrow">›</span></a></li>
+                    
+                </ul>
+                </section>
+
+                <!-- MODIFICATION: Added Utilities section -->
+                <section class="nav-group">
+                 <ul>
+                    <li><a href="bhar-utilities.html">BHAR Utilities<span class="nav-arrow">›</span></a></li>
+                </ul>
+                </section>
+                 <section class="nav-group">
+                 <ul>
+                    <li><a href="bhar-games.html">BHAR Games<span class="nav-arrow">›</span></a></li>
+                </ul>
+                </section>
+
+                 </section>
+                 <ul>
+                    <li><a href="expansion.html">BHAR Expansion Ideas<span class="nav-arrow">›</span></a></li>
+                    
+                </ul>
+                </section>
+                
+                <p class="menu-no-results" id="menu-no-results" hidden>Nothing found. Try “sound” or “ragas”.</p>
+
+                <!-- MODIFICATION: Feedback button moved here -->
+                <div class="side-nav-feedback">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSetxWs2wSQ9uwpz6RNG4uFHIXLOg1HIkmvDvVgI_JbeFA_kMg/viewform?usp=header" target="_blank" class="btn-primary">
+                        Feedback
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+
+    <main class="dashboard">
+
+        <header class="main-header no-select">
+            <button id="hamburger-menu-btn" class="hamburger-menu-btn" aria-label="Open Menu">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h11"/></svg>
+            </button>
+            <div class="header-title">
+                <h1>BHAR</h1>
+                <p>Bringing Hearts Awakening Rhythms</p>
+            </div>
+            <!-- MODIFICATION: Re-added nav wrapper for correct positioning -->
+            <nav class="header-nav">
+                <button id="open-signin-modal-btn" class="btn-secondary">Log Out</button>
+            </nav>
+        </header>
+
+        <!-- Full-bleed cover slideshow -->
+        <div id="photo-slider-container">
+            <div class="slider-track">
+                <!-- Slides will be dynamically inserted here by JavaScript -->
+            </div>
+            <div class="slider-shade"></div>
+            <div class="hero-caption">
+                <p class="hero-kicker">Sound &amp; Music Research</p>
+                <p class="hero-line">Bringing Hearts <em>Awakening Rhythms</em></p>
+                <button type="button" class="hero-cta" id="hero-open-menu">Explore the handbook</button>
+            </div>
+            <div class="slider-count" aria-hidden="true">
+                <span id="slide-count">01 / 09</span>
+                <i class="slider-progress" id="slide-progress"></i>
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- Corrected relative paths for scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <script src="../js/config.js"></script>
+    <script src="../js/firebase-shim.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
