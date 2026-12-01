@@ -1,5 +1,11 @@
 {
-  "dependencies": {
-    "@tonejs/midi": "^2.0.28"
-  }
+  "name": "bhar",
+  "version": "0.1.0",
+  "description": "BHAR — Music Research Desktop",
+  "scripts": {
+    "tauri": "cargo tauri",
+    "dev": "cargo tauri dev",
+    "build": "cargo tauri build"
+  },
+  "devDependencies": {}
 }
