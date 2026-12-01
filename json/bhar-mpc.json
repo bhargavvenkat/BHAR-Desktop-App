@@ -1,0 +1,945 @@
+{
+  "app": "BHAR MPC",
+  "version": "1.0.0",
+  "defaultKit": "acoustic-studio",
+  "midiBaseNote": 36,
+  "padLayout": {
+    "rows": 4,
+    "cols": 4,
+    "order": "bottom-to-top",
+    "keymap": [
+      "KeyZ", "KeyX", "KeyC", "KeyV",
+      "KeyA", "KeyS", "KeyD", "KeyF",
+      "KeyQ", "KeyW", "KeyE", "KeyR",
+      "Digit1", "Digit2", "Digit3", "Digit4"
+    ],
+    "keyLabels": [
+      "Z", "X", "C", "V",
+      "A", "S", "D", "F",
+      "Q", "W", "E", "R",
+      "1", "2", "3", "4"
+    ]
+  },
+  "colorPalette": {
+    "crimson": { "hex": "#ff3355", "glow": "rgba(255, 51, 85, 0.58)" },
+    "amber":   { "hex": "#ffaa22", "glow": "rgba(255, 170, 34, 0.56)" },
+    "lime":    { "hex": "#7dff45", "glow": "rgba(125, 255, 69, 0.52)" },
+    "cyan":    { "hex": "#00e5ff", "glow": "rgba(0, 229, 255, 0.56)" },
+    "violet":  { "hex": "#a855f7", "glow": "rgba(168, 85, 247, 0.58)" }
+  },
+  "kits": [
+    {
+      "id": "acoustic-studio",
+      "name": "Acoustic Studio Kit",
+      "description": "Multi-layered studio acoustic drums, crisp brass & organic percussion",
+      "bpm": 96,
+      "pads": [
+        {
+          "pad": 1,
+          "name": "Acoustic Kick",
+          "shortName": "KICK",
+          "color": "crimson",
+          "midiNote": 36,
+          "chokeGroup": null,
+          "gain": 1.0,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "kick",
+            "pitchStart": 145,
+            "pitchEnd": 46,
+            "pitchDecay": 0.065,
+            "decay": 0.42,
+            "clickFreq": 2800,
+            "clickLevel": 0.48,
+            "drive": 1.45,
+            "subLevel": 0.92
+          }
+        },
+        {
+          "pad": 2,
+          "name": "Studio Snare",
+          "shortName": "SNARE",
+          "color": "amber",
+          "midiNote": 38,
+          "chokeGroup": null,
+          "gain": 0.94,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "snare",
+            "bodyFreq": 192,
+            "overtoneFreq": 334,
+            "bodyDecay": 0.14,
+            "noiseDecay": 0.23,
+            "noiseFilterFreq": 2600,
+            "noiseQ": 0.85,
+            "snappy": 0.85
+          }
+        },
+        {
+          "pad": 3,
+          "name": "Rimshot",
+          "shortName": "RIMSHOT",
+          "color": "amber",
+          "midiNote": 37,
+          "chokeGroup": null,
+          "gain": 0.88,
+          "pan": -0.06,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "rimshot",
+            "freqA": 490,
+            "freqB": 1480,
+            "decay": 0.075,
+            "noiseLevel": 0.38
+          }
+        },
+        {
+          "pad": 4,
+          "name": "Cross-Stick",
+          "shortName": "X-STICK",
+          "color": "amber",
+          "midiNote": 40,
+          "chokeGroup": null,
+          "gain": 0.85,
+          "pan": -0.1,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "woodperc",
+            "freqA": 860,
+            "freqB": 1620,
+            "decay": 0.055,
+            "q": 6.5
+          }
+        },
+        {
+          "pad": 5,
+          "name": "Closed Hat",
+          "shortName": "CL HAT",
+          "color": "cyan",
+          "midiNote": 42,
+          "chokeGroup": 1,
+          "gain": 0.78,
+          "pan": 0.18,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "hihat",
+            "decay": 0.058,
+            "hpf": 7400,
+            "bpf": 9800,
+            "metallic": 0.72,
+            "brightness": 1.0
+          }
+        },
+        {
+          "pad": 6,
+          "name": "Pedal Hat",
+          "shortName": "PD HAT",
+          "color": "cyan",
+          "midiNote": 44,
+          "chokeGroup": 1,
+          "gain": 0.74,
+          "pan": 0.16,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "hihat",
+            "decay": 0.082,
+            "hpf": 5600,
+            "bpf": 8200,
+            "metallic": 0.55,
+            "brightness": 0.85
+          }
+        },
+        {
+          "pad": 7,
+          "name": "Open Hat",
+          "shortName": "OP HAT",
+          "color": "cyan",
+          "midiNote": 46,
+          "chokeGroup": 1,
+          "gain": 0.82,
+          "pan": 0.22,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "hihat",
+            "decay": 0.54,
+            "hpf": 6500,
+            "bpf": 10200,
+            "metallic": 0.84,
+            "brightness": 1.15
+          }
+        },
+        {
+          "pad": 8,
+          "name": "Studio Clap",
+          "shortName": "CLAP",
+          "color": "violet",
+          "midiNote": 39,
+          "chokeGroup": null,
+          "gain": 0.9,
+          "pan": 0.04,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "clap",
+            "bursts": 4,
+            "spread": 0.011,
+            "tailDecay": 0.24,
+            "bpf": 1350,
+            "q": 1.6
+          }
+        },
+        {
+          "pad": 9,
+          "name": "Low Tom",
+          "shortName": "LO TOM",
+          "color": "lime",
+          "midiNote": 41,
+          "chokeGroup": null,
+          "gain": 0.92,
+          "pan": 0.28,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "tom",
+            "pitchStart": 122,
+            "pitchEnd": 68,
+            "decay": 0.36,
+            "attackNoise": 0.22
+          }
+        },
+        {
+          "pad": 10,
+          "name": "Mid Tom",
+          "shortName": "MID TOM",
+          "color": "lime",
+          "midiNote": 45,
+          "chokeGroup": null,
+          "gain": 0.9,
+          "pan": 0.06,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "tom",
+            "pitchStart": 168,
+            "pitchEnd": 98,
+            "decay": 0.29,
+            "attackNoise": 0.25
+          }
+        },
+        {
+          "pad": 11,
+          "name": "High Tom",
+          "shortName": "HI TOM",
+          "color": "lime",
+          "midiNote": 48,
+          "chokeGroup": null,
+          "gain": 0.88,
+          "pan": -0.22,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "tom",
+            "pitchStart": 235,
+            "pitchEnd": 138,
+            "decay": 0.24,
+            "attackNoise": 0.28
+          }
+        },
+        {
+          "pad": 12,
+          "name": "Crash Cymbal",
+          "shortName": "CRASH",
+          "color": "cyan",
+          "midiNote": 49,
+          "chokeGroup": 2,
+          "gain": 0.82,
+          "pan": -0.32,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "cymbal",
+            "decay": 1.45,
+            "hpf": 3400,
+            "shimmer": 0.9,
+            "bellMix": 0.25
+          }
+        },
+        {
+          "pad": 13,
+          "name": "Ride Bell",
+          "shortName": "RIDE",
+          "color": "cyan",
+          "midiNote": 51,
+          "chokeGroup": null,
+          "gain": 0.84,
+          "pan": 0.34,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "ridebell",
+            "bellFreqs": [880, 1940, 3180, 4620],
+            "decay": 0.92,
+            "shimmer": 0.35
+          }
+        },
+        {
+          "pad": 14,
+          "name": "Tambourine",
+          "shortName": "TAMB",
+          "color": "violet",
+          "midiNote": 47,
+          "chokeGroup": null,
+          "gain": 0.78,
+          "pan": -0.26,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "tambourine",
+            "decay": 0.26,
+            "jingleFreq": 8600
+          }
+        },
+        {
+          "pad": 15,
+          "name": "Shaker",
+          "shortName": "SHAKER",
+          "color": "violet",
+          "midiNote": 43,
+          "chokeGroup": null,
+          "gain": 0.72,
+          "pan": 0.26,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "shaker",
+            "decay": 0.11,
+            "hpf": 5800,
+            "attack": 0.018
+          }
+        },
+        {
+          "pad": 16,
+          "name": "Cowbell",
+          "shortName": "COWBELL",
+          "color": "amber",
+          "midiNote": 50,
+          "chokeGroup": null,
+          "gain": 0.8,
+          "pan": -0.14,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "cowbell",
+            "freqA": 545,
+            "freqB": 815,
+            "decay": 0.32,
+            "bpf": 1150
+          }
+        }
+      ]
+    },
+    {
+      "id": "electronic-club",
+      "name": "Electronic 808/909 Kit",
+      "description": "Sub-heavy 808s, punchy 909 drums, FM perc, vocal chop & club FX",
+      "bpm": 124,
+      "pads": [
+        {
+          "pad": 1,
+          "name": "808 Sub Kick",
+          "shortName": "808 SUB",
+          "color": "crimson",
+          "midiNote": 36,
+          "chokeGroup": null,
+          "gain": 1.0,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "kick",
+            "pitchStart": 118,
+            "pitchEnd": 38,
+            "pitchDecay": 0.085,
+            "decay": 0.78,
+            "clickFreq": 1600,
+            "clickLevel": 0.22,
+            "drive": 1.85,
+            "subLevel": 1.0
+          }
+        },
+        {
+          "pad": 2,
+          "name": "909 Punch Kick",
+          "shortName": "909 KICK",
+          "color": "crimson",
+          "midiNote": 37,
+          "chokeGroup": null,
+          "gain": 0.98,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "kick",
+            "pitchStart": 185,
+            "pitchEnd": 52,
+            "pitchDecay": 0.048,
+            "decay": 0.32,
+            "clickFreq": 3600,
+            "clickLevel": 0.62,
+            "drive": 1.65,
+            "subLevel": 0.88
+          }
+        },
+        {
+          "pad": 3,
+          "name": "Trap Snare",
+          "shortName": "TRP SNR",
+          "color": "amber",
+          "midiNote": 38,
+          "chokeGroup": null,
+          "gain": 0.94,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "snare",
+            "bodyFreq": 215,
+            "overtoneFreq": 390,
+            "bodyDecay": 0.09,
+            "noiseDecay": 0.19,
+            "noiseFilterFreq": 3800,
+            "noiseQ": 0.7,
+            "snappy": 1.0
+          }
+        },
+        {
+          "pad": 4,
+          "name": "Electro Clap",
+          "shortName": "EL CLAP",
+          "color": "violet",
+          "midiNote": 39,
+          "chokeGroup": null,
+          "gain": 0.92,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "clap",
+            "bursts": 4,
+            "spread": 0.009,
+            "tailDecay": 0.28,
+            "bpf": 1650,
+            "q": 1.25
+          }
+        },
+        {
+          "pad": 5,
+          "name": "808 Closed Hat",
+          "shortName": "808 CH",
+          "color": "cyan",
+          "midiNote": 40,
+          "chokeGroup": 1,
+          "gain": 0.76,
+          "pan": 0.12,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "hihat",
+            "decay": 0.046,
+            "hpf": 8400,
+            "bpf": 10800,
+            "metallic": 0.95,
+            "brightness": 1.15
+          }
+        },
+        {
+          "pad": 6,
+          "name": "909 Hat Accent",
+          "shortName": "909 HAT",
+          "color": "cyan",
+          "midiNote": 41,
+          "chokeGroup": 1,
+          "gain": 0.78,
+          "pan": -0.12,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "hihat",
+            "decay": 0.072,
+            "hpf": 7200,
+            "bpf": 11500,
+            "metallic": 0.68,
+            "brightness": 1.25
+          }
+        },
+        {
+          "pad": 7,
+          "name": "808 Open Hat",
+          "shortName": "808 OH",
+          "color": "cyan",
+          "midiNote": 42,
+          "chokeGroup": 1,
+          "gain": 0.82,
+          "pan": 0.18,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "hihat",
+            "decay": 0.48,
+            "hpf": 7600,
+            "bpf": 10600,
+            "metallic": 0.98,
+            "brightness": 1.1
+          }
+        },
+        {
+          "pad": 8,
+          "name": "FM Perc",
+          "shortName": "FM PERC",
+          "color": "lime",
+          "midiNote": 43,
+          "chokeGroup": null,
+          "gain": 0.85,
+          "pan": -0.2,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "fmperc",
+            "carrier": 320,
+            "modulator": 740,
+            "modIndex": 480,
+            "decay": 0.22
+          }
+        },
+        {
+          "pad": 9,
+          "name": "Laser Zap",
+          "shortName": "LASER",
+          "color": "violet",
+          "midiNote": 44,
+          "chokeGroup": null,
+          "gain": 0.84,
+          "pan": -0.24,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "laser",
+            "freqStart": 1650,
+            "freqEnd": 85,
+            "decay": 0.28
+          }
+        },
+        {
+          "pad": 10,
+          "name": "Sub Drop",
+          "shortName": "SUB DRP",
+          "color": "crimson",
+          "midiNote": 45,
+          "chokeGroup": 3,
+          "gain": 0.96,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "subdrop",
+            "freqStart": 88,
+            "freqEnd": 28,
+            "decay": 1.25
+          }
+        },
+        {
+          "pad": 11,
+          "name": "808 Rim",
+          "shortName": "808 RIM",
+          "color": "amber",
+          "midiNote": 46,
+          "chokeGroup": null,
+          "gain": 0.82,
+          "pan": 0.22,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "rimshot",
+            "freqA": 520,
+            "freqB": 1750,
+            "decay": 0.045,
+            "noiseLevel": 0.2
+          }
+        },
+        {
+          "pad": 12,
+          "name": "909 Crash",
+          "shortName": "909 CRSH",
+          "color": "cyan",
+          "midiNote": 47,
+          "chokeGroup": 2,
+          "gain": 0.8,
+          "pan": -0.28,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "cymbal",
+            "decay": 1.35,
+            "hpf": 4400,
+            "shimmer": 0.95,
+            "bellMix": 0.12
+          }
+        },
+        {
+          "pad": 13,
+          "name": "Vinyl Crackle Hit",
+          "shortName": "VINYL",
+          "color": "amber",
+          "midiNote": 48,
+          "chokeGroup": null,
+          "gain": 0.88,
+          "pan": 0.08,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "vinylhit",
+            "notes": [261.63, 311.13, 392.0, 466.16],
+            "decay": 0.58,
+            "crackle": 0.55
+          }
+        },
+        {
+          "pad": 14,
+          "name": "Vocal Chop Synth",
+          "shortName": "VOX CHOP",
+          "color": "violet",
+          "midiNote": 49,
+          "chokeGroup": 4,
+          "gain": 0.86,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "vocalchop",
+            "pitch": 392.0,
+            "formant1": 740,
+            "formant2": 1480,
+            "decay": 0.42
+          }
+        },
+        {
+          "pad": 15,
+          "name": "808 Cowbell",
+          "shortName": "808 BELL",
+          "color": "lime",
+          "midiNote": 50,
+          "chokeGroup": null,
+          "gain": 0.78,
+          "pan": 0.16,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "cowbell",
+            "freqA": 540,
+            "freqB": 800,
+            "decay": 0.28,
+            "bpf": 1220
+          }
+        },
+        {
+          "pad": 16,
+          "name": "Riser FX",
+          "shortName": "RISER",
+          "color": "violet",
+          "midiNote": 51,
+          "chokeGroup": null,
+          "gain": 0.82,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "riser",
+            "freqStart": 240,
+            "freqEnd": 4800,
+            "decay": 1.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "hybrid-fusion",
+      "name": "Hybrid Fusion Kit",
+      "description": "Modern neo-soul & future beat blend of acoustic transients and 808 weight",
+      "bpm": 108,
+      "pads": [
+        {
+          "pad": 1,
+          "name": "Hybrid Punch Kick",
+          "shortName": "HYB KICK",
+          "color": "crimson",
+          "midiNote": 36,
+          "chokeGroup": null,
+          "gain": 1.0,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "kick",
+            "pitchStart": 158,
+            "pitchEnd": 42,
+            "pitchDecay": 0.06,
+            "decay": 0.56,
+            "clickFreq": 3100,
+            "clickLevel": 0.52,
+            "drive": 1.7,
+            "subLevel": 0.96
+          }
+        },
+        {
+          "pad": 2,
+          "name": "Crispy Neo Snare",
+          "shortName": "NEO SNR",
+          "color": "amber",
+          "midiNote": 38,
+          "chokeGroup": null,
+          "gain": 0.94,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "snare",
+            "bodyFreq": 202,
+            "overtoneFreq": 360,
+            "bodyDecay": 0.12,
+            "noiseDecay": 0.21,
+            "noiseFilterFreq": 3200,
+            "noiseQ": 0.8,
+            "snappy": 0.92
+          }
+        },
+        {
+          "pad": 3,
+          "name": "Warm Rim",
+          "shortName": "WRM RIM",
+          "color": "amber",
+          "midiNote": 37,
+          "chokeGroup": null,
+          "gain": 0.86,
+          "pan": -0.08,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "rimshot",
+            "freqA": 510,
+            "freqB": 1560,
+            "decay": 0.065,
+            "noiseLevel": 0.32
+          }
+        },
+        {
+          "pad": 4,
+          "name": "Layered Snap Clap",
+          "shortName": "SNP CLAP",
+          "color": "violet",
+          "midiNote": 39,
+          "chokeGroup": null,
+          "gain": 0.9,
+          "pan": 0.05,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "clap",
+            "bursts": 4,
+            "spread": 0.01,
+            "tailDecay": 0.26,
+            "bpf": 1480,
+            "q": 1.4
+          }
+        },
+        {
+          "pad": 5,
+          "name": "Tight Studio Hat",
+          "shortName": "TGT HAT",
+          "color": "cyan",
+          "midiNote": 42,
+          "chokeGroup": 1,
+          "gain": 0.78,
+          "pan": 0.16,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "hihat",
+            "decay": 0.052,
+            "hpf": 7800,
+            "bpf": 10200,
+            "metallic": 0.8,
+            "brightness": 1.08
+          }
+        },
+        {
+          "pad": 6,
+          "name": "Ghost Hat",
+          "shortName": "GHST HAT",
+          "color": "cyan",
+          "midiNote": 44,
+          "chokeGroup": 1,
+          "gain": 0.7,
+          "pan": -0.14,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "hihat",
+            "decay": 0.038,
+            "hpf": 8800,
+            "bpf": 11200,
+            "metallic": 0.65,
+            "brightness": 0.95
+          }
+        },
+        {
+          "pad": 7,
+          "name": "Shimmer Open Hat",
+          "shortName": "SHM HAT",
+          "color": "cyan",
+          "midiNote": 46,
+          "chokeGroup": 1,
+          "gain": 0.8,
+          "pan": 0.2,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "hihat",
+            "decay": 0.5,
+            "hpf": 7000,
+            "bpf": 10500,
+            "metallic": 0.88,
+            "brightness": 1.12
+          }
+        },
+        {
+          "pad": 8,
+          "name": "Lo-Fi Shaker",
+          "shortName": "SHAKER",
+          "color": "lime",
+          "midiNote": 43,
+          "chokeGroup": null,
+          "gain": 0.74,
+          "pan": 0.24,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "shaker",
+            "decay": 0.1,
+            "hpf": 5400,
+            "attack": 0.015
+          }
+        },
+        {
+          "pad": 9,
+          "name": "Fusion Tom Low",
+          "shortName": "TOM LO",
+          "color": "lime",
+          "midiNote": 41,
+          "chokeGroup": null,
+          "gain": 0.9,
+          "pan": 0.22,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "tom",
+            "pitchStart": 134,
+            "pitchEnd": 74,
+            "decay": 0.34,
+            "attackNoise": 0.24
+          }
+        },
+        {
+          "pad": 10,
+          "name": "FM Glass Perc",
+          "shortName": "GLS PERC",
+          "color": "lime",
+          "midiNote": 45,
+          "chokeGroup": null,
+          "gain": 0.82,
+          "pan": -0.18,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "fmperc",
+            "carrier": 440,
+            "modulator": 990,
+            "modIndex": 360,
+            "decay": 0.26
+          }
+        },
+        {
+          "pad": 11,
+          "name": "Wood Block",
+          "shortName": "WOODBLK",
+          "color": "amber",
+          "midiNote": 48,
+          "chokeGroup": null,
+          "gain": 0.84,
+          "pan": -0.22,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "woodperc",
+            "freqA": 980,
+            "freqB": 1920,
+            "decay": 0.06,
+            "q": 7.2
+          }
+        },
+        {
+          "pad": 12,
+          "name": "Neo Chord Min9",
+          "shortName": "CHORD 1",
+          "color": "violet",
+          "midiNote": 49,
+          "chokeGroup": 4,
+          "gain": 0.86,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "vinylhit",
+            "notes": [220.0, 261.63, 329.63, 392.0, 493.88],
+            "decay": 0.68,
+            "crackle": 0.35
+          }
+        },
+        {
+          "pad": 13,
+          "name": "Neo Chord Maj7",
+          "shortName": "CHORD 2",
+          "color": "violet",
+          "midiNote": 50,
+          "chokeGroup": 4,
+          "gain": 0.86,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "vinylhit",
+            "notes": [246.94, 311.13, 369.99, 466.16],
+            "decay": 0.68,
+            "crackle": 0.35
+          }
+        },
+        {
+          "pad": 14,
+          "name": "Formant Lead",
+          "shortName": "VOX LEAD",
+          "color": "violet",
+          "midiNote": 51,
+          "chokeGroup": 4,
+          "gain": 0.84,
+          "pan": 0.06,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "vocalchop",
+            "pitch": 440.0,
+            "formant1": 820,
+            "formant2": 1620,
+            "decay": 0.45
+          }
+        },
+        {
+          "pad": 15,
+          "name": "Sub Glide Boom",
+          "shortName": "SUB GLDE",
+          "color": "crimson",
+          "midiNote": 47,
+          "chokeGroup": 3,
+          "gain": 0.94,
+          "pan": 0.0,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "subdrop",
+            "freqStart": 96,
+            "freqEnd": 34,
+            "decay": 0.95
+          }
+        },
+        {
+          "pad": 16,
+          "name": "Splash Crash",
+          "shortName": "SPLASH",
+          "color": "cyan",
+          "midiNote": 40,
+          "chokeGroup": 2,
+          "gain": 0.8,
+          "pan": 0.3,
+          "sampleUrl": null,
+          "synth": {
+            "engine": "cymbal",
+            "decay": 0.98,
+            "hpf": 4100,
+            "shimmer": 0.88,
+            "bellMix": 0.22
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "defaultSong": "mary-had-a-little-lamb",
+  "songs": [
+    {
+      "id": "maalai-matrinal",
+      "title": "Maalai Matrinal",
+      "path": "../../assets/game-midi/maalai-matrinal.mid",
+      "composer": "B.Sivaramakrishna Rao",
+      "level": "Beginner",
+      "bars": 16,
+      "key": "C Major",
+      "timeSignature": "4/4"
+    },
+
+    {
+      "id": "joy to the world",
+      "title": "Joy to the World",
+      "path": "../../assets/game-midi/joy-to-the-world.mid",
+      "composer": "Lowell Mason",
+      "level": "Beginner",
+      "bars": 10,
+      "key": "C Major",
+      "timeSignature": "4/4"
+    }
+  ]
+}

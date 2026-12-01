@@ -1,0 +1,12 @@
+[
+  {
+    "exerciseNo": 1,
+    "english": "S R S G | R G | R M ||\nS M G R | S R | G M ||\nR G R M | G M | G P ||\nR P M G | R G | M P ||\nG M G P | M P | M D ||\nG D P M | G M | P D ||\nM P M D | P D | P N ||\nM N D P | M P | D N ||\nP D P N | D N | D Ṡ ||\nP Ṡ N D | P D | N Ṡ ||\nṠ N Ṡ D | N D | N P ||\nṠ P D N | Ṡ N | D P ||\nN D N P | D P | D M ||\nN M P D | N D | P M ||\nD P D M | P M | P G ||\nD G M P | D P | M G ||\nP M P G | M G | M R ||\nP R G M | P M | G R ||\nM G M R | G R | G S ||\nM S R G | M G | R S ||",
+    "tamil": "ஸ ரி ஸ க | ரி க | ரி ம ||\nஸ ம க ரி | ஸ ரி | க ம ||\nரி க ரி ம | க ம | க ப ||\nரி ப ம க | ரி க | ம ப ||\nக ம க ப | ம ப | ம த ||\nக த ப ம | க ம | ப த ||\nம ப ம த | ப த | ப நி ||\nம நி த ப | ம ப | த நி ||\nப த ப நி | த நி | த ஸ் ||\nப ஸ் நி த | ப த | நி ஸ் ||\nஸ் நி ஸ் த | நி த | நி ப ||\nஸ் ப த நி | ஸ் நி | த ப ||\nநி த நி ப | த ப | த ம ||\nநி ம ப த | நி த | ப ம ||\nத ப த ம | ப ம | ப க ||\nத க ம ப | த ப | ம க ||\nப ம ப க | ம க | ம ரி ||\nப ரி க ம | ப ம | க ரி ||\nம க ம ரி | க ரி | க ஸ ||\nம ஸ ரி க | ம க | ரி ஸ ||"
+  },
+  {
+    "exerciseNo": 2,
+    "english": "S M G M | R G | S R ||\nS G R G | S R | G M ||\nR P M P | G M | R G ||\nR M G M | R G | M P ||\nG D P D | M P | G M ||\nG P M P | G M | P D ||\nM N D N | P D | M P ||\nM D P D | M P | D N ||\nP Ṡ N Ṡ | D N | P D ||\nP N D N | P D | N Ṡ ||\nṠ P D P | N D | Ṡ N ||\nṠ D N D | Ṡ N | D P ||\nN M P M | D P | N D ||\nN P D P | N D | P M ||\nD G M G | P M | D P ||\nD M P M | D P | M G ||\nP R G R | M G | P M ||\nP G M G | P M | G R ||\nM S R S | G R | M G ||\nM R G R | M G | R S ||",
+    "tamil": "ஸ ம க ம | ரி க | ஸ ரி ||\nஸ க ரி க | ஸ ரி | க ம ||\nரி ப ம ப | க ம | ரி க ||\nரி ம க ம | ரி க | ம ப ||\nக த ப த | ம ப | க ம ||\nக ப ம ப | க ம | ப த ||\nம நி த நி | ப த | ம ப ||\nம த ப த | ம ப | த நி ||\nப ஸ் நி ஸ் | த நி | ப த ||\nப நி த நி | ப த | நி ஸ் ||\nஸ் ப த ப | நி த | ஸ் நி ||\nஸ் த நி த | ஸ் நி | த ப ||\nநி ம ப ம | த ப | நி த ||\nநி ப த ப | நி த | ப ம ||\nத க ம க | ப ம | த ப ||\nத ம ப ம | த ப | ம க ||\nப ரி க ரி | ம க | ப ம ||\nப க ம க | ப ம | க ரி ||\nம ஸ ரி ஸ | க ரி | ம க ||\nம ரி க ரி | ம க | ரி ஸ ||"
+  }
+]

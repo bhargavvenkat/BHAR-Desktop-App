@@ -1,0 +1,82 @@
+[
+  {
+    "exerciseNo": 1,
+    "name": "Chaturaśra Jāti Dhruva Tāḷā",
+    "nameTamil": "சதுஸ்ர ஜாதி துருவ தாளம்",
+    "laghuAksharas": 4,
+    "angas": "| O | |",
+    "aksharas": "4 + 2 + 4 + 4 = 14",
+    "notation": "S R G M | G R | S R G R | S R G M ||\nR G M P | M G | R G M G | R G M P ||\nG M P D | P M | G M P M | G M P D ||\nM P D N | D P | M P D P | M P D N ||\nP D N Ṡ | N D | P D N D | P D N Ṡ ||\nṠ N D P | D N | Ṡ N D N | Ṡ N D P ||\nN D P M | P D | N D P D | N D P M ||\nD P M G | M P | D P M P | D P M G ||\nP M G R | G M | P M G M | P M G R ||\nM G R S | R G | M G R G | M G R S ||",
+    "notationTamil": "ஸ ரி க ம | க ரி | ஸ ரி க ரி | ஸ ரி க ம ||\nரி க ம ப | ம க | ரி க ம க | ரி க ம ப ||\nக ம ப த | ப ம | க ம ப ம | க ம ப த ||\nம ப த நி | த ப | ம ப த ப | ம ப த நி ||\nப த நி ஸ் | நி த | ப த நி த | ப த நி ஸ் ||\nஸ் நி த ப | த நி | ஸ் நி த நி | ஸ் நி த ப ||\nநி த ப ம | ப த | நி த ப த | நி த ப ம ||\nத ப ம க | ம ப | த ப ம ப | த ப ம க ||\nப ம க ரி | க ம | ப ம க ம | ப ம க ரி ||\nம க ரி ஸ | ரி க | ம க ரி க | ம க ரி ஸ ||"
+  },
+  {
+    "exerciseNo": 2,
+    "name": "Chaturaśra Jāti Maṭya Tāḷā",
+    "nameTamil": "சதுஸ்ர ஜாதி மட்ய தாளம்",
+    "laghuAksharas": 4,
+    "angas": "| O |",
+    "aksharas": "4 + 2 + 4 = 10",
+    "notation": "S R G R | S R | S R G M ||\nR G M G | R G | R G M P ||\nG M P M | G M | G M P D ||\nM P D P | M P | M P D N ||\nP D N D | P D | P D N Ṡ ||\nṠ N D N | Ṡ N | Ṡ N D P ||\nN D P D | N D | N D P M ||\nD P M P | D P | D P M G ||\nP M G M | P M | P M G R ||\nM G R G | M G | M G R S ||",
+    "notationTamil": "ஸ ரி க ரி | ஸ ரி | ஸ ரி க ம ||\nரி க ம க | ரி க | ரி க ம ப ||\nக ம ப ம | க ம | க ம ப த ||\nம ப த ப | ம ப | ம ப த நி ||\nப த நி த | ப த | ப த நி ஸ் ||\nஸ் நி த நி | ஸ் நி | ஸ் நி த ப ||\nநி த ப த | நி த | நி த ப ம ||\nத ப ம ப | த ப | த ப ம க ||\nப ம க ம | ப ம | ப ம க ரி ||\nம க ரி க | ம க | ம க ரி ஸ ||"
+  },
+  {
+    "exerciseNo": 3,
+    "name": "Chaturaśra Jāti Rūpaka Tāḷā",
+    "nameTamil": "சதுஸ்ர ஜாதி ரூபக தாளம்",
+    "laghuAksharas": 4,
+    "angas": "O |",
+    "aksharas": "2 + 4 = 6",
+    "notation": "S R | S R G M ||\nR G | R G M P ||\nG M | G M P D ||\nM P | M P D N ||\nP D | P D N Ṡ ||\nṠ N | Ṡ N D P ||\nN D | N D P M ||\nD P | D P M G ||\nP M | P M G R ||\nM G | M G R S ||",
+    "notationTamil": "ஸ ரி | ஸ ரி க ம ||\nரி க | ரி க ம ப ||\nக ம | க ம ப த ||\nம ப | ம ப த நி ||\nப த | ப த நி ஸ் ||\nஸ் நி | ஸ் நி த ப ||\nநி த | நி த ப ம ||\nத ப | த ப ம க ||\nப ம | ப ம க ரி ||\nம க | ம க ரி ஸ ||"
+  },
+  {
+    "exerciseNo": 4,
+    "name": "Misra Jāti Jhampa Tāḷā",
+    "nameTamil": "மிஸ்ர ஜாதி ஜம்ப தாளம்",
+    "laghuAksharas": 7,
+    "angas": "| ⌣ O",
+    "aksharas": "7 + 1 + 2 = 10",
+    "notation": "S R G S R S R | G | M , ||\nR G M R G R G | M | P , ||\nG M P G M G M | P | D , ||\nM P D M P M P | D | N , ||\nP D N P D P D | N | Ṡ , ||\nṠ N D Ṡ N Ṡ N | D | P , ||\nN D P N D N D | P | M , ||\nD P M D P D P | M | G , ||\nP M G P M P M | G | R , ||\nM G R M G M G | R | S , ||",
+    "notationTamil": "ஸ ரி க ஸ ரி ஸ ரி | க | ம , ||\nரி க ம ரி க ரி க | ம | ப , ||\nக ம ப க ம க ம | ப | த , ||\nம ப த ம ப ம ப | த | நி , ||\nப த நி ப த ப த | நி | ஸ் , ||\nஸ் நி த ஸ் நி ஸ் நி | த | ப , ||\nநி த ப நி த நி த | ப | ம , ||\nத ப ம த ப த ப | ம | க , ||\nப ம க ப ம ப ம | க | ரி , ||\nம க ரி ம க ம க | ரி | ஸ , ||"
+  },
+  {
+    "exerciseNo": 5,
+    "name": "Tiśra Jāti Tripuṭa Tāḷā",
+    "nameTamil": "திஸ்ர ஜாதி திரிபுட தாளம்",
+    "laghuAksharas": 3,
+    "angas": "| O O",
+    "aksharas": "3 + 2 + 2 = 7",
+    "notation": "S R G | S R | G M ||\nR G M | R G | M P ||\nG M P | G M | P D ||\nM P D | M P | D N ||\nP D N | P D | N Ṡ ||\nṠ N D | Ṡ N | D P ||\nN D P | N D | P M ||\nD P M | D P | M G ||\nP M G | P M | G R ||\nM G R | M G | R S ||",
+    "notationTamil": "ஸ ரி க | ஸ ரி | க ம ||\nரி க ம | ரி க | ம ப ||\nக ம ப | க ம | ப த ||\nம ப த | ம ப | த நி ||\nப த நி | ப த | நி ஸ் ||\nஸ் நி த | ஸ் நி | த ப ||\nநி த ப | நி த | ப ம ||\nத ப ம | த ப | ம க ||\nப ம க | ப ம | க ரி ||\nம க ரி | ம க | ரி ஸ ||"
+  },
+  {
+    "exerciseNo": 6,
+    "name": "Khaṇḍa Jāti Aṭa Tāḷā",
+    "nameTamil": "கண்ட ஜாதி அட தாளம்",
+    "laghuAksharas": 5,
+    "angas": "| | O O",
+    "aksharas": "5 + 5 + 2 + 2 = 14",
+    "notation": "S R , G , | S , R G , | M , | M , ||\nR G , M , | R , G M , | P , | P , ||\nG M , P , | G , M P , | D , | D , ||\nM P , D , | M , P D , | N , | N , ||\nP D , N , | P , D N , | Ṡ , | Ṡ , ||\nṠ N , D , | Ṡ , N D , | P , | P , ||\nN D , P , | N , D P , | M , | M , ||\nD P , M , | D , P M , | G , | G , ||\nP M , G , | P , M G , | R , | R , ||\nM G , R , | M , G R , | S , | S , ||",
+    "notationTamil": "ஸ ரி , க , | ஸ , ரி க , | ம , | ம , ||\nரி க , ம , | ரி , க ம , | ப , | ப , ||\nக ம , ப , | க , ம ப , | த , | த , ||\nம ப , த , | ம , ப த , | நி , | நி , ||\nப த , நி , | ப , த நி , | ஸ் , | ஸ் , ||\nஸ் நி , த , | ஸ் , நி த , | ப , | ப , ||\nநி த , ப , | நி , த ப , | ம , | ம , ||\nத ப , ம , | த , ப ம , | க , | க , ||\nப ம , க , | ப , ம க , | ரி , | ரி , ||\nம க , ரி , | ம , க ரி , | ஸ , | ஸ , ||"
+  },
+  {
+    "exerciseNo": 7,
+    "name": "Chaturaśra Jāti Eka Tāḷā",
+    "nameTamil": "சதுஸ்ர ஜாதி ஏக தாளம்",
+    "laghuAksharas": 4,
+    "angas": "|",
+    "aksharas": "4",
+    "notation": "S R G M ||\nR G M P ||\nG M P D ||\nM P D N ||\nP D N Ṡ ||\nṠ N D P ||\nN D P M ||\nD P M G ||\nP M G R ||\nM G R S ||",
+    "notationTamil": "ஸ ரி க ம ||\nரி க ம ப ||\nக ம ப த ||\nம ப த நி ||\nப த நி ஸ் ||\nஸ் நி த ப ||\nநி த ப ம ||\nத ப ம க ||\nப ம க ரி ||\nம க ரி ஸ ||"
+  },
+  {
+    "exerciseNo": 8,
+    "name": "Sankīrṇa Jāti Eka Tāḷā",
+    "nameTamil": "சங்கீர்ண ஜாதி ஏக தாளம்",
+    "laghuAksharas": 9,
+    "angas": "|",
+    "aksharas": "9",
+    "notation": "S , R , G , M P D ||\nR , G , M , P D N ||\nG , M , P , D N Ṡ ||\nṠ , N , D , P M G ||\nN , D , P , M G R ||\nD , P , M , G R S ||",
+    "notationTamil": "ஸ , ரி , க , ம ப த ||\nரி , க , ம , ப த நி ||\nக , ம , ப , த நி ஸ் ||\nஸ் , நி , த , ப ம க ||\nநி , த , ப , ம க ரி ||\nத , ப , ம , க ரி ஸ ||"
+  }
+]

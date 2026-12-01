@@ -1,0 +1,1811 @@
+[
+  {
+    "id": 1,
+    "category": "Transport & Recording",
+    "title_en": "Record",
+    "title_ta": "ஒலிப்பதிவு (Record)",
+    "keys": "R",
+    "desc_en": "Starts recording on all record-enabled tracks.",
+    "desc_ta": "பதிவுக்குத் தயாராக உள்ள அனைத்து டிராக்குகளிலும் ஒலிப்பதிவைத் தொடங்கும்."
+  },
+  {
+    "id": 2,
+    "category": "Transport & Recording",
+    "title_en": "Record/Record Toggle",
+    "title_ta": "ஒலிப்பதிவு நிலைமாற்றி (Record Toggle)",
+    "keys": "𝍖 Asterisk (*)",
+    "desc_en": "Starts recording or toggles recording on and off during playback.",
+    "desc_ta": "இசை இயங்கும்போது ஒலிப்பதிவைத் தொடங்கவும் நிறுத்தவும் உதவும்."
+  },
+  {
+    "id": 3,
+    "category": "Transport & Recording",
+    "title_en": "Discard Recording and Return to Last Play Position",
+    "title_ta": "பதிவை ரத்து செய்து முந்தைய இடத்திற்குத் திரும்பு",
+    "keys": "Command-Period (.)",
+    "desc_en": "Cancels the current recording take and jumps back to where playback started.",
+    "desc_ta": "தற்போதைய பதிவை நீக்கிவிட்டு, இயக்கம் தொடங்கிய இடத்திற்கே பிளேஹெட்டைக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 4,
+    "category": "Transport & Recording",
+    "title_en": "Record Into Cell",
+    "title_ta": "லைவ் லூப் செல்லில் பதிவு செய்",
+    "keys": "Option-R",
+    "desc_en": "Records audio or MIDI directly into the selected Live Loops cell.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட லைவ் லூப்ஸ் (Live Loops) செல்லில் நேரடியாக ஆடியோ அல்லது மிடியைப் பதிவு செய்யும்."
+  },
+  {
+    "id": 5,
+    "category": "Transport & Recording",
+    "title_en": "Flashback Capture as Recording",
+    "title_ta": "ஃப்ளாஷ்பேக் பதிவாக மீட்டெடு",
+    "keys": "Shift-R",
+    "desc_en": "Recovers MIDI or audio you just played even when you weren't recording.",
+    "desc_ta": "பதிவு பொத்தானை அழுத்தாமல் நீங்கள் வாசித்த இசையை உடனடியாகப் பதிவாக மீட்டெடுக்கும்."
+  },
+  {
+    "id": 6,
+    "category": "Transport & Recording",
+    "title_en": "Play",
+    "title_ta": "இயக்கு (Play)",
+    "keys": "𝍖 Enter (⌅)",
+    "desc_en": "Starts project playback from the current playhead position.",
+    "desc_ta": "தற்போதைய பிளேஹெட் (Playhead) இடத்திலிருந்து பாடலை இயக்கத் தொடங்கும்."
+  },
+  {
+    "id": 7,
+    "category": "Transport & Recording",
+    "title_en": "Pause",
+    "title_ta": "இடைநிறுத்து (Pause)",
+    "keys": "𝍖 Period (.)",
+    "desc_en": "Pauses playback at the current position without jumping back.",
+    "desc_ta": "பின்னால் செல்லாமல் தற்போதைய இடத்திலேயே இயக்கத்தை இடைநிறுத்தும்."
+  },
+  {
+    "id": 8,
+    "category": "Transport & Recording",
+    "title_en": "Stop",
+    "title_ta": "நிறுத்து (Stop)",
+    "keys": "𝍖 0",
+    "desc_en": "Stops playback or recording (pressing twice returns to the project start).",
+    "desc_ta": "இயக்கம் அல்லது பதிவை நிறுத்தும் (இருமுறை அழுத்தினால் தொடக்கத்திற்குச் செல்லும்)."
+  },
+  {
+    "id": 9,
+    "category": "Transport & Recording",
+    "title_en": "Play or Stop",
+    "title_ta": "இயக்கு அல்லது நிறுத்து",
+    "keys": "Space bar",
+    "desc_en": "Toggles playback on and off from the current playhead or cycle start.",
+    "desc_ta": "தற்போதைய இடத்திலிருந்து பாடலை இயக்கவும் நிறுத்தவும் பயன்படும்."
+  },
+  {
+    "id": 10,
+    "category": "Transport & Recording",
+    "title_en": "Preview Selection-Based Processing",
+    "title_ta": "தேர்வு அடிப்படையிலான செயலாக்க முன்னோட்டம்",
+    "keys": "Option-Shift-Space bar",
+    "desc_en": "Auditions audio effects applied via Selection-Based Processing before committing.",
+    "desc_ta": "ஆடியோ எஃபெக்ட்களை நிரந்தரமாகச் சேர்க்கும் முன் ஒலியைச் சோதித்துக் கேட்க உதவும்."
+  },
+  {
+    "id": 11,
+    "category": "Navigation & Locators",
+    "title_en": "Rewind",
+    "title_ta": "பின்நகர்த்து (Rewind)",
+    "keys": "Comma (,)",
+    "desc_en": "Moves the playhead backward by one bar.",
+    "desc_ta": "பிளேஹெட்டை ஒரு பார் (Bar) பின்னோக்கி நகர்த்தும்."
+  },
+  {
+    "id": 12,
+    "category": "Navigation & Locators",
+    "title_en": "Forward",
+    "title_ta": "முன்நகர்த்து (Forward)",
+    "keys": "Period (.)",
+    "desc_en": "Moves the playhead forward by one bar.",
+    "desc_ta": "பிளேஹெட்டை ஒரு பார் (Bar) முன்னோக்கி நகர்த்தும்."
+  },
+  {
+    "id": 13,
+    "category": "Navigation & Locators",
+    "title_en": "Fast Rewind",
+    "title_ta": "வேகமாகப் பின்நகர்த்து",
+    "keys": "Shift-Comma (,)",
+    "desc_en": "Moves the playhead backward by eight bars at a time.",
+    "desc_ta": "பிளேஹெட்டை ஒரே நேரத்தில் எட்டு பார்கள் பின்னோக்கி நகர்த்தும்."
+  },
+  {
+    "id": 14,
+    "category": "Navigation & Locators",
+    "title_en": "Fast Forward",
+    "title_ta": "வேகமாக முன்நகர்த்து",
+    "keys": "Shift-Period (.)",
+    "desc_en": "Moves the playhead forward by eight bars at a time.",
+    "desc_ta": "பிளேஹெட்டை ஒரே நேரத்தில் எட்டு பார்கள் முன்னோக்கி நகர்த்தும்."
+  },
+  {
+    "id": 15,
+    "category": "Navigation & Locators",
+    "title_en": "Forward by Transient",
+    "title_ta": "அடுத்த ஒலி அலைக்கு முன்செல்",
+    "keys": "Control-Period (.)",
+    "desc_en": "Jumps the playhead forward to the next detected audio transient.",
+    "desc_ta": "ஆடியோவில் கண்டறியப்பட்ட அடுத்த ஒலித் துடிப்பிற்கு (Transient) பிளேஹெட்டை நகர்த்தும்."
+  },
+  {
+    "id": 16,
+    "category": "Navigation & Locators",
+    "title_en": "Rewind by Transient",
+    "title_ta": "முந்தைய ஒலி அலைக்குப் பின்செல்",
+    "keys": "Control-Comma (,)",
+    "desc_en": "Jumps the playhead backward to the previous detected audio transient.",
+    "desc_ta": "ஆடியோவில் கண்டறியப்பட்ட முந்தைய ஒலித் துடிப்பிற்குப் பிளேஹெட்டை நகர்த்தும்."
+  },
+  {
+    "id": 17,
+    "category": "Transport & Recording",
+    "title_en": "Play from Left Window Edge",
+    "title_ta": "திரையின் இடது ஓரத்திலிருந்து இயக்கு",
+    "keys": "Shift-Enter (⌅)",
+    "desc_en": "Starts playback from the leftmost visible point in the Tracks area.",
+    "desc_ta": "டிராக்ஸ் பகுதியில் திரையில் தெரியும் இடது தொடக்கப் புள்ளியிலிருந்து இயக்கத் தொடங்கும்."
+  },
+  {
+    "id": 18,
+    "category": "Navigation & Locators",
+    "title_en": "Go to Left Locator",
+    "title_ta": "இடது லொக்கேட்டருக்குச் செல்",
+    "keys": "Control-Shift-Comma (,)",
+    "desc_en": "Moves the playhead directly to the start of the cycle/loop range.",
+    "desc_ta": "சுழற்சி (Cycle/Loop) வரம்பின் தொடக்கப் புள்ளிக்கு பிளேஹெட்டை நகர்த்தும்."
+  },
+  {
+    "id": 19,
+    "category": "Navigation & Locators",
+    "title_en": "Go to Right Locator",
+    "title_ta": "வலது லொக்கேட்டருக்குச் செல்",
+    "keys": "Control-Shift-Period (.)",
+    "desc_en": "Moves the playhead directly to the end of the cycle/loop range.",
+    "desc_ta": "சுழற்சி (Cycle/Loop) வரம்பின் இறுதிப் புள்ளிக்கு பிளேஹெட்டை நகர்த்தும்."
+  },
+  {
+    "id": 20,
+    "category": "Navigation & Locators",
+    "title_en": "Go to Position",
+    "title_ta": "குறிப்பிட்ட இடத்திற்குச் செல்",
+    "keys": "Slash (/)",
+    "desc_en": "Opens a dialog to jump the playhead to an exact bar, beat, or timecode.",
+    "desc_ta": "குறிப்பிட்ட பார், பீட் அல்லது நேரத்திற்குச் செல்ல உரையாடல் பெட்டியைத் திறக்கும்."
+  },
+  {
+    "id": 21,
+    "category": "Transport & Recording",
+    "title_en": "Set Punch In Locator by Playhead",
+    "title_ta": "பிளேஹெட் இடத்தில் பன்ச்-இன் அமை",
+    "keys": "Control-Option-Command-I",
+    "desc_en": "Sets the exact autopunch recording start point at the current playhead.",
+    "desc_ta": "தற்போதைய பிளேஹெட் இடத்தில் தானியங்கி ஒலிப்பதிவு தொடங்கும் புள்ளியை அமைக்கும்."
+  },
+  {
+    "id": 22,
+    "category": "Transport & Recording",
+    "title_en": "Set Punch In Locator by Rounded Playhead",
+    "title_ta": "அருகிலுள்ள பாரில் பன்ச்-இன் அமை",
+    "keys": "Control-Option-Shift-Command-I",
+    "desc_en": "Sets the autopunch start point snapped to the nearest bar/beat division.",
+    "desc_ta": "அருகிலுள்ள பார் அல்லது பீட் அளவிற்கு ஏற்ப பன்ச்-இன் தொடக்கப் புள்ளியை அமைக்கும்."
+  },
+  {
+    "id": 23,
+    "category": "Transport & Recording",
+    "title_en": "Set Punch Out Locator by Playhead",
+    "title_ta": "பிளேஹெட் இடத்தில் பன்ச்-அவுட் அமை",
+    "keys": "Control-Option-Command-O",
+    "desc_en": "Sets the exact autopunch recording end point at the current playhead.",
+    "desc_ta": "தற்போதைய பிளேஹெட் இடத்தில் தானியங்கி ஒலிப்பதிவு முடியும் புள்ளியை அமைக்கும்."
+  },
+  {
+    "id": 24,
+    "category": "Transport & Recording",
+    "title_en": "Set Punch Out Locator Point by Rounded Playhead",
+    "title_ta": "அருகிலுள்ள பாரில் பன்ச்-அவுட் அமை",
+    "keys": "Control-Option-Shift-Command-O",
+    "desc_en": "Sets the autopunch end point snapped to the nearest bar/beat division.",
+    "desc_ta": "அருகிலுள்ள பார் அல்லது பீட் அளவிற்கு ஏற்ப பன்ச்-அவுட் இறுதிப் புள்ளியை அமைக்கும்."
+  },
+  {
+    "id": 25,
+    "category": "Navigation & Locators",
+    "title_en": "Set Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop",
+    "title_ta": "தேர்ந்தெடுத்த பகுதிக்கு ஏற்ப லூப் அமை",
+    "keys": "Command-U",
+    "desc_en": "Wraps the cycle range tightly around your active selection and turns Cycle on.",
+    "desc_ta": "நீங்கள் தேர்ந்தெடுத்த பகுதியைச் சுற்றி லூப் வரம்பை அமைத்து சைக்கிள் முறையை இயக்கும்."
+  },
+  {
+    "id": 26,
+    "category": "Navigation & Locators",
+    "title_en": "Set Rounded Locators/Loop by Regions/Events/Marquee and Enable Cycle/Loop",
+    "title_ta": "முழு பார்களுக்கு ஏற்ப லூப் அமை",
+    "keys": "U",
+    "desc_en": "Wraps the cycle range around your selection rounded to whole bars and enables Cycle.",
+    "desc_ta": "தேர்ந்தெடுத்த பகுதியை முழு பார்களாகக் கணக்கிட்டு லூப் வரம்பை அமைக்கும்."
+  },
+  {
+    "id": 27,
+    "category": "Transport & Recording",
+    "title_en": "Play from Selection",
+    "title_ta": "தேர்ந்தெடுத்த இடத்திலிருந்து இயக்கு",
+    "keys": "Shift-Space bar",
+    "desc_en": "Starts playback directly from the start of the selected region or marquee area.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட பகுதியின் தொடக்கத்திலிருந்து நேரடியாக இயக்கத்தைத் தொடங்கும்."
+  },
+  {
+    "id": 28,
+    "category": "Navigation & Locators",
+    "title_en": "Skip Cycle",
+    "title_ta": "சைக்கிள் பகுதியைத் தாண்டி இயக்கு",
+    "keys": "𝍖 Equal Sign (=)",
+    "desc_en": "Skips over the defined cycle area during playback instead of looping inside it.",
+    "desc_ta": "லூப் பகுதிக்குள் மீண்டும் மீண்டும் இயங்காமல், அப்பகுதியைத் தாண்டிப் பாடலை இயக்கும்."
+  },
+  {
+    "id": 29,
+    "category": "Navigation & Locators",
+    "title_en": "Move Locators Forward by Cycle Length / Loop Forward by Loop Length",
+    "title_ta": "லூப் வரம்பை முன்னோக்கி நகர்த்து",
+    "keys": "Shift-Command-Period (.)",
+    "desc_en": "Shifts the entire cycle/loop bracket forward by its own length.",
+    "desc_ta": "முழு சைக்கிள்/லூப் வரம்பையும் அதன் அளவிற்கு முன்னோக்கி நகர்த்தும்."
+  },
+  {
+    "id": 30,
+    "category": "Navigation & Locators",
+    "title_en": "Move Locators Backwards by Cycle Length / Loop Backwards by Loop Length",
+    "title_ta": "லூப் வரம்பைப் பின்னோக்கி நகர்த்து",
+    "keys": "Shift-Command-Comma (,)",
+    "desc_en": "Shifts the entire cycle/loop bracket backward by its own length.",
+    "desc_ta": "முழு சைக்கிள்/லூப் வரம்பையும் அதன் அளவிற்குப் பின்னோக்கி நகர்த்தும்."
+  },
+  {
+    "id": 31,
+    "category": "Navigation & Locators",
+    "title_en": "Double Cycle/Loop Length",
+    "title_ta": "லூப் நீளத்தை இரட்டிப்பாக்கு",
+    "keys": "Option-Shift-Command-Period (.)",
+    "desc_en": "Doubles the duration of the active cycle/loop range.",
+    "desc_ta": "தற்போதைய சைக்கிள்/லூப் வரம்பின் நீளத்தை இரண்டு மடங்காக அதிகரிக்கும்."
+  },
+  {
+    "id": 32,
+    "category": "Navigation & Locators",
+    "title_en": "Halve Cycle/Loop Length",
+    "title_ta": "லூப் நீளத்தைப் பாதியாக்கு",
+    "keys": "Option-Shift-Command-Comma (,)",
+    "desc_en": "Cuts the duration of the active cycle/loop range in half.",
+    "desc_ta": "தற்போதைய சைக்கிள்/லூப் வரம்பின் நீளத்தைப் பாதியாகக் குறைக்கும்."
+  },
+  {
+    "id": 33,
+    "category": "Navigation & Locators",
+    "title_en": "Go to Selection Start",
+    "title_ta": "தேர்வின் தொடக்கத்திற்குச் செல்",
+    "keys": "Control-Home (↖)",
+    "desc_en": "Jumps the playhead to the beginning of the selected region or event.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட பகுதியின் தொடக்கப் புள்ளிக்கு பிளேஹெட்டை நகர்த்தும்."
+  },
+  {
+    "id": 34,
+    "category": "Navigation & Locators",
+    "title_en": "Go to Selection End",
+    "title_ta": "தேர்வின் முடிவிற்குச் செல்",
+    "keys": "Control-End (↘)",
+    "desc_en": "Jumps the playhead to the end of the selected region or event.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட பகுதியின் இறுதிப் புள்ளிக்கு பிளேஹெட்டை நகர்த்தும்."
+  },
+  {
+    "id": 35,
+    "category": "Navigation & Locators",
+    "title_en": "Go to End of Last Region",
+    "title_ta": "கடைசி பகுதியின் முடிவிற்குச் செல்",
+    "keys": "Option-Return (↩)",
+    "desc_en": "Moves the playhead to the end of the final region in the arrangement.",
+    "desc_ta": "பாடலின் கடைசி ஆடியோ/மிடி பகுதியின் முடிவிற்கு பிளேஹெட்டை நகர்த்தும்."
+  },
+  {
+    "id": 36,
+    "category": "Navigation & Locators",
+    "title_en": "Go to Beginning",
+    "title_ta": "தொடக்கத்திற்குச் செல்",
+    "keys": "Return (↩)",
+    "desc_en": "Returns the playhead to the start of the project (or active cycle).",
+    "desc_ta": "திட்டத்தின் தொடக்கத்திற்கு (அல்லது லூப் தொடக்கத்திற்கு) பிளேஹெட்டைக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 37,
+    "category": "Markers",
+    "title_en": "Create Marker",
+    "title_ta": "குறிப்பான் உருவாக்கு (Create Marker)",
+    "keys": "Option-Apostrophe (')",
+    "desc_en": "Drops a new arrangement marker at the current playhead snapped to the grid.",
+    "desc_ta": "தற்போதைய பிளேஹெட் இடத்தில் கட்டத்திற்கு (Grid) ஏற்ப புதிய குறிப்பானை உருவாக்கும்."
+  },
+  {
+    "id": 38,
+    "category": "Markers",
+    "title_en": "Create Marker Without Rounding",
+    "title_ta": "துல்லிய இடத்தில் குறிப்பான் உருவாக்கு",
+    "keys": "Control-Option-Apostrophe (')",
+    "desc_en": "Drops a new marker at the exact unrounded playhead position.",
+    "desc_ta": "பார் அளவிற்கு மாற்றாமல் பிளேஹெட் நிற்கும் துல்லியமான இடத்தில் குறிப்பானை அமைக்கும்."
+  },
+  {
+    "id": 39,
+    "category": "Markers",
+    "title_en": "Create Marker for Region/Marquee Selection",
+    "title_ta": "தேர்ந்தெடுத்த பகுதிக்கு குறிப்பான் அமை",
+    "keys": "Option-Shift-Apostrophe (')",
+    "desc_en": "Creates a marker spanning the exact length of the selected region or marquee.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட பகுதியின் முழு நீளத்திற்கும் ஒரு குறிப்பானை உருவாக்கும்."
+  },
+  {
+    "id": 40,
+    "category": "Markers",
+    "title_en": "Delete Marker",
+    "title_ta": "குறிப்பானை நீக்கு",
+    "keys": "Option-Delete (⌫)",
+    "desc_en": "Deletes the marker located at or immediately before the playhead.",
+    "desc_ta": "பிளேஹெட் இடத்தில் அல்லது அதற்கு சற்று முன்புள்ள குறிப்பானை நீக்கும்."
+  },
+  {
+    "id": 41,
+    "category": "Markers",
+    "title_en": "Set Locators by Marker and Enable Cycle",
+    "title_ta": "குறிப்பானுக்கு ஏற்ப லூப் அமை",
+    "keys": "Control-Option-C",
+    "desc_en": "Matches the cycle range to the current marker's length and turns Cycle on.",
+    "desc_ta": "தற்போதைய குறிப்பானின் நீளத்திற்கு ஏற்ப சைக்கிள் வரம்பை அமைத்து இயக்கும்."
+  },
+  {
+    "id": 42,
+    "category": "Markers",
+    "title_en": "Set Locators by Previous Marker and Enable Cycle",
+    "title_ta": "முந்தைய குறிப்பானுக்கு லூப் அமை",
+    "keys": "Control-Option-Comma (,)",
+    "desc_en": "Moves the cycle range to the previous marker and enables Cycle mode.",
+    "desc_ta": "முந்தைய குறிப்பானுக்கு சைக்கிள் வரம்பை மாற்றி லூப் முறையை இயக்கும்."
+  },
+  {
+    "id": 43,
+    "category": "Markers",
+    "title_en": "Set Locators by Next Marker and Enable Cycle",
+    "title_ta": "அடுத்த குறிப்பானுக்கு லூப் அமை",
+    "keys": "Control-Option-Period (.)",
+    "desc_en": "Moves the cycle range to the next marker and enables Cycle mode.",
+    "desc_ta": "அடுத்த குறிப்பானுக்கு சைக்கிள் வரம்பை மாற்றி லூப் முறையை இயக்கும்."
+  },
+  {
+    "id": 44,
+    "category": "Markers",
+    "title_en": "Go to Previous Marker and Set Locators",
+    "title_ta": "முந்தைய குறிப்பானுக்குச் செல்",
+    "keys": "Option-Comma (,)",
+    "desc_en": "Jumps the playhead to the previous marker and updates the cycle locators.",
+    "desc_ta": "முந்தைய குறிப்பானுக்கு பிளேஹெட்டை நகர்த்தி லொக்கேட்டர்களைப் புதுப்பிக்கும்."
+  },
+  {
+    "id": 45,
+    "category": "Markers",
+    "title_en": "Go to Next Marker and Set Locators",
+    "title_ta": "அடுத்த குறிப்பானுக்குச் செல்",
+    "keys": "Option-Period (.)",
+    "desc_en": "Jumps the playhead to the next marker and updates the cycle locators.",
+    "desc_ta": "அடுத்த குறிப்பானுக்கு பிளேஹெட்டை நகர்த்தி லொக்கேட்டர்களைப் புதுப்பிக்கும்."
+  },
+  {
+    "id": 46,
+    "category": "Markers",
+    "title_en": "Go to Marker Number",
+    "title_ta": "குறிப்பான் எண்ணிற்குச் செல்",
+    "keys": "Option-Slash (/)",
+    "desc_en": "Opens a prompt to jump directly to a specific marker by its number.",
+    "desc_ta": "குறிப்பான் எண்ணை உள்ளிட்டு நேரடியாக அந்த இடத்திற்குச் செல்ல உதவும்."
+  },
+  {
+    "id": 47,
+    "category": "Markers",
+    "title_en": "Rename Marker",
+    "title_ta": "குறிப்பான் பெயர் மாற்று",
+    "keys": "Shift-Apostrophe (')",
+    "desc_en": "Opens the text field to rename the active marker at the playhead.",
+    "desc_ta": "பிளேஹெட் இடத்தில் உள்ள குறிப்பானின் பெயரை மாற்ற உரைப் பெட்டியைத் திறக்கும்."
+  },
+  {
+    "id": 48,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 1",
+    "title_ta": "குறிப்பான் 1-க்குச் செல்",
+    "keys": "𝍖 1",
+    "desc_en": "Jumps the playhead directly to Marker 1.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 1-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 49,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 2",
+    "title_ta": "குறிப்பான் 2-க்குச் செல்",
+    "keys": "𝍖 2",
+    "desc_en": "Jumps the playhead directly to Marker 2.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 2-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 50,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 3",
+    "title_ta": "குறிப்பான் 3-க்குச் செல்",
+    "keys": "𝍖 3",
+    "desc_en": "Jumps the playhead directly to Marker 3.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 3-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 51,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 4",
+    "title_ta": "குறிப்பான் 4-க்குச் செல்",
+    "keys": "𝍖 4",
+    "desc_en": "Jumps the playhead directly to Marker 4.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 4-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 52,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 5",
+    "title_ta": "குறிப்பான் 5-க்குச் செல்",
+    "keys": "𝍖 5",
+    "desc_en": "Jumps the playhead directly to Marker 5.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 5-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 53,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 6",
+    "title_ta": "குறிப்பான் 6-க்குச் செல்",
+    "keys": "𝍖 6",
+    "desc_en": "Jumps the playhead directly to Marker 6.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 6-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 54,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 7",
+    "title_ta": "குறிப்பான் 7-க்குச் செல்",
+    "keys": "𝍖 7",
+    "desc_en": "Jumps the playhead directly to Marker 7.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 7-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 55,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 8",
+    "title_ta": "குறிப்பான் 8-க்குச் செல்",
+    "keys": "𝍖 8",
+    "desc_en": "Jumps the playhead directly to Marker 8.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 8-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 56,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 9",
+    "title_ta": "குறிப்பான் 9-க்குச் செல்",
+    "keys": "𝍖 9",
+    "desc_en": "Jumps the playhead directly to Marker 9.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 9-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 57,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 10",
+    "title_ta": "குறிப்பான் 10-க்குச் செல்",
+    "keys": "𝍖 Control-0",
+    "desc_en": "Jumps the playhead directly to Marker 10.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 10-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 58,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 11",
+    "title_ta": "குறிப்பான் 11-க்குச் செல்",
+    "keys": "𝍖 Control-1",
+    "desc_en": "Jumps the playhead directly to Marker 11.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 11-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 59,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 12",
+    "title_ta": "குறிப்பான் 12-க்குச் செல்",
+    "keys": "𝍖 Control-2",
+    "desc_en": "Jumps the playhead directly to Marker 12.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 12-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 60,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 13",
+    "title_ta": "குறிப்பான் 13-க்குச் செல்",
+    "keys": "𝍖 Control-3",
+    "desc_en": "Jumps the playhead directly to Marker 13.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 13-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 61,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 14",
+    "title_ta": "குறிப்பான் 14-க்குச் செல்",
+    "keys": "𝍖 Control-4",
+    "desc_en": "Jumps the playhead directly to Marker 14.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 14-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 62,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 15",
+    "title_ta": "குறிப்பான் 15-க்குச் செல்",
+    "keys": "𝍖 Control-5",
+    "desc_en": "Jumps the playhead directly to Marker 15.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 15-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 63,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 16",
+    "title_ta": "குறிப்பான் 16-க்குச் செல்",
+    "keys": "𝍖 Control-6",
+    "desc_en": "Jumps the playhead directly to Marker 16.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 16-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 64,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 17",
+    "title_ta": "குறிப்பான் 17-க்குச் செல்",
+    "keys": "𝍖 Control-7",
+    "desc_en": "Jumps the playhead directly to Marker 17.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 17-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 65,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 18",
+    "title_ta": "குறிப்பான் 18-க்குச் செல்",
+    "keys": "𝍖 Control-8",
+    "desc_en": "Jumps the playhead directly to Marker 18.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 18-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 66,
+    "category": "Markers",
+    "title_en": "Go to Marker Number 19",
+    "title_ta": "குறிப்பான் 19-க்குச் செல்",
+    "keys": "𝍖 Control-9",
+    "desc_en": "Jumps the playhead directly to Marker 19.",
+    "desc_ta": "பிளேஹெட்டை நேரடியாக குறிப்பான் 19-க்குக் கொண்டு செல்லும்."
+  },
+  {
+    "id": 67,
+    "category": "Transport & Recording",
+    "title_en": "Toggle Cycle Mode",
+    "title_ta": "சைக்கிள் முறையை இயக்கு/நிறுத்து",
+    "keys": "C",
+    "desc_en": "Turns the yellow loop/cycle region in the ruler on or off.",
+    "desc_ta": "அளவுகோலில் உள்ள மஞ்சள் நிற லூப் பகுதியை இயக்கவும் அணைக்கவும் உதவும்."
+  },
+  {
+    "id": 68,
+    "category": "Transport & Recording",
+    "title_en": "Toggle Autopunch Mode",
+    "title_ta": "ஆட்டோபன்ச் முறையை இயக்கு/நிறுத்து",
+    "keys": "Control-Option-Command-P",
+    "desc_en": "Enables or disables automatic punch-in/punch-out recording boundaries.",
+    "desc_ta": "தானியங்கி பன்ச்-இன் மற்றும் பன்ச்-அவுட் பதிவு வரம்புகளை இயக்கவும் அணைக்கவும் உதவும்."
+  },
+  {
+    "id": 69,
+    "category": "Transport & Recording",
+    "title_en": "Toggle Replace",
+    "title_ta": "ரீப்ளேஸ் முறையை மாற்று (Replace)",
+    "keys": "𝍖 Slash (/)",
+    "desc_en": "Switches Replace mode on or off to overwrite existing regions when recording.",
+    "desc_ta": "பதிவு செய்யும்போது பழைய பகுதிகளின் மேல் புதியதை மேலெழுதும் முறையை மாற்றும்."
+  },
+  {
+    "id": 70,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Engage Solo Tracks (Channel Strips) of Selected Regions/Cells",
+    "title_ta": "தேர்ந்தெடுத்த பகுதிகளின் டிராக்கை சோலோ செய்",
+    "keys": "Control-S",
+    "desc_en": "Solos the tracks belonging to whichever regions or cells are currently selected.",
+    "desc_ta": "தற்போது தேர்ந்தெடுக்கப்பட்டுள்ள பகுதிகள் சார்ந்த டிராக்குகளை மட்டும் தனியே கேட்கச் செய்யும்."
+  },
+  {
+    "id": 71,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Clear/Recall Solo",
+    "title_ta": "சோலோவை நீக்கு / மீட்டெடு",
+    "keys": "Option-S",
+    "desc_en": "Unsolos all tracks, or restores the previous solo state if none are soloed.",
+    "desc_ta": "அனைத்து டிராக்குகளின் சோலோவையும் நீக்கும் அல்லது முந்தைய சோலோ நிலையை மீட்டெடுக்கும்."
+  },
+  {
+    "id": 72,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Mute Off for All",
+    "title_ta": "அனைத்து மியூட்டையும் நீக்கு",
+    "keys": "Control-Shift-M",
+    "desc_en": "Unmutes every muted channel strip across the entire project at once.",
+    "desc_ta": "திட்டத்தில் மியூட் செய்யப்பட்ட அனைத்து சேனல்களையும் ஒரே நேரத்தில் இயக்கும்."
+  },
+  {
+    "id": 73,
+    "category": "Transport & Recording",
+    "title_en": "Toggle Cycle Preview",
+    "title_ta": "சைக்கிள் முன்னோட்டத்தை இயக்கு/நிறுத்து",
+    "keys": "Control-C",
+    "desc_en": "Previews the selected audio region inside the Audio File Editor in a loop.",
+    "desc_ta": "ஆடியோ ஃபைல் எடிட்டரில் தேர்ந்தெடுத்த பகுதியைத் தொடர்ந்து லூப் செய்து கேட்க உதவும்."
+  },
+  {
+    "id": 74,
+    "category": "Transport & Recording",
+    "title_en": "Toggle Metronome Click",
+    "title_ta": "மெட்ரோனோம் தாளத்தை இயக்கு/நிறுத்து",
+    "keys": "K",
+    "desc_en": "Turns the audible metronome click track on or off.",
+    "desc_ta": "தாள ஒலி (Metronome Click) டிராக்கை இயக்கவும் அணைக்கவும் உதவும்."
+  },
+  {
+    "id": 75,
+    "category": "Transport & Recording",
+    "title_en": "Toggle Count-in",
+    "title_ta": "கவுண்ட்-இன் எண்ணிக்கையை மாற்று",
+    "keys": "Shift-K",
+    "desc_en": "Enables or disables the pre-recording bar count-in.",
+    "desc_ta": "ஒலிப்பதிவு தொடங்கும் முன் வரும் தாள எண்ணிக்கையை (Count-in) இயக்கவும் அணைக்கவும் உதவும்."
+  },
+  {
+    "id": 76,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 1",
+    "title_ta": "திரை அமைப்பு 1-ஐத் திற (Screenset 1)",
+    "keys": "1",
+    "desc_en": "Switches to saved window layout (Screenset) 1.",
+    "desc_ta": "சேமிக்கப்பட்ட சாளர அமைப்பு (Screenset) 1-க்கு மாறும்."
+  },
+  {
+    "id": 77,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 2",
+    "title_ta": "திரை அமைப்பு 2-ஐத் திற",
+    "keys": "2",
+    "desc_en": "Switches to saved window layout (Screenset) 2.",
+    "desc_ta": "சேமிக்கப்பட்ட சாளர அமைப்பு (Screenset) 2-க்கு மாறும்."
+  },
+  {
+    "id": 78,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 3",
+    "title_ta": "திரை அமைப்பு 3-ஐத் திற",
+    "keys": "3",
+    "desc_en": "Switches to saved window layout (Screenset) 3.",
+    "desc_ta": "சேமிக்கப்பட்ட சாளர அமைப்பு (Screenset) 3-க்கு மாறும்."
+  },
+  {
+    "id": 79,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 4",
+    "title_ta": "திரை அமைப்பு 4-ஐத் திற",
+    "keys": "4",
+    "desc_en": "Switches to saved window layout (Screenset) 4.",
+    "desc_ta": "சேமிக்கப்பட்ட சாளர அமைப்பு (Screenset) 4-க்கு மாறும்."
+  },
+  {
+    "id": 80,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 5",
+    "title_ta": "திரை அமைப்பு 5-ஐத் திற",
+    "keys": "5",
+    "desc_en": "Switches to saved window layout (Screenset) 5.",
+    "desc_ta": "சேமிக்கப்பட்ட சாளர அமைப்பு (Screenset) 5-க்கு மாறும்."
+  },
+  {
+    "id": 81,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 6",
+    "title_ta": "திரை அமைப்பு 6-ஐத் திற",
+    "keys": "6",
+    "desc_en": "Switches to saved window layout (Screenset) 6.",
+    "desc_ta": "சேமிக்கப்பட்ட சாளர அமைப்பு (Screenset) 6-க்கு மாறும்."
+  },
+  {
+    "id": 82,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 7",
+    "title_ta": "திரை அமைப்பு 7-ஐத் திற",
+    "keys": "7",
+    "desc_en": "Switches to saved window layout (Screenset) 7.",
+    "desc_ta": "சேமிக்கப்பட்ட சாளர அமைப்பு (Screenset) 7-க்கு மாறும்."
+  },
+  {
+    "id": 83,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 8",
+    "title_ta": "திரை அமைப்பு 8-ஐத் திற",
+    "keys": "8",
+    "desc_en": "Switches to saved window layout (Screenset) 8.",
+    "desc_ta": "சேமிக்கப்பட்ட சாளர அமைப்பு (Screenset) 8-க்கு மாறும்."
+  },
+  {
+    "id": 84,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 9",
+    "title_ta": "திரை அமைப்பு 9-ஐத் திற",
+    "keys": "9",
+    "desc_en": "Switches to saved window layout (Screenset) 9.",
+    "desc_ta": "சேமிக்கப்பட்ட சாளர அமைப்பு (Screenset) 9-க்கு மாறும்."
+  },
+  {
+    "id": 85,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 1x",
+    "title_ta": "திரை அமைப்பு 10–19 திற",
+    "keys": "Control-1",
+    "desc_en": "Switches to extended Screensets 10–19 (press second digit after).",
+    "desc_ta": "10 முதல் 19 வரையிலான திரை அமைப்புகளுக்கு மாற உதவும் (அடுத்த எண்ணை அழுத்தவும்)."
+  },
+  {
+    "id": 86,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 2x",
+    "title_ta": "திரை அமைப்பு 20–29 திற",
+    "keys": "Control-2",
+    "desc_en": "Switches to extended Screensets 20–29 (press second digit after).",
+    "desc_ta": "20 முதல் 29 வரையிலான திரை அமைப்புகளுக்கு மாற உதவும்."
+  },
+  {
+    "id": 87,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 3x",
+    "title_ta": "திரை அமைப்பு 30–39 திற",
+    "keys": "Control-3",
+    "desc_en": "Switches to extended Screensets 30–39 (press second digit after).",
+    "desc_ta": "30 முதல் 39 வரையிலான திரை அமைப்புகளுக்கு மாற உதவும்."
+  },
+  {
+    "id": 88,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 4x",
+    "title_ta": "திரை அமைப்பு 40–49 திற",
+    "keys": "Control-4",
+    "desc_en": "Switches to extended Screensets 40–49 (press second digit after).",
+    "desc_ta": "40 முதல் 49 வரையிலான திரை அமைப்புகளுக்கு மாற உதவும்."
+  },
+  {
+    "id": 89,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 5x",
+    "title_ta": "திரை அமைப்பு 50–59 திற",
+    "keys": "Control-5",
+    "desc_en": "Switches to extended Screensets 50–59 (press second digit after).",
+    "desc_ta": "50 முதல் 59 வரையிலான திரை அமைப்புகளுக்கு மாற உதவும்."
+  },
+  {
+    "id": 90,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 6x",
+    "title_ta": "திரை அமைப்பு 60–69 திற",
+    "keys": "Control-6",
+    "desc_en": "Switches to extended Screensets 60–69 (press second digit after).",
+    "desc_ta": "60 முதல் 69 வரையிலான திரை அமைப்புகளுக்கு மாற உதவும்."
+  },
+  {
+    "id": 91,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 7x",
+    "title_ta": "திரை அமைப்பு 70–79 திற",
+    "keys": "Control-7",
+    "desc_en": "Switches to extended Screensets 70–79 (press second digit after).",
+    "desc_ta": "70 முதல் 79 வரையிலான திரை அமைப்புகளுக்கு மாற உதவும்."
+  },
+  {
+    "id": 92,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 8x",
+    "title_ta": "திரை அமைப்பு 80–89 திற",
+    "keys": "Control-8",
+    "desc_en": "Switches to extended Screensets 80–89 (press second digit after).",
+    "desc_ta": "80 முதல் 89 வரையிலான திரை அமைப்புகளுக்கு மாற உதவும்."
+  },
+  {
+    "id": 93,
+    "category": "Windows & Editors",
+    "title_en": "Recall Screenset 9x",
+    "title_ta": "திரை அமைப்பு 90–99 திற",
+    "keys": "Control-9",
+    "desc_en": "Switches to extended Screensets 90–99 (press second digit after).",
+    "desc_ta": "90 முதல் 99 வரையிலான திரை அமைப்புகளுக்கு மாற உதவும்."
+  },
+  {
+    "id": 94,
+    "category": "Windows & Editors",
+    "title_en": "Region Inspector Float",
+    "title_ta": "பகுதி ஆய்வாளர் சாளரம் (Region Inspector)",
+    "keys": "Option-Shift-R",
+    "desc_en": "Opens a floating window displaying parameters for the selected region.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட பகுதியின் அளவுருக்களைக் காட்டும் மிதக்கும் சாளரத்தைத் திறக்கும்."
+  },
+  {
+    "id": 95,
+    "category": "Project & File",
+    "title_en": "Open Settings",
+    "title_ta": "அமைப்புகளைத் திற (Open Settings)",
+    "keys": "Command-Comma (,)",
+    "desc_en": "Opens Logic Pro's global application Settings window.",
+    "desc_ta": "லாஜிக் புரோவின் பொதுவான அமைப்புகள் (Settings) சாளரத்தைத் திறக்கும்."
+  },
+  {
+    "id": 96,
+    "category": "Automation & Groups",
+    "title_en": "Open Automation Settings",
+    "title_ta": "ஆட்டோமேஷன் அமைப்புகளைத் திற",
+    "keys": "Option-A",
+    "desc_en": "Opens Project Settings directly to the Automation configuration tab.",
+    "desc_ta": "திட்ட அமைப்புகளில் நேரடியாக ஆட்டோமேஷன் பிரிவைத் திறக்கும்."
+  },
+  {
+    "id": 97,
+    "category": "Windows & Editors",
+    "title_en": "Open Event List",
+    "title_ta": "நிகழ்வுப் பட்டியலைத் திற (Event List)",
+    "keys": "Command-7",
+    "desc_en": "Opens the Event List editor in a separate window.",
+    "desc_ta": "நிகழ்வுப் பட்டியல் எடிட்டரைத் தனி சாளரத்தில் திறக்கும்."
+  },
+  {
+    "id": 98,
+    "category": "Windows & Editors",
+    "title_en": "Open Main Window",
+    "title_ta": "முதன்மை சாளரத்தைத் திற",
+    "keys": "Command-1",
+    "desc_en": "Opens a new Main Window showing the Tracks area.",
+    "desc_ta": "டிராக்ஸ் பகுதியைக் காட்டும் புதிய முதன்மை சாளரத்தைத் திறக்கும்."
+  },
+  {
+    "id": 99,
+    "category": "Windows & Editors",
+    "title_en": "Open Mixer",
+    "title_ta": "மிக்சரைத் திற (Open Mixer)",
+    "keys": "Command-2",
+    "desc_en": "Opens the Mixer in a standalone window.",
+    "desc_ta": "மிக்சரைத் தனி சாளரத்தில் திறக்கும்."
+  },
+  {
+    "id": 100,
+    "category": "Windows & Editors",
+    "title_en": "Open Score Editor",
+    "title_ta": "இசைக்குறிப்பு எடிட்டரைத் திற (Score Editor)",
+    "keys": "Command-5",
+    "desc_en": "Opens the sheet music Score Editor in a separate window.",
+    "desc_ta": "இசைக்குறிப்பு (Sheet Music) எடிட்டரைத் தனி சாளரத்தில் திறக்கும்."
+  },
+  {
+    "id": 101,
+    "category": "Windows & Editors",
+    "title_en": "Open Step Sequencer",
+    "title_ta": "ஸ்டெப் சீக்வென்சரைத் திற",
+    "keys": "Command-3",
+    "desc_en": "Opens the pattern-based Step Sequencer in a standalone window.",
+    "desc_ta": "தாள வடிவங்களை உருவாக்கும் ஸ்டெப் சீக்வென்சரைத் தனி சாளரத்தில் திறக்கும்."
+  },
+  {
+    "id": 102,
+    "category": "Windows & Editors",
+    "title_en": "Open Transform",
+    "title_ta": "மிடி டிரான்ஸ்ஃபார்ம் சாளரத்தைத் திற",
+    "keys": "Command-9",
+    "desc_en": "Opens the MIDI Transform window for batch-editing MIDI data.",
+    "desc_ta": "மிடி தரவுகளை மொத்தமாக மாற்றியமைக்கும் டிரான்ஸ்ஃபார்ம் சாளரத்தைத் திறக்கும்."
+  },
+  {
+    "id": 103,
+    "category": "Windows & Editors",
+    "title_en": "Open Piano Roll",
+    "title_ta": "பியானோ ரோலைத் திற (Piano Roll)",
+    "keys": "Command-4",
+    "desc_en": "Opens the Piano Roll MIDI editor in a separate window.",
+    "desc_ta": "பியானோ ரோல் மிடி எடிட்டரைத் தனி சாளரத்தில் திறக்கும்."
+  },
+  {
+    "id": 104,
+    "category": "Windows & Editors",
+    "title_en": "Open Environment",
+    "title_ta": "என்விரான்மென்ட் சாளரத்தைத் திற",
+    "keys": "Command-0",
+    "desc_en": "Opens the legacy MIDI Environment routing window.",
+    "desc_ta": "மிடி இணைப்புகளை நிர்வகிக்கும் என்விரான்மென்ட் சாளரத்தைத் திறக்கும்."
+  },
+  {
+    "id": 105,
+    "category": "Windows & Editors",
+    "title_en": "Open Project Audio",
+    "title_ta": "திட்ட ஆடியோ உலாவியைத் திற",
+    "keys": "Command-8",
+    "desc_en": "Opens the Project Audio Browser window listing all project audio files.",
+    "desc_ta": "திட்டத்தில் உள்ள அனைத்து ஆடியோ கோப்புகளையும் காட்டும் சாளரத்தைத் திறக்கும்."
+  },
+  {
+    "id": 106,
+    "category": "Transport & Recording",
+    "title_en": "Note Repeat",
+    "title_ta": "நோட் ரிப்பீட் (Note Repeat)",
+    "keys": "Control-Option-Return (↩)",
+    "desc_en": "Opens the Note Repeat floating dialog for rhythmic MIDI triggering.",
+    "desc_ta": "தாள ரீதியாக மிடி சுரங்களைத் தொடர்ந்து இசைக்க நோட் ரிப்பீட் பெட்டியைத் திறக்கும்."
+  },
+  {
+    "id": 107,
+    "category": "Transport & Recording",
+    "title_en": "Spot Erase",
+    "title_ta": "ஸ்பாட் அழிப்பான் (Spot Erase)",
+    "keys": "Control-Option-Delete (⌫)",
+    "desc_en": "Toggles Spot Erase mode to delete specific MIDI notes in real time during playback.",
+    "desc_ta": "இசை இயங்கும்போதே குறிப்பிட்ட மிடி சுரங்களை நேரடியாக அழிக்க உதவும்."
+  },
+  {
+    "id": 108,
+    "category": "Windows & Editors",
+    "title_en": "Open Audio File Editor",
+    "title_ta": "ஆடியோ கோப்பு எடிட்டரைத் திற",
+    "keys": "Command-6",
+    "desc_en": "Opens the destructive waveform Audio File Editor in a separate window.",
+    "desc_ta": "ஆடியோ அலைவடிவத்தைத் திருத்தும் எடிட்டரைத் தனி சாளரத்தில் திறக்கும்."
+  },
+  {
+    "id": 109,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Play Surface",
+    "title_ta": "திரை விசைப்பலகையைக் காட்டு/மறை",
+    "keys": "Command-K",
+    "desc_en": "Toggles the on-screen Musical Typing keyboard / Play Surface.",
+    "desc_ta": "கணினி விசைப்பலகை மூலம் இசை வாசிக்கும் திரையைக் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 110,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Event Float",
+    "title_ta": "நிகழ்வு மிதவைப் பெட்டியைக் காட்டு/மறை",
+    "keys": "Option-E",
+    "desc_en": "Toggles a compact floating window showing the selected event's position and value.",
+    "desc_ta": "தேர்ந்தெடுத்த நிகழ்வின் இடம் மற்றும் மதிப்பைக் காட்டும் சிறிய பெட்டியைத் திறக்கும்/மூடும்."
+  },
+  {
+    "id": 111,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Mixer",
+    "title_ta": "மிக்சரைக் காட்டு/மறை",
+    "keys": "X",
+    "desc_en": "Toggles the integrated Mixer pane at the bottom of the Main Window.",
+    "desc_ta": "முதன்மை சாளரத்தின் கீழ்பகுதியில் மிக்சரைக் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 112,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Smart Controls",
+    "title_ta": "ஸ்மார்ட் கட்டுப்பாடுகளைக் காட்டு/மறை",
+    "keys": "Y",
+    "desc_en": "Toggles the macro knob/mapping Smart Controls pane at the bottom.",
+    "desc_ta": "கீழ்பகுதியில் ஸ்மார்ட் கட்டுப்பாடுகள் பலகையைக் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 113,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Score Editor",
+    "title_ta": "இசைக்குறிப்பு எடிட்டரைக் காட்டு/மறை",
+    "keys": "N",
+    "desc_en": "Toggles the Score Editor pane at the bottom of the Main Window.",
+    "desc_ta": "முதன்மை சாளரத்தின் கீழ்பகுதியில் இசைக்குறிப்பு எடிட்டரைக் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 114,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Staff Style Window",
+    "title_ta": "ஸ்டாஃப் ஸ்டைல் சாளரத்தைக் காட்டு/மறை",
+    "keys": "Control-Option-Shift-S",
+    "desc_en": "Opens or closes the Staff Styles window for customizing notation layouts.",
+    "desc_ta": "இசைக்குறிப்பு வடிவமைப்புகளை மாற்றும் ஸ்டாஃப் ஸ்டைல் சாளரத்தைத் திறக்கும்/மூடும்."
+  },
+  {
+    "id": 115,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Score Sets Window",
+    "title_ta": "ஸ்கோர் செட் சாளரத்தைக் காட்டு/மறை",
+    "keys": "Control-Option-Shift-I",
+    "desc_en": "Opens or closes the Score Sets window for grouping instruments in a score.",
+    "desc_ta": "இசைக்கருவிகளைக் குழுக்களாக அமைக்கும் ஸ்கோர் செட் சாளரத்தைத் திறக்கும்/மூடும்."
+  },
+  {
+    "id": 116,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Piano Roll",
+    "title_ta": "பியானோ ரோலைக் காட்டு/மறை",
+    "keys": "P",
+    "desc_en": "Toggles the Piano Roll editor pane at the bottom of the Main Window.",
+    "desc_ta": "முதன்மை சாளரத்தின் கீழ்பகுதியில் பியானோ ரோல் எடிட்டரைக் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 117,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Step Input Keyboard",
+    "title_ta": "ஸ்டெப் இன்புட் விசைப்பலகையைக் காட்டு/மறை",
+    "keys": "Option-Command-K",
+    "desc_en": "Toggles the floating Step Input keyboard for entering MIDI notes one by one.",
+    "desc_ta": "ஒவ்வொரு மிடி சுரமாக உள்ளிடுவதற்கான ஸ்டெப் இன்புட் விசைப்பலகையைக் காட்டும்/மறைக்கும்."
+  },
+  {
+    "id": 118,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Browser",
+    "title_ta": "உலாவியைக் காட்டு/மறை (Browser)",
+    "keys": "B",
+    "desc_en": "Toggles the right-hand Browser pane (All Files, Project Audio, Untagged Loops).",
+    "desc_ta": "வலதுபுற கோப்பு மற்றும் லூப் உலாவிப் பலகையைக் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 119,
+    "category": "Windows & Editors",
+    "title_en": "Search in Browser",
+    "title_ta": "உலாவியில் தேடு",
+    "keys": "Command-F",
+    "desc_en": "Highlights the search bar inside the active Browser or Loop Browser.",
+    "desc_ta": "உலாவியில் உள்ள தேடல் பெட்டியைத் தயார்படுத்தும்."
+  },
+  {
+    "id": 120,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Assistant",
+    "title_ta": "உதவியாளரைக் காட்டு/மறை (Assistant)",
+    "keys": "Option-Command-Slash (/)",
+    "desc_en": "Toggles the Mastering Assistant or contextual assistant pane.",
+    "desc_ta": "மாஸ்டரிங் உதவியாளர் (Mastering Assistant) பலகையைக் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 121,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide All Files",
+    "title_ta": "அனைத்து கோப்புகளையும் காட்டு/மறை",
+    "keys": "(Unassigned)",
+    "desc_en": "Toggles the All Files browser tab to locate files across your Mac's drives.",
+    "desc_ta": "கணினியில் உள்ள அனைத்து கோப்புகளையும் கண்டறியும் பகுதியைத் திறக்கும்/மூடும்."
+  },
+  {
+    "id": 122,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Audio File Editor",
+    "title_ta": "ஆடியோ எடிட்டரைக் காட்டு/மறை",
+    "keys": "W",
+    "desc_en": "Toggles the bottom Audio Track / Audio File Editor pane.",
+    "desc_ta": "கீழ்பகுதியில் ஆடியோ டிராக்/கோப்பு எடிட்டரைக் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 123,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Quick Help",
+    "title_ta": "விரைவு உதவியைக் காட்டு/மறை",
+    "keys": "Shift-Slash (/)",
+    "desc_en": "Toggles the yellow floating tooltip box that describes whatever you hover over.",
+    "desc_ta": "சுட்டி (Cursor) செல்லும் இடத்தின் விவரத்தைக் காட்டும் மஞ்சள் உதவிப் பெட்டியை இயக்கும்."
+  },
+  {
+    "id": 124,
+    "category": "Windows & Editors",
+    "title_en": "Show Detailed Help",
+    "title_ta": "விரிவான உதவியைக் காட்டு",
+    "keys": "Command-Slash (/)",
+    "desc_en": "Opens the full Logic Pro User Guide documentation for the hovered interface item.",
+    "desc_ta": "தேர்ந்தெடுத்த கருவிக்கான முழுமையான லாஜிக் புரோ வழிகாட்டிப் பக்கத்தைத் திறக்கும்."
+  },
+  {
+    "id": 125,
+    "category": "Windows & Editors",
+    "title_en": "Open in External Sample Editor",
+    "title_ta": "வெளிப்புற ஆடியோ எடிட்டரில் திற",
+    "keys": "Shift-W",
+    "desc_en": "Sends the selected audio file to your configured third-party audio editor.",
+    "desc_ta": "தேர்ந்தெடுத்த ஆடியோ கோப்பை வெளிப்புற ஆடியோ எடிட்டர் மென்பொருளில் திறக்கும்."
+  },
+  {
+    "id": 126,
+    "category": "Windows & Editors",
+    "title_en": "Open Tempo List",
+    "title_ta": "டெம்போ பட்டியலைத் திற (Tempo List)",
+    "keys": "Option-Shift-T",
+    "desc_en": "Opens the Tempo List editor for viewing and editing exact tempo changes.",
+    "desc_ta": "வேக மாற்றங்களைத் (Tempo) துல்லியமாகத் திருத்தும் பட்டியலைத் திறக்கும்."
+  },
+  {
+    "id": 127,
+    "category": "Project & File",
+    "title_en": "Open Key Command Assignments",
+    "title_ta": "விசைக் கட்டளை அமைப்புகளைத் திற",
+    "keys": "Option-K",
+    "desc_en": "Opens the Key Commands window to view, search, or customize shortcuts.",
+    "desc_ta": "குறுக்குவழிகளைப் பார்க்கவும் மாற்றியமைக்கவும் விசைக் கட்டளை சாளரத்தைத் திறக்கும்."
+  },
+  {
+    "id": 128,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide Colors",
+    "title_ta": "வண்ணத் தட்டைக் காட்டு/மறை",
+    "keys": "Option-C",
+    "desc_en": "Toggles the color palette for coloring tracks, regions, and markers.",
+    "desc_ta": "டிராக்குகள் மற்றும் பகுதிகளுக்கு வண்ணம் தீட்டும் தட்டைத் திறக்கும்/மூடும்."
+  },
+  {
+    "id": 129,
+    "category": "Windows & Editors",
+    "title_en": "Enter/Exit Full Screen",
+    "title_ta": "முழுத் திரைக்கு மாறு/வெளியேறு",
+    "keys": "Control-Command-F",
+    "desc_en": "Expands or exits macOS full-screen mode for the active window.",
+    "desc_ta": "தற்போதைய சாளரத்தை முழுத் திரை (Full Screen) அளவிற்கு மாற்றும்."
+  },
+  {
+    "id": 130,
+    "category": "Project & File",
+    "title_en": "Open Movie",
+    "title_ta": "திரைப்படக் கோப்பைத் திற (Open Movie)",
+    "keys": "Option-Command-O",
+    "desc_en": "Prompts you to import a video file to score audio to picture.",
+    "desc_ta": "காட்சிக்கு ஏற்ப இசையமைக்க வீடியோ கோப்பை இறக்குமதி செய்ய உதவும்."
+  },
+  {
+    "id": 131,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Selected Tracks or Channel Strips Automation Off/Read",
+    "title_ta": "தேர்ந்தெடுத்த டிராக்கின் ஆட்டோமேஷன் Off/Read மாற்று",
+    "keys": "Control-Command-O",
+    "desc_en": "Switches selected tracks between Automation Off and Read mode.",
+    "desc_ta": "தேர்ந்தெடுத்த டிராக்குகளை ஆட்டோமேஷன் Off மற்றும் Read நிலைகளுக்கு இடையே மாற்றும்."
+  },
+  {
+    "id": 132,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Selected Tracks or Channel Strips Automation Latch/Read",
+    "title_ta": "தேர்ந்தெடுத்த டிராக்கின் ஆட்டோமேஷன் Latch/Read மாற்று",
+    "keys": "Control-Command-A",
+    "desc_en": "Switches selected tracks between Automation Latch and Read mode.",
+    "desc_ta": "தேர்ந்தெடுத்த டிராக்குகளை ஆட்டோமேஷன் Latch மற்றும் Read நிலைகளுக்கு இடையே மாற்றும்."
+  },
+  {
+    "id": 133,
+    "category": "Automation & Groups",
+    "title_en": "Set All Tracks to Automation Off",
+    "title_ta": "அனைத்து டிராக்குகளையும் ஆட்டோமேஷன் Off செய்",
+    "keys": "Control-Shift-Command-O",
+    "desc_en": "Disables automation playback on every track in the project.",
+    "desc_ta": "திட்டத்தில் உள்ள அனைத்து டிராக்குகளிலும் ஆட்டோமேஷனை நிறுத்தும்."
+  },
+  {
+    "id": 134,
+    "category": "Automation & Groups",
+    "title_en": "Set All Tracks to Automation Read",
+    "title_ta": "அனைத்து டிராக்குகளையும் ஆட்டோமேஷன் Read செய்",
+    "keys": "Control-Shift-Command-R",
+    "desc_en": "Sets every track in the project to read existing automation curves.",
+    "desc_ta": "அனைத்து டிராக்குகளையும் ஏற்கனவே உள்ள ஆட்டோமேஷனைப் படிக்கும் (Read) நிலைக்கு மாற்றும்."
+  },
+  {
+    "id": 135,
+    "category": "Automation & Groups",
+    "title_en": "Set All Tracks to Automation Touch",
+    "title_ta": "அனைத்து டிராக்குகளையும் ஆட்டோமேஷன் Touch செய்",
+    "keys": "Control-Shift-Command-T",
+    "desc_en": "Sets all tracks to Touch mode (writes automation while touching a control, then returns).",
+    "desc_ta": "கட்டுப்பாட்டைத் தொடும்போது மட்டும் ஆட்டோமேஷன் எழுதும் Touch நிலைக்கு மாற்றும்."
+  },
+  {
+    "id": 136,
+    "category": "Automation & Groups",
+    "title_en": "Set All Tracks to Automation Latch",
+    "title_ta": "அனைத்து டிராக்குகளையும் ஆட்டோமேஷன் Latch செய்",
+    "keys": "Control-Shift-Command-L",
+    "desc_en": "Sets all tracks to Latch mode (holds the last automated parameter value after release).",
+    "desc_ta": "கட்டுப்பாட்டை விட்ட பிறகும் கடைசி மதிப்பைத் தக்கவைக்கும் Latch நிலைக்கு மாற்றும்."
+  },
+  {
+    "id": 137,
+    "category": "Automation & Groups",
+    "title_en": "Track Automation Event List",
+    "title_ta": "டிராக் ஆட்டோமேஷன் நிகழ்வுப் பட்டியல்",
+    "keys": "Control-Command-E",
+    "desc_en": "Opens a numerical list view of all automation nodes on the active track.",
+    "desc_ta": "செயலில் உள்ள டிராக்கின் ஆட்டோமேஷன் புள்ளிகளை எண் பட்டியலாகக் காட்டும்."
+  },
+  {
+    "id": 138,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Automation Quick Access",
+    "title_ta": "விரைவு ஆட்டோமேஷன் அணுகலை இயக்கு/நிறுத்து",
+    "keys": "Control-Option-Command-A",
+    "desc_en": "Enables or disables controlling the active automation lane with a single MIDI knob/fader.",
+    "desc_ta": "ஒரே மிடி நாப் மூலம் செயலில் உள்ள ஆட்டோமேஷனைக் கட்டுப்படுத்தும் வசதியை மாற்றும்."
+  },
+  {
+    "id": 139,
+    "category": "Automation & Groups",
+    "title_en": "Enable/Disable Groups",
+    "title_ta": "குழுக்களை இயக்கு/முடக்கு (Groups)",
+    "keys": "Shift-G",
+    "desc_en": "Temporarily suspends or re-enables all channel strip mixer/edit groups.",
+    "desc_ta": "அனைத்து சேனல் ஸ்ட்ரிப் குழுக்களையும் தற்காலிகமாக நிறுத்தவும் இயக்கவும் உதவும்."
+  },
+  {
+    "id": 140,
+    "category": "Automation & Groups",
+    "title_en": "Show/Hide Groups Window",
+    "title_ta": "குழுக்கள் சாளரத்தைக் காட்டு/மறை",
+    "keys": "Option-Shift-G",
+    "desc_en": "Opens or closes the Groups inspector to configure shared group settings.",
+    "desc_ta": "குழு அமைப்புகளை நிர்வகிக்கும் சாளரத்தைத் திறக்கும்/மூடும்."
+  },
+  {
+    "id": 141,
+    "category": "Automation & Groups",
+    "title_en": "Create Group for Selected Channel Strips/Tracks",
+    "title_ta": "தேர்ந்தெடுத்த டிராக்குகளுக்குப் புதிய குழு உருவாக்கு",
+    "keys": "Control-Command-G",
+    "desc_en": "Assigns all currently selected tracks or channel strips to a new mix/edit group.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட டிராக்குகளை இணைத்து ஒரு புதிய குழுவை உருவாக்கும்."
+  },
+  {
+    "id": 142,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Hide Group 1",
+    "title_ta": "குழு 1-ஐக் காட்டு/மறை",
+    "keys": "Control-Shift-1",
+    "desc_en": "Shows or hides all tracks assigned to Group 1.",
+    "desc_ta": "குழு 1-ல் உள்ள அனைத்து டிராக்குகளையும் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 143,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Hide Group 2",
+    "title_ta": "குழு 2-ஐக் காட்டு/மறை",
+    "keys": "Control-Shift-2",
+    "desc_en": "Shows or hides all tracks assigned to Group 2.",
+    "desc_ta": "குழு 2-ல் உள்ள அனைத்து டிராக்குகளையும் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 144,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Hide Group 3",
+    "title_ta": "குழு 3-ஐக் காட்டு/மறை",
+    "keys": "Control-Shift-3",
+    "desc_en": "Shows or hides all tracks assigned to Group 3.",
+    "desc_ta": "குழு 3-ல் உள்ள அனைத்து டிராக்குகளையும் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 145,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Hide Group 4",
+    "title_ta": "குழு 4-ஐக் காட்டு/மறை",
+    "keys": "Control-Shift-4",
+    "desc_en": "Shows or hides all tracks assigned to Group 4.",
+    "desc_ta": "குழு 4-ல் உள்ள அனைத்து டிராக்குகளையும் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 146,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Hide Group 5",
+    "title_ta": "குழு 5-ஐக் காட்டு/மறை",
+    "keys": "Control-Shift-5",
+    "desc_en": "Shows or hides all tracks assigned to Group 5.",
+    "desc_ta": "குழு 5-ல் உள்ள அனைத்து டிராக்குகளையும் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 147,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Hide Group 6",
+    "title_ta": "குழு 6-ஐக் காட்டு/மறை",
+    "keys": "Control-Shift-6",
+    "desc_en": "Shows or hides all tracks assigned to Group 6.",
+    "desc_ta": "குழு 6-ல் உள்ள அனைத்து டிராக்குகளையும் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 148,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Hide Group 7",
+    "title_ta": "குழு 7-ஐக் காட்டு/மறை",
+    "keys": "Control-Shift-7",
+    "desc_en": "Shows or hides all tracks assigned to Group 7.",
+    "desc_ta": "குழு 7-ல் உள்ள அனைத்து டிராக்குகளையும் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 149,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Hide Group 8",
+    "title_ta": "குழு 8-ஐக் காட்டு/மறை",
+    "keys": "Control-Shift-8",
+    "desc_en": "Shows or hides all tracks assigned to Group 8.",
+    "desc_ta": "குழு 8-ல் உள்ள அனைத்து டிராக்குகளையும் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 150,
+    "category": "Automation & Groups",
+    "title_en": "Toggle Hide Group 9",
+    "title_ta": "குழு 9-ஐக் காட்டு/மறை",
+    "keys": "Control-Shift-9",
+    "desc_en": "Shows or hides all tracks assigned to Group 9.",
+    "desc_ta": "குழு 9-ல் உள்ள அனைத்து டிராக்குகளையும் காட்டவும் மறைக்கவும் உதவும்."
+  },
+  {
+    "id": 151,
+    "category": "Windows & Editors",
+    "title_en": "Close Window",
+    "title_ta": "சாளரத்தை மூடு",
+    "keys": "Command-W",
+    "desc_en": "Closes the currently active Logic Pro window.",
+    "desc_ta": "தற்போது செயலில் உள்ள லாஜிக் புரோ சாளரத்தை மூடும்."
+  },
+  {
+    "id": 152,
+    "category": "Windows & Editors",
+    "title_en": "Cycle Through Windows",
+    "title_ta": "சாளரங்களுக்கு இடையே மாறு",
+    "keys": "Command-Grave Accent (`)",
+    "desc_en": "Switches focus forward through open Logic Pro windows.",
+    "desc_ta": "திறந்துள்ள லாஜிக் புரோ சாளரங்களுக்கு இடையே அடுத்தடுத்து மாறும்."
+  },
+  {
+    "id": 153,
+    "category": "Windows & Editors",
+    "title_en": "Cycle Through Windows (counterclockwise)",
+    "title_ta": "சாளரங்களுக்கு இடையே பின்னோக்கி மாறு",
+    "keys": "Shift-Command-Grave Accent (`)",
+    "desc_en": "Switches focus backward through open Logic Pro windows.",
+    "desc_ta": "திறந்துள்ள லாஜிக் புரோ சாளரங்களுக்கு இடையே பின்னோக்கி மாறும்."
+  },
+  {
+    "id": 154,
+    "category": "Navigation & Locators",
+    "title_en": "Select Previous Track",
+    "title_ta": "முந்தைய டிராக்கைத் தேர்ந்தெடு",
+    "keys": "Up Arrow (↑)",
+    "desc_en": "Moves track selection up to the track above.",
+    "desc_ta": "மேலே உள்ள முந்தைய டிராக்கைத் தேர்ந்தெடுக்கும்."
+  },
+  {
+    "id": 155,
+    "category": "Navigation & Locators",
+    "title_en": "Select Next Track",
+    "title_ta": "அடுத்த டிராக்கைத் தேர்ந்தெடு",
+    "keys": "Down Arrow (↓)",
+    "desc_en": "Moves track selection down to the track below.",
+    "desc_ta": "கீழே உள்ள அடுத்த டிராக்கைத் தேர்ந்தெடுக்கும்."
+  },
+  {
+    "id": 156,
+    "category": "Project & File",
+    "title_en": "Hide Logic Pro",
+    "title_ta": "லாஜிக் புரோவை மறை",
+    "keys": "Command-H",
+    "desc_en": "Hides all Logic Pro windows from the desktop without quitting.",
+    "desc_ta": "மென்பொருளை மூடாமல் அதன் அனைத்து சாளரங்களையும் திரையிலிருந்து மறைக்கும்."
+  },
+  {
+    "id": 157,
+    "category": "Project & File",
+    "title_en": "Hide Others",
+    "title_ta": "மற்ற செயலிகளை மறை",
+    "keys": "Option-Command-H",
+    "desc_en": "Hides all other open macOS applications except Logic Pro.",
+    "desc_ta": "லாஜிக் புரோவைத் தவிர மற்ற அனைத்து செயலிகளையும் மறைக்கும்."
+  },
+  {
+    "id": 158,
+    "category": "Project & File",
+    "title_en": "Quit",
+    "title_ta": "வெளியேறு (Quit)",
+    "keys": "Command-Q",
+    "desc_en": "Quits Logic Pro (prompts to save unsaved project changes).",
+    "desc_ta": "லாஜிக் புரோ செயலியை முழுவதுமாக மூடும்."
+  },
+  {
+    "id": 159,
+    "category": "Project & File",
+    "title_en": "New Empty Project",
+    "title_ta": "புதிய வெற்றுத் திட்டம்",
+    "keys": "Shift-Command-N",
+    "desc_en": "Creates a blank project immediately without opening the template chooser.",
+    "desc_ta": "டெம்ப்ளேட் தேர்வு இல்லாமல் நேரடியாக ஒரு புதிய வெற்றுத் திட்டத்தை உருவாக்கும்."
+  },
+  {
+    "id": 160,
+    "category": "Project & File",
+    "title_en": "New from Template",
+    "title_ta": "டெம்ப்ளேட்டிலிருந்து புதிய திட்டம்",
+    "keys": "Command-N",
+    "desc_en": "Opens the Project Chooser to create a project from a template.",
+    "desc_ta": "டெம்ப்ளேட் மூலம் புதிய திட்டத்தைத் தொடங்கத் தேர்வுச் சாளரத்தைத் திறக்கும்."
+  },
+  {
+    "id": 161,
+    "category": "Project & File",
+    "title_en": "Open",
+    "title_ta": "திட்டத்தைத் திற (Open)",
+    "keys": "Command-O",
+    "desc_en": "Opens a Finder dialog to load an existing Logic Pro project.",
+    "desc_ta": "ஏற்கனவே உள்ள லாஜிக் புரோ திட்டத்தைத் திறக்க கோப்பு உலாவியைத் திறக்கும்."
+  },
+  {
+    "id": 162,
+    "category": "Project & File",
+    "title_en": "Project Settings",
+    "title_ta": "திட்ட அமைப்புகள் (Project Settings)",
+    "keys": "Option-P",
+    "desc_en": "Opens the Project Settings window for project-specific audio, MIDI, and sync options.",
+    "desc_ta": "தற்போதைய திட்டத்திற்கான ஆடியோ மற்றும் மிடி அமைப்புகளைத் திறக்கும்."
+  },
+  {
+    "id": 163,
+    "category": "Project & File",
+    "title_en": "Close Project",
+    "title_ta": "திட்டத்தை மூடு",
+    "keys": "Option-Command-W",
+    "desc_en": "Closes the entire active project and all its associated windows.",
+    "desc_ta": "தற்போதைய திட்டத்தையும் அதன் அனைத்து சாளரங்களையும் மூடும்."
+  },
+  {
+    "id": 164,
+    "category": "Project & File",
+    "title_en": "Save",
+    "title_ta": "சேமி (Save)",
+    "keys": "Command-S",
+    "desc_en": "Saves changes to the current project file.",
+    "desc_ta": "தற்போதைய திட்டத்தில் செய்த மாற்றங்களைச் சேமிக்கும்."
+  },
+  {
+    "id": 165,
+    "category": "Project & File",
+    "title_en": "Save Project as",
+    "title_ta": "புதிய பெயரில் சேமி (Save As)",
+    "keys": "Shift-Command-S",
+    "desc_en": "Saves a new copy of the project under a different name or location.",
+    "desc_ta": "திட்டத்தை வேறு பெயரில் அல்லது வேறு இடத்தில் புதிய நகலாகச் சேமிக்கும்."
+  },
+  {
+    "id": 166,
+    "category": "Project & File",
+    "title_en": "Print",
+    "title_ta": "அச்சிடு (Print)",
+    "keys": "Command-P",
+    "desc_en": "Prints the active window's contents (such as sheet music in the Score Editor).",
+    "desc_ta": "செயலில் உள்ள சாளரத்தின் உள்ளடக்கத்தை (உதாரணமாக இசைக்குறிப்புகளை) அச்சிடும்."
+  },
+  {
+    "id": 167,
+    "category": "Project & File",
+    "title_en": "Import",
+    "title_ta": "இறக்குமதி செய் (Import)",
+    "keys": "Command-I",
+    "desc_en": "Opens a dialog to import audio, MIDI, or another project's tracks.",
+    "desc_ta": "ஆடியோ, மிடி அல்லது மற்றொரு திட்டத்தின் டிராக்குகளை உள்ளே கொண்டுவர உதவும்."
+  },
+  {
+    "id": 168,
+    "category": "Project & File",
+    "title_en": "Export Selection as MIDI File",
+    "title_ta": "தேர்ந்தெடுத்ததை மிடி கோப்பாக ஏற்றுமதி செய்",
+    "keys": "Option-Command-E",
+    "desc_en": "Exports selected MIDI regions as a Standard MIDI File (.mid).",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட மிடி பகுதிகளை ஸ்டாண்டர்ட் மிடி (.mid) கோப்பாகச் சேமிக்கும்."
+  },
+  {
+    "id": 169,
+    "category": "Project & File",
+    "title_en": "Export Track as Audio File",
+    "title_ta": "டிராக்கை ஆடியோ கோப்பாக ஏற்றுமதி செய்",
+    "keys": "Command-E",
+    "desc_en": "Bounces the currently selected track (including its effects) to an audio file.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட டிராக்கை அதன் எஃபெக்ட்களுடன் ஆடியோ கோப்பாக மாற்றும்."
+  },
+  {
+    "id": 170,
+    "category": "Project & File",
+    "title_en": "Export All Tracks as Audio Files",
+    "title_ta": "அனைத்து டிராக்குகளையும் ஆடியோவாக ஏற்றுமதி செய்",
+    "keys": "Shift-Command-E",
+    "desc_en": "Batch-exports every track in the project as individual stem audio files.",
+    "desc_ta": "திட்டத்தில் உள்ள ஒவ்வொரு டிராக்கையும் தனித்தனி ஆடியோ (Stems) கோப்புகளாக ஏற்றுமதி செய்யும்."
+  },
+  {
+    "id": 171,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Plug-in Undo",
+    "title_ta": "பிளக்-இன் செயல்தவிர் (Plug-in Undo)",
+    "keys": "Control-Command-Z",
+    "desc_en": "Reverts the last parameter change made inside an active plug-in window.",
+    "desc_ta": "பிளக்-இன் சாளரத்தில் செய்த கடைசி மாற்றத்தைப் பின்வாங்கும்."
+  },
+  {
+    "id": 172,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Plug-in Redo",
+    "title_ta": "பிளக்-இன் மீண்டும் செய் (Plug-in Redo)",
+    "keys": "Control-Shift-Command-Z",
+    "desc_en": "Re-applies the last undone parameter change inside a plug-in window.",
+    "desc_ta": "பிளக்-இன் சாளரத்தில் பின்வாங்கிய மாற்றத்தை மீண்டும் செயல்படுத்தும்."
+  },
+  {
+    "id": 173,
+    "category": "Windows & Editors",
+    "title_en": "Cycle Through Window Views",
+    "title_ta": "சாளரப் பகுதிகளுக்கு இடையே மாறு",
+    "keys": "Tab (⇥)",
+    "desc_en": "Moves keyboard focus forward between different panes inside the active window.",
+    "desc_ta": "சாளரத்திற்குள் உள்ள வெவ்வேறு பலகைகளுக்கு இடையே கவனத்தை நகர்த்தும்."
+  },
+  {
+    "id": 174,
+    "category": "Windows & Editors",
+    "title_en": "Cycle Through Window Views (counterclockwise)",
+    "title_ta": "சாளரப் பகுதிகளுக்கு இடையே பின்னோக்கி மாறு",
+    "keys": "Shift-Tab (⇥)",
+    "desc_en": "Moves keyboard focus backward between panes inside the active window.",
+    "desc_ta": "சாளரத்திற்குள் உள்ள பலகைகளுக்கு இடையே பின்னோக்கி நகர்த்தும்."
+  },
+  {
+    "id": 175,
+    "category": "Windows & Editors",
+    "title_en": "Minimize Window",
+    "title_ta": "சாளரத்தைச் சுருக்கு (Minimize)",
+    "keys": "Command-M",
+    "desc_en": "Minimizes the active Logic Pro window to the macOS Dock.",
+    "desc_ta": "தற்போதைய சாளரத்தைச் சுருக்கி டாக்கில் (Dock) வைக்கும்."
+  },
+  {
+    "id": 176,
+    "category": "Windows & Editors",
+    "title_en": "Minimize All Windows",
+    "title_ta": "அனைத்து சாளரங்களையும் சுருக்கு",
+    "keys": "Option-Command-M",
+    "desc_en": "Minimizes all open Logic Pro windows to the macOS Dock.",
+    "desc_ta": "திறந்துள்ள அனைத்து லாஜிக் புரோ சாளரங்களையும் சுருக்கி வைக்கும்."
+  },
+  {
+    "id": 177,
+    "category": "Windows & Editors",
+    "title_en": "Zoom Window",
+    "title_ta": "சாளரத்தைப் பெரிதாக்கு (Zoom Window)",
+    "keys": "Control-Command-M",
+    "desc_en": "Toggles the active window between its custom size and maximum screen size.",
+    "desc_ta": "சாளரத்தை அதிகபட்சத் திரை அளவிற்கும் பழைய அளவிற்கும் மாற்றியமைக்கும்."
+  },
+  {
+    "id": 178,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Next Channel Strip Setting of Focused Track",
+    "title_ta": "அடுத்த சேனல் ஸ்ட்ரிப் அமைப்பு",
+    "keys": "Shift-Right Bracket (])",
+    "desc_en": "Loads the next saved Channel Strip preset on the focused track.",
+    "desc_ta": "தேர்ந்தெடுத்த டிராக்கில் அடுத்த சேனல் ஸ்ட்ரிப் முன்னமைப்பை (Preset) ஏற்றும்."
+  },
+  {
+    "id": 179,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Previous Channel Strip Setting of Focused Track",
+    "title_ta": "முந்தைய சேனல் ஸ்ட்ரிப் அமைப்பு",
+    "keys": "Shift-Left Bracket ([)",
+    "desc_en": "Loads the previous saved Channel Strip preset on the focused track.",
+    "desc_ta": "தேர்ந்தெடுத்த டிராக்கில் முந்தைய சேனல் ஸ்ட்ரிப் முன்னமைப்பை ஏற்றும்."
+  },
+  {
+    "id": 180,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Copy Channel Strip Setting",
+    "title_ta": "சேனல் ஸ்ட்ரிப் அமைப்பை நகலெடு",
+    "keys": "Option-Command-C",
+    "desc_en": "Copies the entire plug-in chain, sends, and EQ settings from the focused channel strip.",
+    "desc_ta": "சேனலின் அனைத்து பிளக்-இன்கள் மற்றும் EQ அமைப்புகளை நகலெடுக்கும்."
+  },
+  {
+    "id": 181,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Paste Channel Strip Setting",
+    "title_ta": "சேனல் ஸ்ட்ரிப் அமைப்பை ஒட்டு",
+    "keys": "Option-Command-V",
+    "desc_en": "Pastes copied channel strip plug-ins and settings onto the focused channel strip.",
+    "desc_ta": "நகலெடுத்த பிளக்-இன்கள் மற்றும் அமைப்புகளைத் தேர்ந்தெடுத்த சேனலில் ஒட்டும்."
+  },
+  {
+    "id": 182,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Next Patch, Plug-in Setting or Sampler Instrument",
+    "title_ta": "அடுத்த பேட்ச் அல்லது பிளக்-இன் அமைப்பு",
+    "keys": "Right Bracket (])",
+    "desc_en": "Steps forward to the next Library patch or active plug-in preset.",
+    "desc_ta": "அடுத்த லைப்ரரி பேட்ச் அல்லது பிளக்-இன் முன்னமைப்பிற்குச் செல்லும்."
+  },
+  {
+    "id": 183,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Previous Patch, Plug-in Setting or Sampler Instrument",
+    "title_ta": "முந்தைய பேட்ச் அல்லது பிளக்-இன் அமைப்பு",
+    "keys": "Left Bracket ([)",
+    "desc_en": "Steps backward to the previous Library patch or active plug-in preset.",
+    "desc_ta": "முந்தைய லைப்ரரி பேட்ச் அல்லது பிளக்-இன் முன்னமைப்பிற்குச் செல்லும்."
+  },
+  {
+    "id": 184,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Toggle Channel Strip Mute",
+    "title_ta": "சேனல் ஸ்ட்ரிப்பை மியூட் செய்/நீக்கு",
+    "keys": "M",
+    "desc_en": "Mutes or unmutes the currently selected track's channel strip.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட டிராக்கின் ஒலியை நிறுத்தவும் (Mute) இயக்கவும் உதவும்."
+  },
+  {
+    "id": 185,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Toggle Channel Strip Solo",
+    "title_ta": "சேனல் ஸ்ட்ரிப்பை சோலோ செய்/நீக்கு",
+    "keys": "S",
+    "desc_en": "Solos or unsolos the currently selected track's channel strip.",
+    "desc_ta": "தேர்ந்தெடுக்கப்பட்ட டிராக்கை மட்டும் தனியே கேட்க (Solo) அல்லது நீக்க உதவும்."
+  },
+  {
+    "id": 186,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Toggle Channel Strip Input Monitoring",
+    "title_ta": "உள்ளீடு கண்காணிப்பை இயக்கு/நிறுத்து",
+    "keys": "Control-I",
+    "desc_en": "Toggles live input monitoring on or off for the selected audio track.",
+    "desc_ta": "தேர்ந்தெடுத்த ஆடியோ டிராக்கில் நேரடி உள்ளீட்டு ஒலியைக் கேட்கும் வசதியை மாற்றும்."
+  },
+  {
+    "id": 187,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Toggle Channel Strip Format (mono/stereo)",
+    "title_ta": "மோனோ/ஸ்டீரியோ வடிவத்தை மாற்று",
+    "keys": "Control-Shift-S",
+    "desc_en": "Switches the selected channel strip input between mono and stereo.",
+    "desc_ta": "சேனல் ஸ்ட்ரிப் உள்ளீட்டை மோனோ (Mono) மற்றும் ஸ்டீரியோ (Stereo) இடையே மாற்றும்."
+  },
+  {
+    "id": 188,
+    "category": "Windows & Editors",
+    "title_en": "Show/Hide All Plug-in Windows",
+    "title_ta": "அனைத்து பிளக்-இன் சாளரங்களையும் காட்டு/மறை",
+    "keys": "V",
+    "desc_en": "Minimizes or restores all open plug-in windows across your screen at once.",
+    "desc_ta": "திரையில் திறந்துள்ள அனைத்து பிளக்-இன் சாளரங்களையும் ஒரே நேரத்தில் மறைக்கவும் காட்டவும் உதவும்."
+  },
+  {
+    "id": 189,
+    "category": "Transport & Recording",
+    "title_en": "Free Tempo Recording",
+    "title_ta": "தாளக் கட்டுப்பாடற்ற பதிவு (Free Tempo)",
+    "keys": "Control-Option-Command-R",
+    "desc_en": "Records a performance without a metronome click and automatically conforms the project tempo afterward.",
+    "desc_ta": "மெட்ரோனோம் தாளமின்றி சுதந்திரமாக வாசித்துப் பதிவு செய்து, பின்னர் திட்டத்தின் வேகத்தை அதற்கேற்ப மாற்றும்."
+  },
+  {
+    "id": 190,
+    "category": "Nudge & Live Loops",
+    "title_en": "Set Nudge Value to Bar",
+    "title_ta": "நகர்வு அளவை பாராக அமை (Bar)",
+    "keys": "Control-Option-M",
+    "desc_en": "Sets the region/event nudge step size to 1 whole bar.",
+    "desc_ta": "பகுதிகளை நுணுக்கமாக நகர்த்தும் அளவை 1 முழு பாராக அமைக்கும்."
+  },
+  {
+    "id": 191,
+    "category": "Nudge & Live Loops",
+    "title_en": "Set Nudge Value to Beat",
+    "title_ta": "நகர்வு அளவை பீட்டாக அமை (Beat)",
+    "keys": "Control-Option-B",
+    "desc_en": "Sets the region/event nudge step size to 1 beat (quarter note).",
+    "desc_ta": "பகுதிகளை நகர்த்தும் அளவை 1 பீட்டாக அமைக்கும்."
+  },
+  {
+    "id": 192,
+    "category": "Nudge & Live Loops",
+    "title_en": "Set Nudge Value to Division",
+    "title_ta": "நகர்வு அளவை பிரிவாக அமை (Division)",
+    "keys": "Control-Option-D",
+    "desc_en": "Sets the region/event nudge step size to the current grid division (e.g., 1/16th note).",
+    "desc_ta": "தற்போதைய கட்டப் பிரிவிற்கு (Division) ஏற்ப நகர்வு அளவை அமைக்கும்."
+  },
+  {
+    "id": 193,
+    "category": "Nudge & Live Loops",
+    "title_en": "Set Nudge Value to Tick",
+    "title_ta": "நகர்வு அளவை டிக்காக அமை (Tick)",
+    "keys": "Control-Option-T",
+    "desc_en": "Sets the region/event nudge step size to 1 MIDI tick (1/960th of a beat).",
+    "desc_ta": "மிக நுணுக்கமான 1 மிடி டிக் (Tick) அளவிற்கு நகர்வு அளவை அமைக்கும்."
+  },
+  {
+    "id": 194,
+    "category": "Nudge & Live Loops",
+    "title_en": "Set Nudge Value to SMPTE Frame",
+    "title_ta": "நகர்வு அளவை SMPTE ஃபிரேமாக அமை",
+    "keys": "Control-Option-F",
+    "desc_en": "Sets the region/event nudge step size to 1 video frame.",
+    "desc_ta": "வீடியோ ஒத்திசைவிற்காக 1 SMPTE ஃபிரேம் அளவிற்கு நகர்வு அளவை அமைக்கும்."
+  },
+  {
+    "id": 195,
+    "category": "Nudge & Live Loops",
+    "title_en": "Set Nudge Value to 0.5 SMPTE Frame",
+    "title_ta": "நகர்வு அளவை 0.5 SMPTE ஃபிரேமாக அமை",
+    "keys": "Control-Option-H",
+    "desc_en": "Sets the region/event nudge step size to half a video frame.",
+    "desc_ta": "அரை வீடியோ ஃபிரேம் (0.5 SMPTE Frame) அளவிற்கு நகர்வு அளவை அமைக்கும்."
+  },
+  {
+    "id": 196,
+    "category": "Nudge & Live Loops",
+    "title_en": "Set Nudge Value to Sample",
+    "title_ta": "நகர்வு அளவை சாம்பிளாக அமை (Sample)",
+    "keys": "Control-Option-S",
+    "desc_en": "Sets the region/event nudge step size to a single audio sample for phase alignment.",
+    "desc_ta": "துல்லியமான ஒலி அலை ஒத்திசைவிற்கு 1 ஆடியோ சாம்பிள் அளவிற்கு நகர்வு அளவை அமைக்கும்."
+  },
+  {
+    "id": 197,
+    "category": "Nudge & Live Loops",
+    "title_en": "Set Nudge Value to 1 ms",
+    "title_ta": "நகர்வு அளவை 1 மில்லிசெகண்டாக அமை",
+    "keys": "Control-Option-1",
+    "desc_en": "Sets the region/event nudge step size to 1 millisecond.",
+    "desc_ta": "நகர்வு அளவை 1 மில்லிசெகண்டாக (1 ms) அமைக்கும்."
+  },
+  {
+    "id": 198,
+    "category": "Nudge & Live Loops",
+    "title_en": "Set Nudge Value to 10 ms",
+    "title_ta": "நகர்வு அளவை 10 மில்லிசெகண்டாக அமை",
+    "keys": "Control-Option-0",
+    "desc_en": "Sets the region/event nudge step size to 10 milliseconds.",
+    "desc_ta": "நகர்வு அளவை 10 மில்லிசெகண்டாக (10 ms) அமைக்கும்."
+  },
+  {
+    "id": 199,
+    "category": "Nudge & Live Loops",
+    "title_en": "Sustain inserted notes",
+    "title_ta": "உள்ளிட்ட சுரங்களை நீட்டி (Sustain)",
+    "keys": "Hyphen (-)",
+    "desc_en": "Extends the duration of the previously entered Step Input note instead of adding a new one.",
+    "desc_ta": "புதிய சுரத்தைச் சேர்ப்பதற்குப் பதிலாக முன்பு உள்ளிட்ட சுரத்தின் கால அளவை நீட்டிக்கும்."
+  },
+  {
+    "id": 200,
+    "category": "Nudge & Live Loops",
+    "title_en": "Stop All Cells",
+    "title_ta": "அனைத்து லைவ் லூப் செல்களையும் நிறுத்து",
+    "keys": "Command-Return (↩)",
+    "desc_en": "Stops playback of all active cells in the Live Loops grid.",
+    "desc_ta": "லைவ் லூப்ஸ் கட்டத்தில் இயங்கும் அனைத்து செல்களையும் ஒரே நேரத்தில் நிறுத்தும்."
+  },
+  {
+    "id": 201,
+    "category": "Channel Strip & Mixing",
+    "title_en": "Toggle Activation of All Tracks",
+    "title_ta": "அனைத்து டிராக்குகளையும் இயக்கு/முடக்கு",
+    "keys": "Control-Option-Shift-A",
+    "desc_en": "Powers all tracks in the project on or off to manage CPU and RAM load.",
+    "desc_ta": "கணினி செயல்திறனைச் சேமிக்க அனைத்து டிராக்குகளையும் ஒரே நேரத்தில் இயக்கவும் அணைக்கவும் உதவும்."
+  }
+]

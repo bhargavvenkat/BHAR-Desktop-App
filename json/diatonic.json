@@ -1,0 +1,146 @@
+[
+  {
+    "key": "C",
+    "major": ["C Maj", "D Min", "E Min", "F Maj", "G Maj", "A Min", "B Dim"],
+    "relative_minor": {
+      "tonic": "A Minor",
+      "chords": ["A Min", "B Dim", "C Maj", "D Min", "E Min", "F Maj", "G Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "C Minor",
+      "chords": ["C Min", "D Dim", "Eb Maj", "F Min", "G Min", "Ab Maj", "Bb Maj"]
+    }
+  },
+  {
+    "key": "C#",
+    "major": ["C# Maj", "D# Min", "E# Min", "F# Maj", "G# Maj", "A# Min", "B# Dim"],
+    "relative_minor": {
+      "tonic": "A# Minor",
+      "chords": ["A# Min", "B# Dim", "C# Maj", "D# Min", "E# Min", "F# Maj", "G# Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "C# Minor",
+      "chords": ["C# Min", "D# Dim", "E Maj", "F# Min", "G# Min", "A Maj", "B Maj"]
+    }
+  },
+  {
+    "key": "D",
+    "major": ["D Maj", "E Min", "F# Min", "G Maj", "A Maj", "B Min", "C# Dim"],
+    "relative_minor": {
+      "tonic": "B Minor",
+      "chords": ["B Min", "C# Dim", "D Maj", "E Min", "F# Min", "G Maj", "A Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "D Minor",
+      "chords": ["D Min", "E Dim", "F Maj", "G Min", "A Min", "Bb Maj", "C Maj"]
+    }
+  },
+  {
+    "key": "Eb",
+    "major": ["Eb Maj", "F Min", "G Min", "Ab Maj", "Bb Maj", "C Min", "D Dim"],
+    "relative_minor": {
+      "tonic": "C Minor",
+      "chords": ["C Min", "D Dim", "Eb Maj", "F Min", "G Min", "Ab Maj", "Bb Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "Eb Minor",
+      "chords": ["Eb Min", "F Dim", "Gb Maj", "Ab Min", "Bb Min", "Cb Maj", "Db Maj"]
+    }
+  },
+  {
+    "key": "E",
+    "major": ["E Maj", "F# Min", "G# Min", "A Maj", "B Maj", "C# Min", "D# Dim"],
+    "relative_minor": {
+      "tonic": "C# Minor",
+      "chords": ["C# Min", "D# Dim", "E Maj", "F# Min", "G# Min", "A Maj", "B Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "E Minor",
+      "chords": ["E Min", "F# Dim", "G Maj", "A Min", "B Min", "C Maj", "D Maj"]
+    }
+  },
+  {
+    "key": "F",
+    "major": ["F Maj", "G Min", "A Min", "Bb Maj", "C Maj", "D Min", "E Dim"],
+    "relative_minor": {
+      "tonic": "D Minor",
+      "chords": ["D Min", "E Dim", "F Maj", "G Min", "A Min", "Bb Maj", "C Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "F Minor",
+      "chords": ["F Min", "G Dim", "Ab Maj", "Bb Min", "C Min", "Db Maj", "Eb Maj"]
+    }
+  },
+  {
+    "key": "F#",
+    "major": ["F# Maj", "G# Min", "A# Min", "B Maj", "C# Maj", "D# Min", "E# Dim"],
+    "relative_minor": {
+      "tonic": "D# Minor",
+      "chords": ["D# Min", "E# Dim", "F# Maj", "G# Min", "A# Min", "B Maj", "C# Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "F# Minor",
+      "chords": ["F# Min", "G# Dim", "A Maj", "B Min", "C# Min", "D Maj", "E Maj"]
+    }
+  },
+  {
+    "key": "G",
+    "major": ["G Maj", "A Min", "B Min", "C Maj", "D Maj", "E Min", "F# Dim"],
+    "relative_minor": {
+      "tonic": "E Minor",
+      "chords": ["E Min", "F# Dim", "G Maj", "A Min", "B Min", "C Maj", "D Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "G Minor",
+      "chords": ["G Min", "A Dim", "Bb Maj", "C Min", "D Min", "Eb Maj", "F Maj"]
+    }
+  },
+  {
+    "key": "Ab",
+    "major": ["Ab Maj", "Bb Min", "C Min", "Db Maj", "Eb Maj", "F Min", "G Dim"],
+    "relative_minor": {
+      "tonic": "F Minor",
+      "chords": ["F Min", "G Dim", "Ab Maj", "Bb Min", "C Min", "Db Maj", "Eb Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "Ab Minor",
+      "chords": ["Ab Min", "Bb Dim", "Cb Maj", "Db Min", "Eb Min", "Fb Maj", "Gb Maj"]
+    }
+  },
+  {
+    "key": "A",
+    "major": ["A Maj", "B Min", "C# Min", "D Maj", "E Maj", "F# Min", "G# Dim"],
+    "relative_minor": {
+      "tonic": "F# Minor",
+      "chords": ["F# Min", "G# Dim", "A Maj", "B Min", "C# Min", "D Maj", "E Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "A Minor",
+      "chords": ["A Min", "B Dim", "C Maj", "D Min", "E Min", "F Maj", "G Maj"]
+    }
+  },
+  {
+    "key": "Bb",
+    "major": ["Bb Maj", "C Min", "D Min", "Eb Maj", "F Maj", "G Min", "A Dim"],
+    "relative_minor": {
+      "tonic": "G Minor",
+      "chords": ["G Min", "A Dim", "Bb Maj", "C Min", "D Min", "Eb Maj", "F Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "Bb Minor",
+      "chords": ["Bb Min", "C Dim", "Db Maj", "Eb Min", "F Min", "Gb Maj", "Ab Maj"]
+    }
+  },
+  {
+    "key": "B",
+    "major": ["B Maj", "C# Min", "D# Min", "E Maj", "F# Maj", "G# Min", "A# Dim"],
+    "relative_minor": {
+      "tonic": "G# Minor",
+      "chords": ["G# Min", "A# Dim", "B Maj", "C# Min", "D# Min", "E Maj", "F# Maj"]
+    },
+    "parallel_minor": {
+      "tonic": "B Minor",
+      "chords": ["B Min", "C# Dim", "D Maj", "E Min", "F# Min", "G Maj", "A Maj"]
+    }
+  }
+]
