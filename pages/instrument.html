@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Instrument Archive</title>
+    <link rel="stylesheet" href="../css/instrument.css">
+    <script src="../js/instrument.js" defer></script>
+
+    <!-- Data Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WHQH2P2RMQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-WHQH2P2RMQ'); // <<< MAKE SURE THIS IS G-WHQH2P2RMQ
+    </script>
+
+</head>
+<body>
+
+    <main class="content-wrapper">
+        <header class="page-header">
+            <h1>Instrument Archive</h1>
+            <p class="page-subtitle">An exploration of musical instruments from around the world.</p>
+        </header>
+        
+        <div id="instrument-count" class="instrument-count" aria-live="polite"></div>
+
+        <!-- --- Filter Controls (Reverted) --- -->
+        <div class="filter-controls">
+            <label for="instrument-search" class="visually-hidden">Search Instruments</label>
+            <input type="search" id="instrument-search" placeholder="Search by name, origin, artist...">
+        </div>
+
+        <!-- --- Instrument Sections --- -->
+        <div class="instrument-sections">
+            <section id="strings-section" class="instrument-category">
+                <h2 class="category-title">Strings</h2>
+                <div class="instrument-grid" id="strings-grid"></div>
+            </section>
+
+            <section id="woodwind-section" class="instrument-category">
+                <h2 class="category-title">Woodwind</h2>
+                <div class="instrument-grid" id="woodwind-grid"></div>
+            </section>
+
+            <section id="brass-section" class="instrument-category">
+                <h2 class="category-title">Brass</h2>
+                <div class="instrument-grid" id="brass-grid"></div>
+            </section>
+
+            <section id="keys-section" class="instrument-category">
+                <h2 class="category-title">Keys & Electronic</h2>
+                <div class="instrument-grid" id="keys-grid"></div>
+            </section>
+            
+            <section id="percussion-section" class="instrument-category">
+                <h2 class="category-title">Percussion</h2>
+                <div class="instrument-grid" id="percussion-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Firebase Scripts for Auth Guard -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <!-- App Config (must load before firebase-init) -->
+    <script src="../js/config.js"></script>
+    <script src="../js/firebase-shim.js"></script>
+</body>
+</html>

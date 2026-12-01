@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fux’s Study of Counterpoint — Interactive Summary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Figtree:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--bg:#120f1c;--bg2:#0e2224;--ink:#f1ece0;--mute:#b3b8b4;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.15);--a:#e3c26a;--b:#6fcf9f;--c:#e58aa0;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Figtree',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3eee2;--bg2:#dcebe3;--ink:#1c1a24;--mute:#55605c;--glass:rgba(255,255,255,.66);--edge:rgba(28,26,36,.15);--a:#8f6a0c;--b:#13734f;--c:#b03a5a}}
+:root[data-theme="light"]{--bg:#f3eee2;--bg2:#dcebe3;--ink:#1c1a24;--mute:#55605c;--glass:rgba(255,255,255,.66);--edge:rgba(28,26,36,.15);--a:#8f6a0c;--b:#13734f;--c:#b03a5a}
+:root[data-theme="dark"]{--bg:#120f1c;--bg2:#0e2224;--ink:#f1ece0;--mute:#b3b8b4;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.15);--a:#e3c26a;--b:#6fcf9f;--c:#e58aa0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:hidden;min-height:100vh}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:16px}
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 16px);z-index:20;display:flex;gap:2px;padding:5px;border-radius:999px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a,nav button{flex:0 0 auto;color:var(--ink);text-decoration:none;font:400 14px var(--sans);padding:8px 13px;border-radius:999px;border:0;background:none;cursor:pointer;white-space:nowrap}
+nav a:hover,nav button:hover,nav a.on{background:var(--glass)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:84px 0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
+h1{font-size:clamp(3rem,9vw,6.4rem);letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:10px}
+.hero{min-height:100vh;display:grid;align-content:center;padding-top:110px}
+.by{font:italic 400 1.25rem var(--serif);color:var(--a);margin-bottom:14px}
+.lead{max-width:600px;color:var(--mute);margin:22px 0 28px;font-size:1.12rem}
+.chip{padding:7px 15px;border-radius:999px;font-size:14px;display:inline-block;margin:0 8px 8px 0}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--a);color:#14120a;text-decoration:none;font-weight:500;border:0;cursor:pointer;font:500 16px var(--sans)}
+.sub{color:var(--mute);max-width:660px;margin-bottom:24px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.btns button,.tabs button,.fl button{padding:8px 15px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;font:400 14px var(--sans)}
+.btns button.on,.tabs button[aria-selected=true],.fl button.on{background:var(--a);color:#14120a;border-color:transparent}
+.pad{padding:24px}
+.info{padding:14px 18px;border-left:4px solid var(--a);background:var(--glass);border-radius:0 14px 14px 0;margin-top:14px;min-height:80px}
+.info b{font:600 1.35rem var(--serif);color:var(--a)}
+.info ul{padding-left:20px;margin-top:6px;color:var(--mute);font-size:.97rem}
+/* staff */
+#staff{width:100%;height:auto;display:block}
+#staff text{font:12px var(--sans);fill:var(--mute);text-anchor:middle}
+.rhy{display:flex;gap:4px;margin:12px 0;height:46px}
+.rhy div{display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--edge);background:var(--glass);font-size:13px}
+.rhy div.dn{border-color:var(--a)}
+.rhy div.tie{background:var(--b);color:#10150f}
+.vd{font:600 1.5rem var(--serif);margin-top:14px}
+.ok{color:var(--b)}.no{color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{padding:22px;cursor:pointer}.card h3{font-size:1.45rem;margin-bottom:6px}.card p{color:var(--mute);font-size:.96rem}
+.card .more{max-height:0;overflow:hidden;opacity:0;font-size:.94rem;margin-top:8px}.tag{float:right;font-size:.8rem;color:var(--a)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.panel{padding:28px;min-height:150px}.panel h3{font-size:1.8rem}.pg{color:var(--a);font-size:.9rem;margin:2px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 36px}
+.stat{padding:20px;text-align:center}.stat b{display:block;font:400 2.8rem/1.1 var(--serif);color:var(--a)}.stat span{color:var(--mute);font-size:.92rem}
+.ten{counter-reset:t;display:grid;gap:10px;padding:0}.ten li{list-style:none;padding:14px 18px 14px 60px;position:relative;counter-increment:t}
+.ten li::before{content:counter(t);position:absolute;left:18px;top:6px;font:400 1.9rem var(--serif);color:var(--b)}
+footer{padding:44px 22px 70px;text-align:center;color:var(--mute);font-size:.9rem}
+@media(max-width:560px){nav a,nav button{font-size:13px;padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="glass" aria-label="Sections">
+  <a href="#steps">Species</a><a href="#hear">Hear it</a><a href="#motion">Rule checker</a><a href="#concepts">Concepts</a><a href="#legacy">Legacy</a><a href="#summary">Summary</a>
+  <button id="theme" aria-label="Toggle light and dark theme">Theme</button>
+</nav>
+
+<header class="wrap hero">
+  <p class="by">Johann Joseph Fux · Gradus ad Parnassum, 1725 · trans. Alfred Mann</p>
+  <h1>The Study of<br>Counterpoint</h1>
+  <p class="lead">A master and his pupil climb a mountain one step at a time. Fux builds counterpoint from a single melody and five graded species, and the book taught Haydn, Mozart and Beethoven.</p>
+  <div><span class="chip glass">Five species</span><span class="chip glass">Two to four voices</span><span class="chip glass">Written as a dialogue</span></div>
+  <p style="margin-top:22px"><a class="btn" href="#steps">Begin the ascent</a></p>
+</header>
+
+<main class="wrap">
+  <section id="steps">
+    <h2>Five steps up Parnassus</h2>
+    <p class="sub">Every exercise sets a counterpoint against a given melody, the cantus firmus. Pick a species to see its rhythm against one whole note, then what changes as voices are added.</p>
+    <div class="glass pad">
+      <div class="btns" id="sp" role="tablist"></div>
+      <div class="rhy" id="rhy" aria-label="Rhythm of one measure"></div>
+      <div class="btns" id="vc"></div>
+      <div class="info" id="spinfo" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="hear">
+    <h2>Hear a first-species line</h2>
+    <p class="sub">A note-against-note exercise over a D-mode cantus firmus of the kind Fux uses. This counterpoint is my own illustration of his rules, not one of his figures. It opens on a fifth, moves mostly by contrary and oblique motion, and closes on an octave after a major sixth.</p>
+    <div class="glass pad">
+      <svg id="staff" viewBox="0 0 640 250" role="img" aria-label="Two-voice first species exercise"></svg>
+      <div class="btns" style="margin-top:12px"><button id="play" class="on">Play both voices</button><button id="pc">Play counterpoint alone</button></div>
+      <div class="info" id="hinfo">Numbers under the staff give each interval above the cantus firmus. Only unison, third, fifth, sixth and octave appear, since first species uses consonances only.</div>
+    </div>
+  </section>
+
+  <section id="motion">
+    <h2>Rule checker: may the voices move this way?</h2>
+    <p class="sub">Fux names three motions: direct (same direction), contrary (opposite) and oblique (one voice holds). Choose where the voices start, where they land and how they move, then hear the result.</p>
+    <div class="glass pad">
+      <div class="btns" id="m1"></div><div class="btns" id="m2"></div><div class="btns" id="m3"></div>
+      <div class="vd" id="vd"></div>
+      <div class="info" id="vwhy"></div>
+    </div>
+  </section>
+
+  <section id="concepts">
+    <h2>Key concepts</h2>
+    <p class="sub">Select a card to expand it, or filter by theme.</p>
+    <div class="fl" id="fl"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="legacy">
+    <h2>A teaching line across two centuries</h2>
+    <p class="sub">Alfred Mann’s introduction traces how the book travelled from Vienna to later composers. Choose a name.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="glass panel" id="panel" aria-live="polite"></div>
+  </section>
+
+  <section id="summary">
+    <h2>The book in numbers</h2>
+    <div class="stats">
+      <div class="glass stat"><b data-n="5">0</b><span>species of counterpoint</span></div>
+      <div class="glass stat"><b data-n="3">0</b><span>parts: two, three and four voices</span></div>
+      <div class="glass stat"><b data-n="6">0</b><span>modes for the exercises</span></div>
+      <div class="glass stat"><b data-n="1725">0</b><span>year of publication</span></div>
+    </div>
+    <h2>Main takeaways</h2>
+    <ol class="ten" id="take"></ol>
+  </section>
+</main>
+<footer>A summary of Johann Joseph Fux, <em>The Study of Counterpoint</em>, translated and edited by Alfred Mann (Norton), in my own words.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+let ac;
+function tone(f,dur=1.4,vol=.16,at=0,type="triangle"){ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();
+  o.type=type;o.frequency.value=f;fl.type="lowpass";fl.frequency.value=2400;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.04);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  o.connect(fl).connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.1)}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+
+/* ---------- Species ---------- */
+const SP=[
+ {n:"First",t:"Note against note",r:[["1 whole",4]],pg:"Part I, ch. 1",
+  rules:["Notes of equal length, consonances only.","Begin and end on a perfect consonance; the next-to-last bar is a major sixth if the cantus is below, a minor third if above.","Use contrary and oblique motion as often as possible, and more imperfect than perfect consonances.","Keep to the cantus firmus’s mode; no tritone, no chromatic or augmented leaps, no unison except at start and end."]},
+ {n:"Second",t:"Half notes against whole notes",r:[["half",2,1],["half",2]],pg:"Part I, ch. 2",
+  rules:["Binary meter: the downbeat (thesis) is always consonant.","The upbeat may be dissonant only when it connects its neighbours by step, which fills in a third (diminution).","Next to last measure: a fifth, then a major sixth (cantus below), or a fifth then a minor third (cantus above).","A rest may replace the first half note."]},
+ {n:"Third",t:"Four quarters against a whole note",r:[["¼",1,1],["¼",1],["¼",1],["¼",1]],pg:"Part I, ch. 3",
+  rules:["First note consonant, second may be dissonant, third consonant.","The fourth may be dissonant if the fifth is consonant.","The changing note (cambiata): a dissonant second quarter may skip down a third to a consonance.","Pay attention to the measure that follows, not only the one in hand."]},
+ {n:"Fourth",t:"Ligatures, or syncopation",r:[["tied half",2,0],["tied half",2,1]],tie:1,pg:"Part I, ch. 4",
+  rules:["Two half notes on the same pitch, tied: the first on the upbeat, the second on the downbeat.","The tie may be consonant or dissonant, since the upbeat half is always consonant.","A dissonant tie resolves down by step to the next consonance: 2→1, 4→3, 7→6 and 9→8 (cantus below).","With the cantus above, the second resolves to the third, the fourth to the fifth, and the ninth to the tenth."]},
+ {n:"Fifth",t:"Florid counterpoint",r:[["half",2,1],["¼",1],["¼",1]],pg:"Part I, ch. 5",
+  rules:["A recapitulation of all the previous species, with eighth notes allowed only on the second and fourth beats.","Aim for a plastic, singable melodic line with variety and liveliness.","Fux praises oblique motion and syncopation at the downbeats as the source of beauty.","Fux urges the student to dwell on this species above all."]}
+];
+const VX={2:"Part I: two voices over the cantus firmus. Every rule is worked out here.",3:"Part II: build the harmonic triad (third and fifth) in every measure unless a reason forbids it. Avoid successive perfect consonances. Three voices is the most perfect texture, since it holds a whole triad.",4:"Part III: the fourth voice doubles a note already present, usually the octave, otherwise the third. Keep the voices close, reckon consonances from the bass, and the cantus firmus moves through all four voices in turn."};
+let cs=0,cv=2;
+const sp=$("#sp"),vc=$("#vc");
+SP.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.onclick=()=>{cs=i;showSp()};sp.append(b)});
+[2,3,4].forEach(v=>{const b=document.createElement("button");b.textContent=v+" voices";b.onclick=()=>{cv=v;showSp()};vc.append(b)});
+function showSp(){const s=SP[cs];
+  [...sp.children].forEach((b,i)=>b.classList.toggle("on",i===cs));[...vc.children].forEach((b,i)=>b.classList.toggle("on",[2,3,4][i]===cv));
+  $("#rhy").innerHTML=s.r.map(x=>`<div class="${x[2]===1?"dn":""} ${s.tie&&x[2]===1?"tie":""}" style="flex:${x[1]}">${x[0]}</div>`).join("");
+  $("#spinfo").innerHTML=`<b>${s.n} species: ${s.t}</b><br><span style="color:var(--a);font-size:.88rem">${s.pg}</span><ul>${s.rules.map(r=>`<li>${r}</li>`).join("")}</ul><p style="margin-top:10px;color:var(--mute);font-size:.95rem"><b style="font-size:1rem">${cv} voices.</b> ${VX[cv]}</p>`;
+  gsap.from("#rhy div",{scaleY:.3,opacity:0,stagger:.06,duration:.35})}
+
+/* ---------- Staff ---------- */
+const CF=[22,24,23,22,25,24,26,25,24,23,22],CP=[26,26,25,26,27,29,28,30,29,28,29],SH=9,IV=["5","3","3","5","3","6","3","6","6","6","8"];
+const SEM=[0,2,4,5,7,9,11],midi=(n,sh)=>12*(Math.floor(n/7)+1)+SEM[n%7]+(sh?1:0);
+const Y=n=>200-(n-18)*7,svg=$("#staff"),NS="http://www.w3.org/2000/svg",X=i=>70+i*52;
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).append(e);return e};
+[18,20,22,24,26,30,32,34,36,38].forEach(n=>mk("line",{x1:30,x2:620,y1:Y(n),y2:Y(n),stroke:"var(--edge)","stroke-width":1.2}));
+[[30,"𝄞"],[22,"𝄢"]].forEach(([n,g],i)=>{const t=mk("text",{x:44,y:i?Y(24)+4:Y(32)+10,style:"font-size:42px;fill:var(--mute)"});t.textContent=g});
+mk("line",{x1:X(1)-38+(-14),x2:X(1)-38+(-14),y1:0,y2:0});
+const dots=[];
+function note(n,i,col,sharp){if(n===28)mk("line",{x1:X(i)-13,x2:X(i)+13,y1:Y(28),y2:Y(28),stroke:"var(--mute)"});
+  const e=mk("ellipse",{cx:X(i),cy:Y(n),rx:9,ry:6,fill:"none",stroke:col,"stroke-width":2.2});
+  if(sharp){const t=mk("text",{x:X(i)-17,y:Y(n)+4});t.textContent="♯"}return e}
+CF.forEach((n,i)=>dots.push([note(n,i,"var(--b)"),note(CP[i],i,"var(--a)",i===SH)]));
+IV.forEach((v,i)=>{const t=mk("text",{x:X(i),y:232});t.textContent=v});
+function playLine(both){dots.flat().forEach(e=>e.setAttribute("fill","none"));
+  CF.forEach((n,i)=>{const at=i*.8;if(both)tone(hz(midi(n)),.9,.13,at);tone(hz(midi(CP[i],i===SH)),.9,.13,at);
+    setTimeout(()=>{dots.flat().forEach(e=>e.setAttribute("fill","none"));dots[i][1].setAttribute("fill","var(--a)");if(both)dots[i][0].setAttribute("fill","var(--b)")},at*1000)});
+  setTimeout(()=>dots.flat().forEach(e=>e.setAttribute("fill","none")),CF.length*800)}
+$("#play").onclick=()=>playLine(true);$("#pc").onclick=()=>playLine(false);
+
+/* ---------- Rule checker ---------- */
+const A=["Perfect","Imperfect"],M=["Direct","Contrary","Oblique"];
+let from=0,to=0,mo=1;
+const EX={"00":[[48,55,50,57],[48,55,45,57],[48,55,48,60]],"01":[[48,55,50,59],[48,55,50,53],[48,55,48,52]],"10":[[48,52,50,57],[48,52,43,55],[48,52,48,55]],"11":[[48,52,50,53],[48,52,47,57],[48,52,48,57]]};
+function opt(id,arr,get,set,label){const el=$(id);el.innerHTML=`<span style="align-self:center;color:var(--mute);min-width:70px">${label}</span>`;
+  arr.forEach((a,i)=>{const b=document.createElement("button");b.textContent=a;b.onclick=()=>{set(i);ck(1)};b.className=get()===i?"on":"";el.append(b)})}
+function ck(play){opt("#m1",A,()=>from,v=>from=v,"Start on");opt("#m2",A,()=>to,v=>to=v,"Land on");opt("#m3",M,()=>mo,v=>mo=v,"Motion");
+  const bad=from===0&&to===0&&mo===0||from===1&&to===0&&mo===0;
+  const why=[
+   ["Perfect to perfect","Direct motion here gives successive fifths or octaves, which Fux forbids. Contrary or oblique motion avoids it."],
+   ["Perfect to imperfect","Any of the three motions may be used."],
+   ["Imperfect to perfect","Fux asks for contrary motion; direct motion hides a fifth or octave. Oblique motion keeps the voices apart and is also safe."],
+   ["Imperfect to imperfect","Any motion is allowed, but not more than three or four imperfect consonances in a row."]][from===0?(to===0?0:1):(to===0?2:3)];
+  $("#vd").innerHTML=bad?'<span class="no">Not allowed</span>':'<span class="ok">Allowed</span>';
+  $("#vwhy").innerHTML=`<b>${why[0]}, ${M[mo].toLowerCase()}</b><br>${why[1]}`;
+  if(play){const e=EX[""+from+to][mo];[[e[0],e[1],0],[e[2],e[3],.9]].forEach(([l,u,t])=>{tone(hz(l),1,.14,t);tone(hz(u),1,.14,t)})}}
+ck(0);
+
+/* ---------- Concepts ---------- */
+const CON=[
+ ["Graded method","Foundations","Learn by small steps, as a child learns letters, then syllables, then words.","Fux gives little space to theory and much to practice. He wrote for gifted young people with no means and no teacher."],
+ ["The cantus firmus","Foundations","A given melody is the base for every exercise.","Take it from a chorale or invent it. It is placed in turn in each voice, and the counterpoint stays in its mode."],
+ ["Consonance and dissonance","Rules","Perfect: unison, fifth, octave. Imperfect: third, sixth. The rest are dissonances.","In this book the fourth counts as a dissonance, as do the second, seventh, tritone and diminished fifth."],
+ ["Three motions","Rules","Direct, contrary, oblique: all counterpoint is built from them.","Contrary and oblique motion are favoured because mistakes are easier to avoid with them."],
+ ["No parallel perfects","Rules","Successive fifths or octaves rob voices of independence.","Hidden fifths and octaves arise when a skip is filled in. Imperfect consonances should not run on for more than three or four in a row."],
+ ["Singability","Rules","Vocal performance is the test of every line.","No augmented, diminished or chromatic intervals, no leaps beyond a fifth (except octave, or ascending minor sixth), and compensate skips."],
+ ["Downbeat discipline","Practice","The strong beat is where consonance matters most.","Dissonance is allowed on the weak beat when passing by step, or as a prepared and resolved tie."],
+ ["Think ahead","Practice","Consider the next measure before you write this one.","Fux advises looking at the ending first and weighing one or two measures in advance."],
+ ["Natural order","Practice","Place fifth low and third high, as the octave divides.","Close position sounds fuller. A third placed low next to the bass sounds dull."],
+ ["Rules relax with more voices","Practice","As voices increase, rules are observed less rigorously.","Mastering three and four parts opens the way to more. Strictness is for study, not for free composition."]
+];
+const grid=$("#grid"),fl=$("#fl");
+["All",...new Set(CON.map(c=>c[1]))].forEach((c,i)=>{const b=document.createElement("button");b.textContent=c;if(!i)b.className="on";
+  b.onclick=()=>{[...fl.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");draw(c)};fl.append(b)});
+function draw(cat){grid.innerHTML="";CON.filter(c=>cat==="All"||c[1]===cat).forEach(c=>{
+  const d=document.createElement("article");d.className="glass card";d.tabIndex=0;
+  d.innerHTML=`<span class="tag">${c[1]}</span><h3>${c[0]}</h3><p>${c[2]}</p><div class="more">${c[3]}</div>`;
+  const tg=()=>{const o=d.classList.toggle("open");gsap.to(d.querySelector(".more"),{maxHeight:o?220:0,opacity:o?1:0,duration:.4})};
+  d.onclick=tg;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}};grid.append(d)})}
+
+/* ---------- Legacy ---------- */
+const LG=[
+ ["Fux","1660–1741","Court composer from 1698 and later Kapellmeister to the court, serving three emperors. He was 65 when the Gradus appeared in 1725, printed at imperial expense."],
+ ["Palestrina","the model","Fux cast his master as Aloysius and made Palestrina’s style the basis of teaching, leaving aside the Bach–Handel music of his own day."],
+ ["Haydn","c. 1750s","Lacking a teacher, he worked through the whole book, writing out exercises, setting them aside, then polishing them. He later condensed it into a teaching abstract."],
+ ["Mozart","1740s–1780s","Leopold Mozart annotated his copy, and Padre Martini told him there was no system other than Fux’s. Mozart later taught from the text himself."],
+ ["Beethoven","1790s","He studied with Haydn, Schenk and Albrechtsberger, all of whom taught from Fux. His exercises were later published and translated."],
+ ["Later readers","1800s–1900s","Brahms owned a copy, Schubert and Bruckner studied through Albrechtsberger’s school, and Strauss and Hindemith taught with it."],
+ ["Translations","1742–1965","Mizler’s German edition appeared in 1742, followed by Italian and French. Alfred Mann’s 1943 version was the first faithful English rendering."]
+];
+const tabs=$("#tabs"),panel=$("#panel");
+function showLg(i){[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));const c=LG[i];
+  panel.innerHTML=`<h3>${c[0]}</h3><p class="pg">${c[1]}</p><p>${c[2]}</p>`;gsap.from(panel.children,{y:14,opacity:0,stagger:.07,duration:.4})}
+LG.forEach((c,i)=>{const b=document.createElement("button");b.role="tab";b.textContent=c[0];b.onclick=()=>showLg(i);tabs.append(b)});
+
+["Learn counterpoint in small graded steps, one species at a time.","Begin and end on perfect consonances, and prepare the ending first.","Prefer contrary and oblique motion; avoid parallel fifths and octaves.","Keep every line singable and stay within the cantus firmus’s mode.","Strong beats are consonant; weak beats may carry dissonance if handled by step.","Dissonant ties resolve downward by step into the consonance that was delayed.","In three voices, build the triad on every downbeat when you can.","Practice for a year or two before free composition."]
+ .forEach(t=>{const li=document.createElement("li");li.className="glass";li.textContent=t;$("#take").append(li)});
+
+$("#theme").onclick=()=>{const r=document.documentElement,dk=getComputedStyle(r).getPropertyValue("--bg").trim()==="#120f1c";r.dataset.theme=dk?"light":"dark"};
+
+showSp();draw("All");showLg(0);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  gsap.timeline({defaults:{ease:"power3.out"}}).from("nav",{y:-50,opacity:0,duration:.6}).from("h1",{opacity:0,y:40,duration:.9},"-=.3").from(".lead,.chip",{opacity:0,y:16,stagger:.08,duration:.5},"-=.4")}
+document.querySelectorAll("[data-n]").forEach(el=>{new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const v={n:0};gsap.to(v,{n:+el.dataset.n,duration:1.4,onUpdate:()=>el.textContent=Math.round(v.n)})}}).observe(el)});
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+links.forEach(a=>io.observe(document.querySelector(a.getAttribute("href"))));
+</script>
+</body>
+</html>

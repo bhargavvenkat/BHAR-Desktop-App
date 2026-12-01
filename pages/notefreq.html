@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Note Frequency Chart | Sound & Music Research</title>
+
+    <!-- Corrected relative paths from 'pages' directory -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="icon" type="image/png" href="../assets/img/logo-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;600&family=Outfit:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Shared & Page-Specific Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css"> <!-- For header, nav, etc. -->
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/notefreq.css"> <!-- New page-specific styles -->
+
+    <!-- Data Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WHQH2P2RMQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-WHQH2P2RMQ'); // <<< MAKE SURE THIS IS G-WHQH2P2RMQ
+    </script>
+
+</head>
+<body>
+    <div class="background-aurora"></div>
+
+    <main class="dashboard">
+        <!-- Header (Simplified: Hamburger menu and Log Out removed) -->
+        <header class="main-header">
+            <div class="header-title">
+                <h1>BHAR</h1>
+                <p>Bringing Hearts Awakening Rhythms</p>
+            </div>
+        </header>
+
+        <!-- Note Frequency Chart -->
+        <div class="card note-chart-card">
+            <div class="chart-header">
+                <h2>Note Frequency Chart</h2>
+                <p class="hint">Click any frequency in the table to hear its corresponding sine wave.</p>
+            </div>
+            <div class="table-container">
+               <table>
+                    <thead>
+                        <tr>
+                            <th>Note</th><th>Octave 0</th><th>Octave 1</th><th>Octave 2</th><th>Octave 3</th><th>Octave 4</th><th>Octave 5</th><th>Octave 6</th><th>Octave 7</th><th>Octave 8</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">C</th><td>16.35 Hz</td><td>32.70 Hz</td><td>65.41 Hz</td><td>130.81 Hz</td><td>261.63 Hz</td><td>523.25 Hz</td><td>1046.50 Hz</td><td>2093.00 Hz</td><td>4186.01 Hz</td></tr>
+                        <tr><th scope="row">C#/Db</th><td>17.32 Hz</td><td>34.65 Hz</td><td>69.30 Hz</td><td>138.59 Hz</td><td>277.18 Hz</td><td>554.37 Hz</td><td>1108.73 Hz</td><td>2217.46 Hz</td><td>4434.92 Hz</td></tr>
+                        <tr><th scope="row">D</th><td>18.35 Hz</td><td>36.71 Hz</td><td>73.42 Hz</td><td>146.83 Hz</td><td>293.66 Hz</td><td>587.33 Hz</td><td>1174.66 Hz</td><td>2349.32 Hz</td><td>4698.63 Hz</td></tr>
+                        <tr><th scope="row">D#/Eb</th><td>19.45 Hz</td><td>38.89 Hz</td><td>77.78 Hz</td><td>155.56 Hz</td><td>311.13 Hz</td><td>622.25 Hz</td><td>1244.51 Hz</td><td>2489.02 Hz</td><td>4978.03 Hz</td></tr>
+                        <tr><th scope="row">E</th><td>20.60 Hz</td><td>41.20 Hz</td><td>82.41 Hz</td><td>164.81 Hz</td><td>329.63 Hz</td><td>659.25 Hz</td><td>1318.51 Hz</td><td>2637.02 Hz</td><td>5274.04 Hz</td></tr>
+                        <tr><th scope="row">F</th><td>21.83 Hz</td><td>43.65 Hz</td><td>87.31 Hz</td><td>174.61 Hz</td><td>349.23 Hz</td><td>698.46 Hz</td><td>1396.91 Hz</td><td>2793.83 Hz</td><td>5587.65 Hz</td></tr>
+                        <tr><th scope="row">F#/Gb</th><td>23.12 Hz</td><td>46.25 Hz</td><td>92.50 Hz</td><td>185 Hz</td><td>369.99 Hz</td><td>739.99 Hz</td><td>1479.98 Hz</td><td>2959.96 Hz</td><td>5919.91 Hz</td></tr>
+                        <tr><th scope="row">G</th><td>24.50 Hz</td><td>49 Hz</td><td>98 Hz</td><td>196 Hz</td><td>392 Hz</td><td>783.99 Hz</td><td>1567.98 Hz</td><td>3135.96 Hz</td><td>6271.93 Hz</td></tr>
+                        <tr><th scope="row">G#/Ab</th><td>25.96 Hz</td><td>51.91 Hz</td><td>103.83 Hz</td><td>207.65 Hz</td><td>415.30 Hz</td><td>830.61 Hz</td><td>1661.22 Hz</td><td>3322.44 Hz</td><td>6644.88 Hz</td></tr>
+                       <tr><th scope="row">A</th><td>27.50 Hz</td><td>55 Hz</td><td>110 Hz</td><td>220 Hz</td><td>440 Hz</td><td>880 Hz</td><td>1760 Hz</td><td>3520 Hz</td><td>7040 Hz</td></tr>
+                        <tr><th scope="row">A#/Bb</th><td>29.14 Hz</td><td>58.27 Hz</td><td>116.54 Hz</td><td>233.08 Hz</td><td>466.16 Hz</td><td>932.33 Hz</td><td>1864.66 Hz</td><td>3729.31 Hz</td><td>7458.62 Hz</td></tr>
+                        <tr><th scope="row">B</th><td>30.87 Hz</td><td>61.74 Hz</td><td>123.47 Hz</td><td>246.94 Hz</td><td>493.88 Hz</td><td>987.77 Hz</td><td>1975.53 Hz</td><td>3951.07 Hz</td><td>7902.13 Hz</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="main-footer">
+            <a href="dashboard.html" class="back-link">Back to Dashboard</a>
+        </footer>
+    </main>
+
+    <!-- Firebase and other required scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <!-- App Config (must load before firebase-init) -->
+    <script src="../js/config.js"></script>
+
+    <script src="../js/firebase-shim.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script> <!-- Controls side-nav and auth state -->
+    <script src="../js/notefreq.js"></script> <!-- New page-specific script -->
+</body>
+</html>

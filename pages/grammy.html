@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Grammy Awards: Song of the Year Archive</title>
+    <link rel="stylesheet" href="../css/grammy.css">
+
+    <!-- Data Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WHQH2P2RMQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-WHQH2P2RMQ'); // <<< MAKE SURE THIS IS G-WHQH2P2RMQ
+    </script>
+
+</head>
+<body>
+
+    <main>
+        <header class="page-header">
+            <h1>Grammy Awards</h1>
+            <h2>Song of the Year Archive <span class="year-range">(1959 - 2025)</span></h2>
+        
+        </header>
+
+        <div class="filter-controls">
+            <label for="song-search" class="visually-hidden">Search songs</label>
+            <input 
+                type="search" 
+                id="song-search" 
+                placeholder="Search by song, artist, or year..."
+                aria-label="Search by song title, artist name, or year"
+            >
+           <label for="decade-filter-dropdown" class="visually-hidden">Filter by Decade</label>
+           <select id="decade-filter-dropdown" class="filter-dropdown"></select>
+        </div>
+
+        <div class="grammy-grid" id="grammy-grid"></div>
+    </main>
+
+    <script src="../js/grammy.js" defer></script>
+
+    <!-- Firebase Scripts for Auth Guard -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <!-- App Config (must load before firebase-init) -->
+    <script src="../js/config.js"></script>
+    <script src="../js/firebase-shim.js"></script>
+</body>
+</html>

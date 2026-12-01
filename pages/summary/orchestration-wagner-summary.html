@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wagner’s Orchestration — Interactive Summary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Figtree:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--bg:#0a1a1f;--bg2:#1a1432;--ink:#f6f0e4;--mute:#b4bfc0;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.15);--a:#f2b84b;--b:#4fd1c5;--c:#ff7a8a;--str:#f2b84b;--ww:#4fd1c5;--br:#ff7a8a;--serif:'Newsreader',Georgia,serif;--sans:'Figtree',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f1e6;--bg2:#dfeceb;--ink:#14262b;--mute:#4d6064;--glass:rgba(255,255,255,.65);--edge:rgba(20,38,43,.14);--a:#a8680a;--b:#0b7f81;--c:#c0344d;--str:#a8680a;--ww:#0b7f81;--br:#c0344d}}
+:root[data-theme="light"]{--bg:#f6f1e6;--bg2:#dfeceb;--ink:#14262b;--mute:#4d6064;--glass:rgba(255,255,255,.65);--edge:rgba(20,38,43,.14);--a:#a8680a;--b:#0b7f81;--c:#c0344d;--str:#a8680a;--ww:#0b7f81;--br:#c0344d}
+:root[data-theme="dark"]{--bg:#0a1a1f;--bg2:#1a1432;--ink:#f6f0e4;--mute:#b4bfc0;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.15);--a:#f2b84b;--b:#4fd1c5;--c:#ff7a8a;--str:#f2b84b;--ww:#4fd1c5;--br:#ff7a8a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:hidden;min-height:100vh}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:18px}
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 16px);z-index:20;display:flex;gap:2px;padding:5px;border-radius:999px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a,nav button{flex:0 0 auto;color:var(--ink);text-decoration:none;font:400 14px var(--sans);padding:8px 13px;border-radius:999px;border:0;background:none;cursor:pointer;white-space:nowrap}
+nav a:hover,nav button:hover,nav a.on{background:var(--glass)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:84px 0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.8rem,8.5vw,6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:10px}
+.hero{min-height:100vh;display:grid;align-content:center;padding-top:110px}
+.by{font:italic 400 1.1rem var(--serif);color:var(--a);margin-bottom:14px}
+.lead{max-width:600px;color:var(--mute);margin:22px 0 28px;font-size:1.12rem}
+.chip{padding:7px 15px;border-radius:999px;font-size:14px;display:inline-block;margin:0 8px 8px 0}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--a);color:#14120a;text-decoration:none;font-weight:500}
+.sub{color:var(--mute);max-width:640px;margin-bottom:24px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.btns button,.tabs button,.fl button,.voice button{padding:8px 15px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;font:400 14px var(--sans)}
+.btns button.on,.tabs button[aria-selected=true],.fl button.on,.voice button.on{background:var(--a);color:#14120a;border-color:transparent}
+.pad{padding:24px}
+.info{padding:14px 18px;border-left:4px solid var(--a);background:var(--glass);border-radius:0 14px 14px 0;margin-top:16px;min-height:84px}
+.info b{font:400 1.35rem var(--serif);color:var(--a)}
+/* families */
+.fam{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 4px;min-height:96px;align-content:flex-start}
+.fam span{padding:9px 15px;border-radius:12px;border:1px solid var(--edge);border-left-width:5px;background:var(--glass);font-size:15px}
+.k{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 12px}
+.leg{color:var(--mute);font-size:14px}
+/* lab */
+.series{display:flex;align-items:flex-end;gap:5px;height:190px;margin:10px 0}
+.series button{flex:1;min-width:0;border:1px solid var(--edge);border-radius:8px 8px 3px 3px;background:linear-gradient(var(--b),transparent 130%);color:var(--ink);cursor:pointer;font:500 13px var(--sans);display:flex;align-items:flex-start;justify-content:center;padding-top:6px;transition:transform .15s}
+.series button:hover{transform:translateY(-4px)}
+.series button.off{border-style:dashed;background:var(--glass)}
+.series button.ring{background:var(--a);color:#14120a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.two button{padding:16px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;font:400 15px var(--sans);text-align:left}
+.two button b{display:block;font:400 1.15rem var(--serif);color:var(--a)}
+.two button.ring{border-color:var(--a)}
+/* transposer */
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+select,input[type=range]{width:100%;accent-color:var(--a)}
+select{padding:10px;border-radius:12px;background:var(--glass);color:var(--ink);border:1px solid var(--edge);font:400 15px var(--sans)}
+select option{color:#111}
+.nn{display:flex;gap:26px;margin:14px 0 6px;flex-wrap:wrap}
+.nn div{font:400 clamp(2rem,6vw,3rem)/1 var(--serif)}.nn small{display:block;font:300 .85rem var(--sans);color:var(--mute)}
+/* panels, cards */
+.tabs,.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.panel{padding:28px}.panel h3{font-size:1.75rem}.pg{color:var(--a);font-size:.9rem;margin:2px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{padding:22px;cursor:pointer}.card h3{font-size:1.3rem;margin-bottom:6px}.card p{color:var(--mute);font-size:.96rem}
+.card .more{max-height:0;overflow:hidden;opacity:0;font-size:.94rem;margin-top:8px}.tag{float:right;font-size:.8rem;color:var(--a)}
+.idi{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.idi div{padding:14px 16px;cursor:pointer}.idi b{font:400 1.05rem var(--serif);color:var(--b)}.idi ul{max-height:0;overflow:hidden;opacity:0;padding-left:18px;font-size:.9rem;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 36px}
+.stat{padding:20px;text-align:center}.stat b{display:block;font:400 2.6rem/1.1 var(--serif);color:var(--a)}.stat span{color:var(--mute);font-size:.92rem}
+.ten{counter-reset:t;display:grid;gap:10px;padding:0}.ten li{list-style:none;padding:14px 18px 14px 60px;position:relative;counter-increment:t}
+.ten li::before{content:counter(t);position:absolute;left:18px;top:8px;font:400 1.7rem var(--serif);color:var(--b)}
+footer{padding:44px 22px 70px;text-align:center;color:var(--mute);font-size:.9rem}
+@media(max-width:560px){.two,.tr{grid-template-columns:1fr}.series{height:150px;gap:3px}nav a,nav button{font-size:13px;padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="glass" aria-label="Sections">
+  <a href="#families">Families</a><a href="#resonance">Resonance lab</a><a href="#transpose">Transposer</a><a href="#chapters">Chapters</a><a href="#concepts">Concepts</a><a href="#summary">Summary</a>
+  <button id="theme" aria-label="Toggle light and dark theme">Theme</button>
+</nav>
+
+<header class="wrap hero">
+  <p class="by">Joseph Wagner · McGraw-Hill, 1959</p>
+  <h1>Orchestration:<br>A Practical Handbook</h1>
+  <p class="lead">A student’s road map to scoring for orchestra. Wagner starts from the strings, borrows spacing rules from the harmonic series, and teaches you to turn piano and organ music into idiomatic orchestral sound.</p>
+  <div><span class="chip glass">36 chapters</span><span class="chip glass">Strings first</span><span class="chip glass">Keyboard-to-orchestra method</span></div>
+  <p style="margin-top:22px"><a class="btn" href="#families">Start with the orchestra</a></p>
+</header>
+
+<main class="wrap">
+  <section id="families">
+    <h2>Who plays which voice?</h2>
+    <p class="sub">Chapter 5 sorts the orchestra into five groups and gives each family the compass of the four human voices. Pick a voice to see the instruments that cover it, as Wagner’s working chart lists them.</p>
+    <div class="glass pad">
+      <div class="btns voice" id="voice" role="tablist"></div>
+      <div class="fam" id="fam" aria-live="polite"></div>
+      <p class="leg"><i class="k" style="background:var(--str);margin-left:0"></i>Strings<i class="k" style="background:var(--ww)"></i>Wood-winds<i class="k" style="background:var(--br)"></i>Brass</p>
+      <div class="info" id="faminfo"></div>
+    </div>
+  </section>
+
+  <section id="resonance">
+    <h2>Resonance lab: the orchestra has no damper pedal</h2>
+    <p class="sub">Wagner’s key lesson in chapter 5: a piano gets its fullness from the damper pedal, so an orchestrator must build that resonance into the spacing. The model is the natural harmonic series over low C. Tap a partial to hear it. Dashed bars are partials Wagner marks as out of tune with the tempered scale.</p>
+    <div class="glass pad">
+      <div class="series" id="series"></div>
+      <p class="leg" id="sdesc">Partials 1–16 above C two octaves below middle C. Of the ten triad tones in the series, five are roots, three are fifths and two are thirds.</p>
+      <div class="two">
+        <button id="close"><b>Close position in the bass</b>C–E–G packed low: muddy, little vibrancy.</button>
+        <button id="open"><b>Harmonic-series spacing</b>Wide fifths and octaves at the bottom, closer chords above: full and resonant.</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="transpose">
+    <h2>Transposition decoder</h2>
+    <p class="sub">Chapter 11: written parts for transposing winds are “signs for fingering, not signs for pitch,” and the arranger does the transposing. Choose an instrument and a written note to hear what actually sounds.</p>
+    <div class="glass pad">
+      <div class="tr"><div><label for="ins">Instrument</label><select id="ins"></select></div><div><label for="wn">Written note</label><input type="range" id="wn" min="48" max="84" value="60"></div></div>
+      <div class="nn"><div id="wr">C4<small>written</small></div><div id="so">C4<small>sounds</small></div></div>
+      <div class="btns"><button id="hear">Hear the sounding note</button></div>
+      <div class="info" id="trinfo"></div>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <h2>Chapter by chapter</h2>
+    <p class="sub">The 36 chapters fall into nine movements. Strings come first because every other section is adjusted around them.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="glass panel" id="panel" aria-live="polite"></div>
+  </section>
+
+  <section id="concepts">
+    <h2>Key concepts</h2>
+    <p class="sub">Select a card to expand it, or filter by theme.</p>
+    <div class="fl" id="fl"></div>
+    <div class="grid" id="grid"></div>
+    <h3 style="font-size:1.5rem;margin:40px 0 6px">The Reference Chart of Keyboard Idioms and Patterns</h3>
+    <p class="sub">Wagner’s central method: classify the habits of piano writing, solve each once for strings, then reuse the solution for winds, brass and full orchestra. Select a category to see its entries.</p>
+    <div class="idi" id="idi"></div>
+  </section>
+
+  <section id="summary">
+    <h2>The book in numbers</h2>
+    <div class="stats">
+      <div class="glass stat"><b data-n="36">0</b><span>chapters</span></div>
+      <div class="glass stat"><b data-n="13">0</b><span>categories in the keyboard chart</span></div>
+      <div class="glass stat"><b data-n="5">0</b><span>orchestral groups</span></div>
+      <div class="glass stat"><b data-n="6">0</b><span>degrees of transposition</span></div>
+    </div>
+    <h2>Main takeaways</h2>
+    <ol class="ten" id="take"></ol>
+  </section>
+</main>
+<footer>A summary of Joseph Wagner, <em>Orchestration: A Practical Handbook</em> (McGraw-Hill, 1959), in my own words.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+/* ---------- Families ---------- */
+const V={
+ Soprano:[["Piccolo","ww"],["Flute","ww"],["Oboe","ww"],["Clarinet in E♭","ww"],["Soprano sax","ww"],["1st trumpet","br"],["1st violin","str"]],
+ Alto:[["1st clarinet","ww"],["English horn","ww"],["Alto sax","ww"],["2nd trumpet","br"],["1st & 3rd horns","br"],["1st trombone","br"],["2nd violin","str"]],
+ Tenor:[["2nd clarinet","ww"],["Alto clarinet","ww"],["Tenor sax","ww"],["2nd & 4th horns","br"],["2nd trombone","br"],["Viola","str"]],
+ Bass:[["Bass clarinet","ww"],["Bassoon","ww"],["Contrabassoon","ww"],["Baritone sax","ww"],["Bass trombone","br"],["Tuba","br"],["Cello","str"],["Contrabass","str"]]
+};
+const FI="Wagner’s five groups: strings; wood-winds (non-reeds, single reeds, double reeds); brass; timpani and percussion; and supplementary instruments (harp, celesta, piano, organ). He calls this list a pattern for doublings and fillers, not the final word.";
+const vb=$("#voice");
+Object.keys(V).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>showV(k);vb.append(b)});
+function showV(k){[...vb.children].forEach(b=>b.classList.toggle("on",b.textContent===k));
+  const f=$("#fam");f.innerHTML=V[k].map(x=>`<span style="border-left-color:var(--${x[1]})">${x[0]}</span>`).join("");
+  $("#faminfo").innerHTML=`<b>${k} · ${V[k].length} instruments</b><br>${FI}`;
+  gsap.from(f.children,{y:12,opacity:0,stagger:.04,duration:.35})}
+
+/* ---------- Audio ---------- */
+let ac;
+function tone(f,dur=1.8,type="triangle",vol=.2,at=0){ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();
+  o.type=type;o.frequency.value=f;fl.type="lowpass";fl.frequency.value=Math.min(f*6,5000);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  o.connect(fl).connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.1)}
+const flash=(b,ms=500)=>{b.classList.add("ring");setTimeout(()=>b.classList.remove("ring"),ms)};
+const NM=["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+const nm=m=>NM[m%12]+(Math.floor(m/12)-1),hz=m=>440*Math.pow(2,(m-69)/12);
+
+/* ---------- Resonance lab ---------- */
+const PN=["C","C","G","C","E","G","B♭","C","D","E","F♯","G","A♭","B♭","B","C"],BAD=[7,11,13,14];
+const se=$("#series");
+for(let n=1;n<=16;n++){const b=document.createElement("button");b.style.height=(30+70*Math.pow(1/n,.55))+"%";b.innerHTML=n;
+  b.title=`Partial ${n} ≈ ${PN[n-1]}`;if(BAD.includes(n))b.className="off";
+  b.onclick=()=>{tone(65.41*n,1.6,"sine",.28);flash(b);$("#sdesc").textContent=`Partial ${n}: about ${PN[n-1]}, ${(65.41*n).toFixed(1)} Hz.`+(BAD.includes(n)?" Not in tune with the tempered scale.":"")+(n<=8?" Low partials are the strongest.":"")};se.append(b)}
+const chord=(fs,b)=>{fs.forEach((f,i)=>tone(f,2.6,"triangle",.14,i*.04));flash(b,900)};
+$("#close").onclick=e=>chord([65.41,82.41,98],e.currentTarget);
+$("#open").onclick=e=>chord([65.41,98,130.81,164.81,196,261.63],e.currentTarget);
+
+/* ---------- Transposer (semitones: sounding minus written) ---------- */
+const TR=[
+ ["Clarinet in B♭",-2,"Written a major second higher than it sounds."],["Clarinet in A",-3,"Written a minor third higher than it sounds."],
+ ["Clarinet in E♭",3,"The exception: written a minor third lower than it sounds."],["Alto clarinet (E♭)",-9,"Written a major sixth higher than it sounds."],
+ ["Bass clarinet (B♭)",-14,"Written a major ninth higher than it sounds."],["Alto sax (E♭)",-9,"Written a major sixth higher than it sounds."],
+ ["Tenor sax (B♭)",-14,"Written a major ninth higher than it sounds."],["Baritone sax (E♭)",-21,"Written an octave plus a major sixth higher."],
+ ["English horn (F)",-7,"Written a perfect fifth higher than it sounds."],["Horn in F",-7,"Written a perfect fifth higher than it sounds."],
+ ["Alto flute (G)",-5,"Written a perfect fourth higher than it sounds."],["Piccolo",12,"Sounds an octave higher than written, to avoid ledger lines."],
+ ["Contrabassoon",-12,"Sounds an octave lower than written."],["Contrabass",-12,"The only transposing string: sounds an octave lower than written."],
+ ["Flute / oboe / bassoon",0,"In C: no transposition."]
+];
+const is=$("#ins"),wn=$("#wn");TR.forEach((t,i)=>is.add(new Option(t[0],i)));
+function tr(){const t=TR[is.value],w=+wn.value,s=w+t[1];$("#wr").innerHTML=nm(w)+"<small>written</small>";$("#so").innerHTML=nm(s)+"<small>sounds</small>";
+  $("#trinfo").innerHTML=`<b>${t[0]}</b><br>${t[2]} Wagner counts six degrees in all: B♭, A, F, E♭ and two kinds of octave transposition.`}
+is.onchange=wn.oninput=tr;$("#hear").onclick=e=>{tone(hz(+wn.value+TR[is.value][1]),1.8,"sawtooth",.18);flash(e.currentTarget)};tr();
+
+/* ---------- Chapters ---------- */
+const CH=[
+ ["1–5 Principles","pp. 1–24","Defines orchestration as arranging music for orchestra and puts the complete string choir at its core. Stresses thinking idiomatically, matching scoring to style, balancing timbre, tessitura and dynamics, and borrowing a painter’s sense of foreground and background. Chapter 5 introduces the harmonic series for spacing."],
+ ["6–9 Strings","pp. 25–60","Tuning, clefs and ranges for violin, viola, cello and contrabass; bowing (lower third for strong dynamics, upper third for soft); pizzicato, harmonics and double stops; then scoring four-part chorals for strings with doublings and fillers."],
+ ["10 Keyboard chart: strings","pp. 61–127","The longest chapter. Each of the chart’s thirteen categories of piano idiom is transcribed for the string section as a reusable model."],
+ ["11–16 Wood-winds","pp. 128–198","Non-reeds, single reeds and double reeds, their registers, tonal strength and transposition. Then scoring winds as an independent section, and the keyboard chart applied to them."],
+ ["17–26 Brass","pp. 199–249","Natural and valve horns, crooks and harmonic series; trumpet, cornet, trombones, tuba; the horn as a blending choir; and how brass work alone and inside the full orchestra."],
+ ["27–32 Percussion","pp. 250–274","Percussion sorted by pitch (definite or not), by whether it keeps ringing, and by material: membrane, metal or wood. Covers timpani, drums, metal and wooden instruments, and ensembles."],
+ ["33 Supplementary","pp. 275–283","Harp, celesta, piano and organ: instruments with no section of their own."],
+ ["34–35 Full orchestra","pp. 284–344","Scoring chorals with maximum spread and doubling, short scores, and the whole keyboard chart applied to the full orchestra."],
+ ["36 Conclusion","pp. 345–349","Piano versus organ sources, choral accompaniment, conducting for the orchestrator, rehearsal numbers, cuing and a list of published transcriptions."]
+];
+const tabs=$("#tabs"),panel=$("#panel");
+function showCh(i){[...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));const c=CH[i];
+  panel.innerHTML=`<h3>${c[0]}</h3><p class="pg">${c[1]}</p><p>${c[2]}</p>`;gsap.from(panel.children,{y:14,opacity:0,stagger:.07,duration:.4})}
+CH.forEach((c,i)=>{const b=document.createElement("button");b.role="tab";b.textContent=c[0];b.onclick=()=>showCh(i);tabs.append(b)});
+
+/* ---------- Concepts ---------- */
+const CON=[
+ ["Strings are the core","Foundations","A complete string choir is what separates an orchestra from a band.","Its flexibility made orchestration possible, and music written well for strings is a sound base for any scoring."],
+ ["Think orchestrally","Foundations","Thinking orchestrally means thinking idiomatically.","Rimsky-Korsakov: “orchestration is composition.” Notes are symbols for sound, so train the eye to hear."],
+ ["Style comes first","Foundations","Judge period, texture and harmony before choosing instruments.","Played on piano, Berlioz’s Roman Carnival sounds pale beside Cherubini’s Anacreon: its colour lives in the orchestra."],
+ ["Foreground and background","Texture","Clarity comes from contrasting timbres, as in painting.","Balance timbre, tessitura and dynamics. In Bizet’s Farandole the bold theme stays in the brass and the dance tune in upper winds and strings."],
+ ["Transparency","Texture","Few doublings mean exposed, demanding music.","Mozart’s real parts are hazardous for amateurs because every player is heard. Schubert and Shostakovich add more doublings and fillers for sonority."],
+ ["Doublings and fillers","Texture","Doublings add volume; fillers add chord tones and sonority.","Neither changes chord positions. Best order: octaves, fifths, thirds. Avoid padding, and avoid fillers above the melody."],
+ ["Build in the pedal","Texture","Spacing must supply the resonance the damper pedal gives a piano.","Avoid close triads low in the bass and gaps in the middle register. Open below middle C, close above it."],
+ ["Know each register","Winds & brass","Each wind keeps one colour but changes strength by register.","Flute: breathy low, brilliant high. Oboe and bassoon: thin high, strong low. Horn: round and blends with strings and winds."],
+ ["The arranger transposes","Winds & brass","Transposing parts are fingering signs, not pitch.","Players switch from B♭ to A clarinet without trouble because the fingering stays the same."],
+ ["Keyboard to orchestra","Practice","Piano and organ music is the raw material for practice.","Piano avoids repeated notes, so broken octaves can become repeated octaves for strings. Ravel wrote most of his orchestral works first for piano."],
+ ["Choral accompaniment","Practice","Double voices only when the chorus needs help.","Typical cases: awkward intervals, prominent parts, weak vocal registers, long fugatos and peak climaxes."],
+ ["Practical scoring","Practice","Aim for the greatest effect with the least means.","Rehearsal marks every ten to fifteen bars. Cue missing oboes in muted trumpets, clarinets or flutes. Wagner calls cues a makeshift."]
+];
+const grid=$("#grid"),fl=$("#fl");
+["All",...new Set(CON.map(c=>c[1]))].forEach((c,i)=>{const b=document.createElement("button");b.textContent=c;if(!i)b.className="on";
+  b.onclick=()=>{[...fl.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");draw(c)};fl.append(b)});
+function draw(cat){grid.innerHTML="";CON.filter(c=>cat==="All"||c[1]===cat).forEach(c=>{
+  const d=document.createElement("article");d.className="glass card";d.tabIndex=0;
+  d.innerHTML=`<span class="tag">${c[1]}</span><h3>${c[0]}</h3><p>${c[2]}</p><div class="more">${c[3]}</div>`;
+  const tg=()=>{const o=d.classList.toggle("open");gsap.to(d.querySelector(".more"),{maxHeight:o?220:0,opacity:o?1:0,duration:.4})};
+  d.onclick=tg;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}};grid.append(d)})}
+const ID=[
+ ["I Broken intervals","Broken octaves; with embellishments; with thirds; broken sixths; broken thirds; sixths and thirds combined"],
+ ["II Broken chords","Left-hand close and open position; spaced for two hands; right-hand with implied melody; with blocked melodic patterns; arpeggiated"],
+ ["III Melodic lines","Large skips; outlining a line; dividing a line; with repeated-note patterns; contrasts and repeated phrases"],
+ ["IV Implied bass parts",""],["V Repetitions","Single notes, intervals and chords"],
+ ["VI Two- and three-part music","Homophonic; polyphonic; style mixtures"],["VII Middle-register spacing","Large harmonic gaps; sustained notes, intervals and chords"],
+ ["VIII Dynamic contrasts",""],["IX Voice leading",""],["X Obbligato parts","Added secondary parts arranged from harmonic progressions"],
+ ["XI Antiphonal effects",""],["XII Tremolo types",""],["XIII Dance forms","Afterbeats"]
+];
+$("#idi").innerHTML=ID.map(x=>`<div class="glass" tabindex="0"><b>${x[0]}</b><ul><li>${x[1]||"A single entry, worked out in the chapters that follow."}</li>${x[1]?"":""}</ul></div>`).join("");
+document.querySelectorAll(".idi div").forEach(d=>{const tg=()=>{const o=d.classList.toggle("open");gsap.to(d.querySelector("ul"),{maxHeight:o?160:0,opacity:o?1:0,duration:.35})};
+  d.onclick=tg;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}}});
+
+["Keep the music’s essentials intact; only the colour changes.","Score the strings first: they are the foundation of everything else.","Use the harmonic series as the pattern for spacing, doublings and fillers.","Keep thirds, sevenths and ninths out of the low bass, and avoid thick low writing.","Balance timbre, tessitura and dynamics in every measure.","Know each instrument’s strong and weak registers.","Transpose for the player and write for the instrument’s idiom.","Study conducting: it shows the weak spots in your own score."]
+ .forEach(t=>{const li=document.createElement("li");li.className="glass";li.textContent=t;$("#take").append(li)});
+
+$("#theme").onclick=()=>{const r=document.documentElement,dk=getComputedStyle(r).getPropertyValue("--bg").trim()==="#0a1a1f";r.dataset.theme=dk?"light":"dark"};
+
+/* ---------- Init ---------- */
+showV("Soprano");showCh(0);draw("All");
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  gsap.timeline({defaults:{ease:"power3.out"}}).from("nav",{y:-50,opacity:0,duration:.6}).from("h1",{opacity:0,y:40,duration:.9},"-=.3").from(".lead,.chip",{opacity:0,y:16,stagger:.08,duration:.5},"-=.4")}
+document.querySelectorAll("[data-n]").forEach(el=>{new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const v={n:0};gsap.to(v,{n:+el.dataset.n,duration:1.4,onUpdate:()=>el.textContent=Math.round(v.n)})}}).observe(el)});
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+links.forEach(a=>io.observe(document.querySelector(a.getAttribute("href"))));
+</script>
+</body>
+</html>

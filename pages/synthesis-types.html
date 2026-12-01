@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#eef0fb">
+<title>Synthesis Types — How Electronic Sounds Are Made</title>
+<meta name="description" content="A friendly, hands-on guide to the five main types of sound synthesis. Hear them, see the waveform, and twist the knobs yourself.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1d3a'/%3E%3Cpath d='M3 16q3.5-9 7 0t7 0 7 0 5 0' fill='none' stroke='%233d63d8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS (Bright Theme with Higher Contrast Containers)
+   ============================================================ */
+:root{
+  --bg-1:#eef0fb;
+  --bg-2:#dcd6f7;
+  --ink:#1b1d3a;
+  --ink-soft:rgba(27,29,58,.85);
+  --ink-faint:rgba(27,29,58,.62);
+  --cyan:#3d63d8;
+  --magenta:#8a4fd6;
+  --amber:#c9801a;
+  --glass:rgba(235,238,252,.92);
+  --glass-2:rgba(225,230,248,.96);
+  --edge:rgba(90,112,170,.45);
+  --edge-soft:rgba(90,112,170,.28);
+  --f-display:'Orbitron',ui-sans-serif,system-ui,sans-serif;
+  --f-body:'Outfit','Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --nav-h:76px;
+  --radius:22px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--f-body);
+  font-size:17px;
+  line-height:1.65;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 800px at 15% 0%, rgba(138,79,214,.14), transparent 62%),
+    radial-gradient(1000px 700px at 88% 12%, rgba(61,99,216,.12), transparent 60%),
+    radial-gradient(900px 900px at 50% 100%, rgba(201,128,26,.1), transparent 62%),
+    linear-gradient(160deg,var(--bg-1) 0%,var(--bg-2) 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body.is-locked{overflow:hidden}
+
+::selection{background:rgba(61,99,216,.25);color:var(--ink)}
+a{color:var(--cyan);text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:10px}
+*{scrollbar-width:thin;scrollbar-color:rgba(90,112,170,.5) transparent}
+*::-webkit-scrollbar{height:8px;width:8px}
+*::-webkit-scrollbar-thumb{background:rgba(90,112,170,.5);border-radius:99px}
+
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ============================================================
+   FLOATING ORBS
+   ============================================================ */
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;
+  will-change:transform;
+}
+.orb-1{width:46vmin;height:46vmin;left:-8vmin;top:4vh;background:radial-gradient(circle,rgba(61,99,216,.45),transparent 70%)}
+.orb-2{width:52vmin;height:52vmin;right:-12vmin;top:22vh;background:radial-gradient(circle,rgba(138,79,214,.38),transparent 70%)}
+.orb-3{width:40vmin;height:40vmin;left:22vw;bottom:-12vh;background:radial-gradient(circle,rgba(201,128,26,.3),transparent 70%)}
+.orb-4{width:34vmin;height:34vmin;right:12vw;bottom:18vh;background:radial-gradient(circle,rgba(61,99,216,.35),transparent 70%)}
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.15;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   NAV & DASHBOARD BUTTON
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:70;
+  background:rgba(225,230,248,.92);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 10px 30px -22px rgba(27,29,58,.25);
+  border-bottom:1px solid rgba(90,112,170,0.35);
+  padding-top:env(safe-area-inset-top);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;
+  padding:12px max(18px,env(safe-area-inset-right)) 12px max(18px,env(safe-area-inset-left));
+  display:flex;align-items:center;gap:16px;justify-content:space-between;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-right::-webkit-scrollbar { display: none; }
+
+.brand{
+  display:inline-flex;align-items:center;gap:10px;flex:none;
+  font-family:var(--f-display);font-weight:800;font-size:.95rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink);
+}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(150deg,rgba(61,99,216,.22),rgba(138,79,214,.22));
+  border:1px solid rgba(61,99,216,.45);
+  box-shadow:0 0 16px -4px rgba(61,99,216,.5);
+}
+.brand-mark svg{width:18px;height:18px}
+
+.pills{
+  display:flex;align-items:center;gap:6px;
+  overflow-x:auto;scrollbar-width:none;
+  padding:3px;margin:-3px;
+  -webkit-overflow-scrolling:touch;
+}
+.pills::-webkit-scrollbar{display:none}
+.pill{
+  position:relative;flex:none;
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:40px;padding:7px 15px;border-radius:999px;
+  font-size:.8rem;font-weight:600;letter-spacing:.01em;white-space:nowrap;
+  color:var(--ink-soft);
+  border:1px solid rgba(90,112,170,0.25);
+  background:rgba(215,222,245,.65);
+  transition:color .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.pill .dot{
+  width:6px;height:6px;border-radius:50%;flex:none;
+  background:var(--ac,var(--cyan));opacity:.6;
+  transition:opacity .25s ease,box-shadow .25s ease;
+}
+.pill:hover{color:var(--ink);background:rgba(215,222,245,.95);border-color:rgba(90,112,170,.4);}
+.pill[aria-current="true"]{
+  color:#fff;
+  background:linear-gradient(140deg,var(--ac,var(--cyan)),color-mix(in srgb,var(--ac,var(--cyan)) 75%,#000));
+  border-color:transparent;
+  box-shadow:0 4px 20px -4px var(--ac,var(--cyan));
+}
+.pill[aria-current="true"] .dot{opacity:1;background:#fff;box-shadow:none}
+
+/* Dashboard Button Styling */
+.dashboard-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  color: var(--ink);
+  background: rgba(210, 218, 242, 0.85);
+  border: 1px solid var(--edge);
+  transition: color .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  flex: none;
+}
+.dashboard-btn:hover {
+  background: rgba(225, 233, 250, 0.98);
+  border-color: rgba(61,99,216,0.45);
+  color: var(--cyan);
+}
+.dashboard-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* progress line */
+.progress{
+  position:relative;height:3px;
+  background:rgba(90,112,170,.3);
+  overflow:visible;
+}
+.progress-fill{
+  position:absolute;inset:0 auto 0 0;width:0%;
+  background:linear-gradient(90deg,var(--cyan),var(--magenta) 62%,var(--amber));
+  box-shadow:0 0 12px rgba(61,99,216,.6);
+  border-radius:0 3px 3px 0;
+}
+.progress-head{
+  position:absolute;top:50%;left:0;
+  width:26px;height:22px;margin-left:-13px;
+  transform:translateY(-50%);
+  pointer-events:none;
+  filter:drop-shadow(0 0 6px rgba(61,99,216,.7));
+}
+.progress-head svg{width:100%;height:100%;display:block}
+
+/* ============================================================
+   LAYOUT & CONTAINERS
+   ============================================================ */
+.shell{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+
+.hero{padding:clamp(48px,9vw,96px) 0 clamp(28px,5vw,48px);text-align:center}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 15px;border-radius:999px;
+  border:1px solid rgba(61,99,216,.4);
+  background:rgba(61,99,216,.12);
+  font-family:var(--f-display);font-size:.62rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);
+  margin-bottom:22px;
+}
+.kicker i{
+  width:7px;height:7px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 0 0 rgba(61,99,216,.6);animation:ping 2.4s ease-out infinite;
+}
+@keyframes ping{
+  0%{box-shadow:0 0 0 0 rgba(61,99,216,.6)}
+  70%{box-shadow:0 0 0 10px rgba(61,99,216,0)}
+  100%{box-shadow:0 0 0 0 rgba(61,99,216,0)}
+}
+.hero h1{
+  font-family:var(--f-display);
+  font-size:clamp(2.1rem,6.6vw,4.1rem);
+  font-weight:900;line-height:1.04;letter-spacing:-.02em;
+  margin:0 0 18px;
+  background:linear-gradient(100deg,var(--ink) 6%,var(--cyan) 42%,var(--magenta) 74%,var(--amber) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  color:var(--cyan);
+}
+.hero .sub{
+  margin:0 auto;max-width:53ch;
+  font-size:clamp(1rem,2.2vw,1.16rem);color:var(--ink-soft);
+}
+.hero .sub b{color:var(--ink);font-weight:600}
+.hero-hint{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-top:26px;padding:11px 18px;border-radius:999px;
+  background:rgba(215,222,245,.75);border:1px solid var(--edge);
+  font-size:.83rem;color:var(--ink-soft);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.hero-hint svg{width:16px;height:16px;flex:none;color:var(--amber)}
+
+/* ============================================================
+   CARDS (Darker, High-Contrast Containers)
+   ============================================================ */
+.stack{display:flex;flex-direction:column;gap:clamp(26px,4vw,44px);padding-bottom:clamp(40px,7vw,80px)}
+.card{
+  position:relative;
+  scroll-margin-top:calc(var(--nav-h) + 24px);
+  border-radius:var(--radius);
+  background:var(--glass);
+  border:1px solid var(--edge);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:
+    0 25px 50px -15px rgba(27,29,58,.22),
+    0 0 0 1px rgba(255,255,255,.4) inset,
+    0 0 40px -20px var(--ac);
+  padding:clamp(20px,3.2vw,32px);
+  overflow:hidden;
+  transition:box-shadow .5s ease,border-color .5s ease;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,var(--ac),transparent);
+  opacity:.7;
+}
+.card::after{
+  content:"";position:absolute;
+  width:340px;height:340px;right:-140px;top:-160px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--ac) 25%,transparent),transparent 68%);
+  filter:blur(28px);opacity:.45;pointer-events:none;
+  transition:opacity .5s ease;
+}
+.card.is-live{
+  border-color:color-mix(in srgb,var(--ac) 75%,transparent);
+  box-shadow:
+    0 30px 65px -18px color-mix(in srgb,var(--ac) 30%,transparent),
+    0 0 0 1px color-mix(in srgb,var(--ac) 40%,transparent) inset,
+    0 0 60px -20px var(--ac);
+}
+.card.is-live::after{opacity:.85}
+
+.card-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;position:relative;z-index:1}
+.badge{
+  flex:none;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+  font-family:var(--f-display);font-weight:800;font-size:1.05rem;
+  color:var(--ac);
+  background:color-mix(in srgb,var(--ac) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--ac) 48%,transparent);
+  box-shadow:0 4px 16px -6px var(--ac),inset 0 1px 0 rgba(255,255,255,.7);
+  text-shadow:0 0 10px color-mix(in srgb,var(--ac) 50%,transparent);
+}
+.card-titles{min-width:0;flex:1 1 auto}
+.card h2{
+  font-family:var(--f-display);
+  font-size:clamp(1.32rem,3.4vw,1.9rem);
+  font-weight:800;line-height:1.12;letter-spacing:-.01em;
+  margin:0 0 6px;color:var(--ink);
+}
+.card .aka{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  font-size:.78rem;color:var(--ink-faint);
+}
+.card .aka .tag{
+  font-family:var(--f-display);font-size:.6rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ac);
+  padding:3px 8px;border-radius:6px;
+  background:color-mix(in srgb,var(--ac) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);
+}
+
+.analogy{
+  position:relative;z-index:1;
+  display:flex;gap:13px;align-items:flex-start;
+  margin:0 0 20px;padding:14px 16px;
+  border-radius:14px;
+  background:rgba(210,218,242,.75);
+  border:1px solid var(--edge);
+  border-left:3px solid var(--ac);
+  font-size:clamp(.95rem,1.9vw,1.04rem);
+  color:var(--ink-soft);line-height:1.6;
+}
+.analogy .ic{flex:none;font-size:1.35rem;line-height:1.2;filter:saturate(1.1)}
+.analogy b{color:var(--ink);font-weight:600}
+.analogy .lead{color:var(--ac);font-weight:600}
+
+/* ---------- console: scope + controls ---------- */
+.console{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:clamp(14px,2vw,22px);
+  padding:clamp(14px,2.2vw,20px);
+  border-radius:18px;
+  background:rgba(205,213,238,.85);
+  border:1px solid var(--edge);
+  box-shadow:inset 0 2px 6px rgba(27,29,58,.12);
+}
+@media (max-width:880px){.console{grid-template-columns:1fr}}
+
+.scope-wrap{
+  position:relative;border-radius:13px;overflow:hidden;
+  background:
+    radial-gradient(120% 120% at 50% 0%,rgba(255,255,255,.6),transparent 70%),
+    rgba(195,203,230,.95);
+  border:1px solid var(--edge);
+  min-height:158px;
+}
+.scope{display:block;width:100%;height:158px}
+@media (max-width:880px){.scope{height:140px}.scope-wrap{min-height:140px}}
+.scope-tag{
+  position:absolute;left:11px;top:9px;
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--f-display);font-size:.54rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);
+  pointer-events:none;
+}
+.scope-tag i{
+  width:5px;height:5px;border-radius:50%;background:var(--ac);opacity:.8;
+}
+.card.is-live .scope-tag i{opacity:1;box-shadow:0 0 8px var(--ac)}
+.scope-read{
+  position:absolute;right:11px;bottom:9px;
+  font-family:var(--f-display);font-size:.56rem;font-weight:700;
+  letter-spacing:.1em;color:var(--ink-faint);pointer-events:none;
+}
+
+.controls{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+.play{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  min-height:56px;padding:14px 20px;border-radius:14px;
+  font-family:var(--f-display);font-size:.86rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;
+  background:linear-gradient(140deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000));
+  border:1px solid color-mix(in srgb,var(--ac) 80%,transparent);
+  box-shadow:0 8px 25px -10px var(--ac),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .16s ease,filter .25s ease,box-shadow .3s ease;
+  isolation:isolate;
+}
+.play:hover{filter:brightness(1.08)}
+.play:active{transform:scale(.985)}
+.play svg{width:19px;height:19px;flex:none}
+.play .ic-stop{display:none}
+.card.is-live .play .ic-play{display:none}
+.card.is-live .play .ic-stop{display:block}
+.card.is-live .play{
+  background:linear-gradient(140deg,#b83273,#8a4fd6);
+  border-color:rgba(184,50,115,.7);
+  color:#fff;
+  box-shadow:0 8px 25px -10px rgba(184,50,115,.7),inset 0 1px 0 rgba(255,255,255,.32);
+}
+.play-ring{
+  position:absolute;inset:-3px;border-radius:inherit;
+  border:2px solid var(--ac);opacity:0;pointer-events:none;
+  box-shadow:0 0 18px -2px var(--ac);
+}
+
+.sliders{display:flex;flex-direction:column;gap:13px}
+.slider-row{display:flex;flex-direction:column;gap:7px}
+.slider-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.slider-label{
+  font-size:.8rem;font-weight:600;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:7px;min-width:0;
+}
+.slider-label .k{
+  font-family:var(--f-display);font-size:.56rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ac);
+  padding:2px 6px;border-radius:5px;
+  background:color-mix(in srgb,var(--ac) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);
+  flex:none;
+}
+.slider-val{
+  font-family:var(--f-display);font-size:.74rem;font-weight:700;
+  color:var(--ac);font-variant-numeric:tabular-nums;flex:none;
+}
+.slider-ends{
+  display:flex;justify-content:space-between;gap:10px;
+  font-size:.68rem;color:var(--ink-faint);letter-spacing:.01em;
+  margin-top:-2px;
+}
+
+/* range input */
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:34px;background:transparent;cursor:pointer;margin:0;
+  touch-action:pan-y;
+}
+input[type="range"]::-webkit-slider-runnable-track{
+  height:8px;border-radius:99px;
+  background:
+    linear-gradient(90deg,color-mix(in srgb,var(--ac) 85%,#fff) 0%,var(--ac) var(--fill,50%),rgba(90,112,170,.35) var(--fill,50%));
+  box-shadow:inset 0 1px 3px rgba(27,29,58,.2);
+}
+input[type="range"]::-moz-range-track{
+  height:8px;border-radius:99px;background:rgba(90,112,170,.35);
+  box-shadow:inset 0 1px 3px rgba(27,29,58,.2);
+}
+input[type="range"]::-moz-range-progress{
+  height:8px;border-radius:99px;background:var(--ac);
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:24px;height:24px;margin-top:-8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--ac) 80%,#fff) 60%,var(--ac));
+  border:2px solid #fff;
+  box-shadow:0 2px 8px rgba(27,29,58,.3),0 0 12px color-mix(in srgb,var(--ac) 50%,transparent);
+  transition:transform .15s ease,box-shadow .2s ease;
+}
+input[type="range"]:hover::-webkit-slider-thumb{transform:scale(1.08)}
+input[type="range"]:active::-webkit-slider-thumb{
+  transform:scale(1.16);
+  box-shadow:0 3px 12px rgba(27,29,58,.35),0 0 18px var(--ac);
+}
+input[type="range"]::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;border:2px solid #fff;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--ac));
+  box-shadow:0 2px 8px rgba(27,29,58,.3);
+}
+
+.examples{
+  position:relative;z-index:1;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin-top:16px;font-size:.8rem;color:var(--ink-faint);
+}
+.examples .lbl{
+  font-family:var(--f-display);font-size:.56rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);
+  margin-right:2px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(210,218,242,.85);
+  border:1px solid var(--edge);
+  font-size:.78rem;color:var(--ink-soft);
+  transition:border-color .25s ease,color .25s ease,background .25s ease;
+}
+.chip:hover{border-color:color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ink);background:rgba(225,233,250,.95)}
+.chip svg{width:12px;height:12px;opacity:.7;flex:none}
+
+.how{
+  position:relative;z-index:1;
+  margin-top:14px;border-radius:14px;
+  border:1px solid var(--edge);
+  background:rgba(210,218,242,.7);
+}
+.how summary{
+  cursor:pointer;list-style:none;
+  display:flex;align-items:center;gap:10px;
+  padding:13px 16px;min-height:48px;
+  font-size:.83rem;font-weight:600;color:var(--ink-soft);
+}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{
+  content:"";flex:none;width:7px;height:7px;border-radius:2px;
+  background:var(--ac);transform:rotate(45deg);
+  box-shadow:0 0 8px var(--ac);
+  transition:transform .25s ease;
+}
+.how[open] summary::before{transform:rotate(135deg)}
+.how summary .plus{margin-left:auto;color:var(--ink-faint);font-size:1.1rem;line-height:1}
+.how[open] summary .plus{transform:rotate(45deg)}
+.how .body{padding:0 16px 16px;font-size:.9rem;color:var(--ink-soft);line-height:1.65}
+.how .body ol{margin:0;padding-left:1.15em}
+.how .body li{margin:.4em 0}
+.how .body li::marker{color:var(--ac);font-family:var(--f-display);font-weight:700}
+.how .body b{color:var(--ink)}
+.how .body a{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:10px;font-size:.82rem;font-weight:600;color:var(--ac);
+  border-bottom:1px solid color-mix(in srgb,var(--ac) 40%,transparent);
+  padding-bottom:1px;
+}
+
+.footer{
+  position:relative;z-index:2;
+  border-top:1px solid rgba(90,112,170,0.35);
+  padding:clamp(32px,5vw,52px) max(18px,env(safe-area-inset-right)) calc(clamp(32px,5vw,52px) + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  text-align:center;
+  background:rgba(215,222,245,.85);
+}
+.footer p{margin:0 auto;max-width:56ch;font-size:.86rem;color:var(--ink-faint);line-height:1.7}
+.footer .big{
+  font-family:var(--f-display);font-size:1rem;font-weight:700;letter-spacing:.06em;
+  color:var(--ink-soft);margin-bottom:10px;
+}
+.footer kbd{
+  font-family:var(--f-display);font-size:.72rem;
+  padding:2px 7px;border-radius:5px;
+  background:rgba(235,240,255,.9);border:1px solid var(--edge);color:var(--ink-soft);
+}
+
+.audio-boot{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:80;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:11px 18px;border-radius:999px;
+  background:rgba(215,222,245,.96);
+  border:1px solid rgba(61,99,216,.5);
+  box-shadow:0 10px 30px -12px rgba(61,99,216,.45);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:.8rem;color:var(--ink-soft);
+  max-width:calc(100vw - 32px);
+}
+.audio-boot svg{width:16px;height:16px;flex:none;color:var(--cyan)}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  :root{--nav-h:68px;--radius:18px}
+  .nav-inner{padding-top:9px;padding-bottom:9px}
+  .brand{display:none}
+  .pills{justify-content:flex-start;width:100%;padding-bottom:2px}
+  .pill{min-height:38px;padding:6px 11px;font-size:.72rem;gap:6px}
+  .dashboard-btn{min-height:38px;padding:6px 12px;font-size:.72rem;gap:5px}
+  .card-head{gap:12px}
+  .badge{width:46px;height:46px;border-radius:13px;font-size:.9rem}
+  .analogy{padding:12px 13px;gap:10px}
+  .analogy .ic{font-size:1.15rem}
+}
+@media (max-width:420px){
+  .brand span.brand-txt{display:none}
+  .examples .lbl{width:100%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+  }
+  .orb{filter:blur(60px)}
+}
+</style>
+</head>
+<body>
+
+<div class="orbs" aria-hidden="true">
+  <span class="orb orb-1" data-orb="0.05"></span>
+  <span class="orb orb-2" data-orb="-0.04"></span>
+  <span class="orb orb-3" data-orb="0.03"></span>
+  <span class="orb orb-4" data-orb="-0.055"></span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<a class="vh" href="#cards">Skip to the synthesis types</a>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3d63d8" stroke-width="2" stroke-linecap="round">
+          <path d="M2 12q2.5-7 5 0t5 0 5 0 5 0"/>
+        </svg>
+      </span>
+      <span class="brand-txt">Synthesis Types</span>
+    </div>
+    
+    <div class="nav-right">
+      <nav class="pills" id="pills" aria-label="Synthesis types">
+        <!-- pills injected by JS -->
+      </nav>
+      <a class="dashboard-btn" href="dashboard.html" aria-label="Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+          <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+    </div>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+    <div class="progress-fill" id="progressFill"></div>
+    <div class="progress-head" id="progressHead" aria-hidden="true">
+      <svg viewBox="0 0 26 22" preserveAspectRatio="none">
+        <path d="M1 11q2.6-7 5.2 0t5.2 0 5.2 0 5.2 0 3.2 0" fill="none" stroke="#3d63d8" stroke-width="2.1" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <span class="kicker"><i></i>Sound Design, Explained Simply</span>
+    <h1>Where Do Synth Sounds Come From?</h1>
+    <p class="sub">
+      Every beep, bass, laser and bell you've ever heard in a song or a game was <b>built from scratch by a computer</b>.
+      There are five main ways to build one. Scroll down and <b>actually hear each one</b> &mdash; then twist the knobs yourself.
+    </p>
+    <p class="hero-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 8.5a5 5 0 010 7"/></svg>
+      Headphones on? Even better. Tap any play button below.
+    </p>
+  </section>
+
+  <div class="stack" id="cards">
+    <!-- cards injected by JS -->
+  </div>
+</main>
+
+<footer class="footer">
+  <p class="big">You just built five sounds out of thin air.</p>
+  <p>
+    Every synth you'll ever touch is some mix of these five ideas &mdash; sculpt it, stack it, wobble it, morph it, or shatter it into dust.
+    Start with <kbd>Subtractive</kbd>, it's the friendliest. Then try the rest and listen for the difference.
+  </p>
+</footer>
+
+<div class="audio-boot" id="audioBoot" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+  <span>Tap anywhere to switch on the speakers</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  if (typeof window.gsap === "undefined") {
+    document.write('<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"><\/script>');
+    document.write('<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"><\/script>');
+  }
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasGSAP = typeof window.gsap !== "undefined";
+  const hasST = hasGSAP && typeof window.ScrollTrigger !== "undefined";
+  if (hasST) gsap.registerPlugin(ScrollTrigger);
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  const TYPES = [
+    {
+      id: "subtractive",
+      letter: "01",
+      name: "Subtractive Synthesis",
+      accent: "#3d63d8",
+      tag: "The Sculptor",
+      analogy: "Picture a giant block of clay that already hums with <b>every</b> sound at once. A saw-wave is exactly that: bright, buzzy, full of everything. You then <b>carve away</b> the parts you don't want with a filter, until only a warm, smooth bass is left.",
+      lead: "Start buzzy. Filter it down to warm.",
+      how: [
+        "An oscillator makes a <b>sawtooth</b> wave &mdash; bright, buzzy, packed with overtones.",
+        "A <b>low-pass filter</b> throws away the high frequencies, like a blanket over the top end.",
+        "Turning the <b>cutoff</b> down muffles it; adding <b>resonance</b> makes the filter whistle at the edge.",
+        "That's it. You're not adding sound &mdash; you're removing it."
+      ],
+      examples: [
+        { t: "Fat '80s pop basslines" },
+        { t: "Warm analog pads" },
+        { t: "The classic Moog lead" }
+      ],
+      link: "https://en.wikipedia.org/wiki/Subtractive_synthesis",
+      linkText: "Read about subtractive synthesis",
+      params: [
+        { key: "cutoff", label: "Filter Cutoff", k: "brightness", min: 180, max: 6000, step: 10, value: 2200, unit: "Hz", ends: ["Muffled", "Bright"] },
+        { key: "resonance", label: "Resonance", k: "whistle", min: 0.6, max: 18, step: 0.1, value: 2.5, unit: "Q", ends: ["Soft", "Whistly"] }
+      ]
+    },
+    {
+      id: "additive",
+      letter: "02",
+      name: "Additive Synthesis",
+      accent: "#c9801a",
+      tag: "The Stacker",
+      analogy: "One pure sine wave on its own is thin and plain, like a single whistle. Now stack a second one an octave up, then a third, then a fourth&hellip; the stack turns into a huge <b>church organ</b>. Additive builds big sounds by piling up simple ones.",
+      lead: "Stack pure waves until it sounds huge.",
+      how: [
+        "Start with one pure <b>sine</b> wave at the note's pitch.",
+        "Add a sine at 2&times;, 3&times;, 4&times; the pitch &mdash; these are called <b>harmonics</b>.",
+        "Each extra harmonic is quieter than the one before, so it blends instead of shouting.",
+        "Push the Harmonics slider up and hear the plain note turn into an organ."
+      ],
+      examples: [
+        { t: "Church & Hammond organs" },
+        { t: "Gospel drawbar chords" },
+        { t: "Cartoon 'sparkle' glissandos" }
+      ],
+      link: "https://en.wikipedia.org/wiki/Additive_synthesis",
+      linkText: "Read about additive synthesis",
+      params: [
+        { key: "harmonics", label: "Harmonics", k: "stack size", min: 1, max: 9, step: 1, value: 4, unit: "", ends: ["Plain", "Organ"] }
+      ]
+    },
+    {
+      id: "fm",
+      letter: "03",
+      name: "FM Synthesis",
+      accent: "#8a4fd6",
+      tag: "The Shaker",
+      analogy: "One wave grabs another wave and <b>shakes it super fast</b>. A gentle shake sounds like a soft electric piano. Shake it violently and the tone turns into a <b>metallic bell</b>, a robot voice, or a laser zap. This is how a lot of 90s game music got its bite.",
+      lead: "Wobble one wave with another.",
+      how: [
+        "There are two waves: the <b>carrier</b> (the one you hear) and the <b>modulator</b> (the shaker).",
+        "The modulator rapidly pushes the carrier's pitch up and down.",
+        "More <b>wobble amount</b> = more messy side-frequencies = more metallic and bell-like.",
+        "The <b>shake speed</b> decides whether it sounds glassy or crunchy."
+      ],
+      examples: [
+        { t: "Sega Genesis game music" },
+        { t: "DX7 electric piano" },
+        { t: "Sci-fi laser zaps" }
+      ],
+      link: "https://en.wikipedia.org/wiki/Frequency_modulation_synthesis",
+      linkText: "Read about FM synthesis",
+      params: [
+        { key: "wobble", label: "Wobble Amount", k: "modulation", min: 0, max: 10, step: 0.1, value: 1.6, unit: "", ends: ["Pure", "Metallic"] },
+        { key: "ratio", label: "Shake Speed", k: "modulator pitch", min: 0.5, max: 8, step: 0.1, value: 3.5, unit: "×", ends: ["Glassy", "Crunchy"] }
+      ]
+    },
+    {
+      id: "wavetable",
+      letter: "04",
+      name: "Wavetable Synthesis",
+      accent: "#2870c9",
+      tag: "The Shapeshifter",
+      analogy: "Imagine a flipbook of wave shapes. The synth keeps flipping through the pages, so the sound <b>morphs</b> as it plays &mdash; smooth one moment, jagged and gritty the next. It's the sound of a futuristic pad that never sits still.",
+      lead: "Morph the shape while it plays.",
+      how: [
+        "Instead of one fixed wave, the synth stores a <b>table</b> full of different shapes.",
+        "The <b>morph</b> control slides between them: smooth sine &rarr; buzzy saw &rarr; sharp square.",
+        "Because the shape changes continuously, the timbre evolves while the note is held.",
+        "That slow drift is why wavetables sound like modern film-score pads."
+      ],
+      examples: [
+        { t: "Modern film-score pads" },
+        { t: "Future bass supersaws" },
+        { t: "Evolving ambient textures" }
+      ],
+      link: "https://en.wikipedia.org/wiki/Wavetable_synthesis",
+      linkText: "Read about wavetable synthesis",
+      params: [
+        { key: "morph", label: "Wave Shape Morph", k: "shape", min: 0, max: 100, step: 1, value: 22, unit: "%", ends: ["Smooth sine", "Sharp square"] }
+      ]
+    },
+    {
+      id: "granular",
+      letter: "05",
+      name: "Granular Synthesis",
+      accent: "#b83273",
+      tag: "The Sprinkler",
+      analogy: "Take a sound, chop it into crumbs the size of a grain of sand, then sprinkle those crumbs back into the air like <b>glitter</b>. Each crumb is too short to have a pitch of its own &mdash; together they make a shimmering cloud of sound.",
+      lead: "Shred a sound into sparkly dust.",
+      how: [
+        "A recording is sliced into tiny pieces called <b>grains</b> &mdash; usually 20 to 100 milliseconds each.",
+        "Grains get scattered in time, pitch and stereo position.",
+        "Scatter them fast and they blur into a smooth cloud; scatter them slowly and you hear sparkles.",
+        "This is the sound of dreamy intros, ambient pads and sci-fi shimmer."
+      ],
+      examples: [
+        { t: "Dreamy ambient intros" },
+        { t: "Sci-fi shimmer effects" },
+        { t: "Lo-fi texture beds" }
+      ],
+      link: "https://en.wikipedia.org/wiki/Granular_synthesis",
+      linkText: "Read about granular synthesis",
+      params: [
+        { key: "scatter", label: "Grain Scatter", k: "density", min: 0, max: 100, step: 1, value: 45, unit: "%", ends: ["Slow sparkle", "Dense cloud"] },
+        { key: "size", label: "Grain Size", k: "length", min: 18, max: 140, step: 1, value: 55, unit: "ms", ends: ["Tiny", "Chunky"] }
+      ]
+    }
+  ];
+
+  const Audio = {
+    ctx: null,
+    master: null,
+    comp: null,
+    ready: false,
+
+    init() {
+      if (this.ctx) return this.ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+      this.comp = this.ctx.createDynamicsCompressor();
+      this.comp.threshold.value = -14;
+      this.comp.knee.value = 22;
+      this.comp.ratio.value = 5;
+      this.comp.attack.value = 0.004;
+      this.comp.release.value = 0.22;
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.0;
+      this.master.connect(this.comp);
+      this.comp.connect(this.ctx.destination);
+      this.ready = true;
+      return this.ctx;
+    },
+
+    async unlock() {
+      const ctx = this.init();
+      if (!ctx) return false;
+      if (ctx.state === "suspended") {
+        try { await ctx.resume(); } catch (e) {}
+      }
+      const ok = ctx.state === "running";
+      if (ok) {
+        this.master.gain.cancelScheduledValues(ctx.currentTime);
+        this.master.gain.setTargetAtTime(0.55, ctx.currentTime, 0.05);
+        const boot = $("#audioBoot");
+        if (boot) boot.hidden = true;
+      }
+      return ok;
+    },
+
+    set(param, value, time = 0.08) {
+      if (!this.ctx) return;
+      param.setTargetAtTime(value, this.ctx.currentTime, Math.max(0.005, time / 3));
+    }
+  };
+
+  const NOTE = 110;
+
+  const ENGINES = {
+    subtractive(ctx, analyser, p) {
+      const out = ctx.createGain();
+      out.gain.value = 0;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = p.cutoff;
+      filter.Q.value = p.resonance;
+
+      const o1 = ctx.createOscillator();
+      const o2 = ctx.createOscillator();
+      o1.type = "sawtooth";
+      o2.type = "sawtooth";
+      o1.frequency.value = NOTE;
+      o2.frequency.value = NOTE;
+      o2.detune.value = 9;
+
+      const sub = ctx.createOscillator();
+      sub.type = "sine";
+      sub.frequency.value = NOTE / 2;
+      const subGain = ctx.createGain();
+      subGain.gain.value = 0.34;
+
+      const mix = ctx.createGain();
+      mix.gain.value = 0.5;
+      o1.connect(mix); o2.connect(mix); sub.connect(subGain); subGain.connect(mix);
+      mix.connect(filter);
+      filter.connect(out);
+      out.connect(analyser);
+
+      const trem = ctx.createGain();
+      trem.gain.value = 0.82;
+      out.connect(trem);
+      trem.connect(analyser);
+
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      lfo.frequency.value = 1.9;
+      lfoGain.gain.value = 0.14;
+      lfo.connect(lfoGain); lfoGain.connect(trem.gain);
+
+      [o1, o2, sub, lfo].forEach(o => o.start());
+      out.gain.setTargetAtTime(0.5, ctx.currentTime, 0.06);
+
+      return {
+        set(key, v) {
+          if (key === "cutoff") Audio.set(filter.frequency, v);
+          if (key === "resonance") Audio.set(filter.Q, v);
+        },
+        stop() {
+          const t = ctx.currentTime;
+          out.gain.cancelScheduledValues(t);
+          out.gain.setTargetAtTime(0, t, 0.05);
+          [o1, o2, sub, lfo].forEach(o => { try { o.stop(t + 0.4); } catch (e) {} });
+          setTimeout(() => { try { trem.disconnect(); out.disconnect(); } catch (e) {} }, 600);
+        }
+      };
+    },
+
+    additive(ctx, analyser, p) {
+      const out = ctx.createGain();
+      out.gain.value = 0;
+      out.connect(analyser);
+
+      const HARMONICS = 9;
+      const partials = [];
+      for (let h = 1; h <= HARMONICS; h++) {
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = NOTE * 2 * h;
+        osc.detune.value = (h % 2 ? 2 : -2);
+        const g = ctx.createGain();
+        g.gain.value = 0;
+        osc.connect(g); g.connect(out);
+        osc.start();
+        partials.push({ osc, g, h });
+      }
+
+      const applyHarmonics = (count) => {
+        partials.forEach(({ g, h }) => {
+          const on = h <= count;
+          const level = on ? (h === 1 ? 0.3 : 0.26 / Math.pow(h, 1.15)) : 0;
+          Audio.set(g.gain, level, 0.12);
+        });
+      };
+      applyHarmonics(p.harmonics);
+
+      out.gain.setTargetAtTime(0.62, ctx.currentTime, 0.06);
+
+      const lfo = ctx.createOscillator();
+      const lg = ctx.createGain();
+      lfo.frequency.value = 0.55;
+      lg.gain.value = 0.1;
+      lfo.connect(lg); lg.connect(out.gain);
+      lfo.start();
+
+      return {
+        set(key, v) { if (key === "harmonics") applyHarmonics(Math.round(v)); },
+        stop() {
+          const t = ctx.currentTime;
+          out.gain.cancelScheduledValues(t);
+          out.gain.setTargetAtTime(0, t, 0.05);
+          partials.forEach(({ osc }) => { try { osc.stop(t + 0.4); } catch (e) {} });
+          try { lfo.stop(t + 0.4); } catch (e) {}
+          setTimeout(() => { try { out.disconnect(); } catch (e) {} }, 600);
+        }
+      };
+    },
+
+    fm(ctx, analyser, p) {
+      const out = ctx.createGain();
+      out.gain.value = 0;
+      out.connect(analyser);
+
+      const CARRIER = NOTE * 4;
+      const carrier = ctx.createOscillator();
+      carrier.type = "sine";
+      carrier.frequency.value = CARRIER;
+
+      const mod = ctx.createOscillator();
+      mod.type = "sine";
+      mod.frequency.value = CARRIER * p.ratio;
+
+      const modDepth = ctx.createGain();
+      modDepth.gain.value = CARRIER * p.wobble * 0.5;
+      mod.connect(modDepth);
+      modDepth.connect(carrier.frequency);
+
+      const carrierGain = ctx.createGain();
+      carrierGain.gain.value = 0.5;
+      carrier.connect(carrierGain);
+      carrierGain.connect(out);
+
+      const trem = ctx.createGain();
+      trem.gain.value = 0.75;
+      const lfo = ctx.createOscillator();
+      const lfoG = ctx.createGain();
+      lfo.frequency.value = 3.2;
+      lfoG.gain.value = 0.2;
+      lfo.connect(lfoG); lfoG.connect(trem.gain);
+
+      out.connect(trem);
+      trem.connect(analyser);
+
+      carrier.start(); mod.start(); lfo.start();
+      out.gain.setTargetAtTime(0.42, ctx.currentTime, 0.06);
+
+      return {
+        set(key, v) {
+          if (key === "wobble") Audio.set(modDepth.gain, CARRIER * v * 0.5);
+          if (key === "ratio") Audio.set(mod.frequency, CARRIER * v);
+        },
+        stop() {
+          const t = ctx.currentTime;
+          out.gain.cancelScheduledValues(t);
+          out.gain.setTargetAtTime(0, t, 0.05);
+          [carrier, mod, lfo].forEach(o => { try { o.stop(t + 0.4); } catch (e) {} });
+          setTimeout(() => { try { trem.disconnect(); out.disconnect(); } catch (e) {} }, 600);
+        }
+      };
+    },
+
+    wavetable(ctx, analyser, p) {
+      const out = ctx.createGain();
+      out.gain.value = 0;
+      out.connect(analyser);
+
+      const freq = NOTE * 2.5;
+      const mk = (type, gain) => {
+        const o = ctx.createOscillator();
+        o.type = type;
+        o.frequency.value = freq;
+        const g = ctx.createGain();
+        g.gain.value = gain;
+        o.connect(g); g.connect(out);
+        o.start();
+        return { o, g };
+      };
+      const sine = mk("sine", 0);
+      const saw = mk("sawtooth", 0);
+      const square = mk("square", 0);
+
+      const drift = ctx.createOscillator();
+      const driftG = ctx.createGain();
+      drift.frequency.value = 0.23;
+      driftG.gain.value = 7;
+      drift.connect(driftG);
+      [sine.o, saw.o, square.o].forEach(o => driftG.connect(o.detune));
+      drift.start();
+
+      const applyMorph = (pct) => {
+        const m = Math.max(0, Math.min(100, pct)) / 100;
+        let a, b, c;
+        if (m <= 0.5) { a = 1 - m * 2; b = m * 2; c = 0; }
+        else { a = 0; b = (1 - m) * 2; c = (m - 0.5) * 2; }
+        Audio.set(sine.g.gain, a * 0.34, 0.12);
+        Audio.set(saw.g.gain, b * 0.2, 0.12);
+        Audio.set(square.g.gain, c * 0.16, 0.12);
+      };
+      applyMorph(p.morph);
+
+      out.gain.setTargetAtTime(0.72, ctx.currentTime, 0.06);
+
+      let current = p.morph;
+      const breathe = () => {
+        const wobble = Math.sin(ctx.currentTime * 0.42) * 5;
+        applyMorph(current + wobble);
+      };
+      const breatheTimer = setInterval(breathe, 120);
+
+      return {
+        set(key, v) { if (key === "morph") { current = v; applyMorph(v); } },
+        stop() {
+          clearInterval(breatheTimer);
+          const t = ctx.currentTime;
+          out.gain.cancelScheduledValues(t);
+          out.gain.setTargetAtTime(0, t, 0.05);
+          [sine.o, saw.o, square.o, drift].forEach(o => { try { o.stop(t + 0.4); } catch (e) {} });
+          setTimeout(() => { try { out.disconnect(); } catch (e) {} }, 600);
+        }
+      };
+    },
+
+    granular(ctx, analyser, p) {
+      const out = ctx.createGain();
+      out.gain.value = 0;
+      out.connect(analyser);
+
+      const SCALE = [
+        523.25, 587.33, 659.25, 783.99, 880.00,
+        1046.50, 1174.66, 1318.51, 1567.98, 1760.00
+      ];
+
+      let scatter = p.scatter;
+      let grainSize = p.size / 1000;
+      let nextTime = ctx.currentTime + 0.05;
+      let alive = true;
+
+      const makeGrain = (when, freq, pan) => {
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const env = ctx.createGain();
+        const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        if (panner) panner.pan.value = pan;
+        env.gain.setValueAtTime(0, when);
+        env.gain.linearRampToValueAtTime(0.5, when + grainSize * 0.18);
+        env.gain.exponentialRampToValueAtTime(0.0008, when + grainSize);
+        osc.connect(env);
+        if (panner) { env.connect(panner); panner.connect(out); }
+        else env.connect(out);
+        osc.start(when);
+        osc.stop(when + grainSize + 0.02);
+        osc.onended = () => {
+          try { env.disconnect(); osc.disconnect(); if (panner) panner.disconnect(); } catch (e) {}
+        };
+      };
+
+      const tick = () => {
+        if (!alive) return;
+        const density = 3 + (scatter / 100) * 54;
+        const ahead = ctx.currentTime + 0.18;
+        let guard = 0;
+        while (nextTime < ahead && guard++ < 40) {
+          const spread = 0.15 + (scatter / 100) * 0.85;
+          const freq = SCALE[Math.floor(Math.random() * SCALE.length)];
+          const pan = (Math.random() * 2 - 1) * spread;
+          makeGrain(nextTime, freq, pan);
+          nextTime += 1 / density * (0.65 + Math.random() * 0.7);
+        }
+        if (nextTime < ctx.currentTime) nextTime = ctx.currentTime + 0.02;
+      };
+      const timer = setInterval(tick, 45);
+      tick();
+
+      out.gain.setTargetAtTime(0.85, ctx.currentTime, 0.06);
+
+      return {
+        set(key, v) {
+          if (key === "scatter") scatter = v;
+          if (key === "size") grainSize = v / 1000;
+        },
+        stop() {
+          alive = false;
+          clearInterval(timer);
+          const t = ctx.currentTime;
+          out.gain.cancelScheduledValues(t);
+          out.gain.setTargetAtTime(0, t, 0.07);
+          setTimeout(() => { try { out.disconnect(); } catch (e) {} }, 900);
+        }
+      };
+    }
+  };
+
+  const scopeVisible = new Set();
+
+  class Scope {
+    constructor(canvas, type) {
+      this.canvas = canvas;
+      this.ctx2d = canvas.getContext("2d");
+      this.type = type.id;
+      this.accent = type.accent;
+      this.analyser = null;
+      this.data = null;
+      this.smooth = null;
+      this.phase = Math.random() * 10;
+      this.raf = null;
+      this.running = false;
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.resize();
+      this.bindResize();
+    }
+
+    resize() {
+      const r = this.canvas.getBoundingClientRect();
+      if (!r.width) return;
+      this.w = r.width;
+      this.h = r.height;
+      this.canvas.width = Math.round(r.width * this.dpr);
+      this.canvas.height = Math.round(r.height * this.dpr);
+      this.ctx2d.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    }
+
+    bindResize() {
+      if (window.ResizeObserver) {
+        this.ro = new ResizeObserver(() => this.resize());
+        this.ro.observe(this.canvas.parentElement);
+      } else {
+        window.addEventListener("resize", () => this.resize());
+      }
+    }
+
+    attach(analyser) {
+      this.analyser = analyser;
+      this.data = new Uint8Array(analyser.fftSize);
+    }
+
+    detach() { this.analyser = null; }
+
+    idleWave(x, t) {
+      const p = x * Math.PI * 2;
+      switch (this.type) {
+        case "subtractive": {
+          const saw = 2 * ((t * 0.35 + x) % 1) - 1;
+          const warmth = 0.55 + 0.3 * Math.sin(t * 0.9);
+          return saw * warmth * 0.62;
+        }
+        case "additive": {
+          let v = 0;
+          for (let h = 1; h <= 5; h++) v += Math.sin(p * h + t * 0.8) / h;
+          return v * 0.42;
+        }
+        case "fm": {
+          const mod = Math.sin(p * 3 + t * 2.4) * 1.5;
+          return Math.sin(p + mod) * 0.6;
+        }
+        case "wavetable": {
+          const m = (Math.sin(t * 0.5) + 1) / 2;
+          const sine = Math.sin(p + t * 0.4);
+          const sq = Math.sign(Math.sin(p + t * 0.4));
+          return (sine * (1 - m) + sq * m) * 0.5;
+        }
+        case "granular": {
+          let v = 0;
+          for (let i = 0; i < 12; i++) {
+            const seed = i * 12.9898;
+            const gx = (Math.sin(seed) * 43758.5453) % 1;
+            const d = Math.abs(x - Math.abs(gx));
+            if (d < 0.06) v += Math.sin((d / 0.06) * Math.PI) * Math.sin(t * 6 + i * 2);
+          }
+          return v * 0.5;
+        }
+        default: return Math.sin(p + t);
+      }
+    }
+
+    loop() {
+      if (!this.running) return;
+      this.raf = requestAnimationFrame(() => this.loop());
+      if (!scopeVisible.has(this.canvas)) return;
+
+      const c = this.ctx2d;
+      const w = this.w, h = this.h;
+      if (!w || !h) return;
+      this.phase += 0.016;
+
+      c.clearRect(0, 0, w, h);
+
+      c.strokeStyle = "rgba(90,112,170,.25)";
+      c.lineWidth = 1;
+      c.beginPath();
+      for (let i = 1; i < 6; i++) {
+        const x = (w / 6) * i;
+        c.moveTo(x, 0); c.lineTo(x, h);
+      }
+      c.moveTo(0, h / 2); c.lineTo(w, h / 2);
+      c.stroke();
+
+      const N = 260;
+      const vals = new Float32Array(N);
+      const live = !!this.analyser;
+
+      if (live) {
+        this.analyser.getByteTimeDomainData(this.data);
+        const step = Math.max(1, Math.floor(this.data.length / N));
+        for (let i = 0; i < N; i++) {
+          vals[i] = (this.data[i * step] - 128) / 128;
+        }
+      } else {
+        for (let i = 0; i < N; i++) {
+          vals[i] = this.idleWave(i / (N - 1), this.phase) * 0.8;
+        }
+      }
+
+      if (!this.smooth || this.smooth.length !== N) this.smooth = new Float32Array(vals);
+      for (let i = 0; i < N; i++) {
+        this.smooth[i] += (vals[i] - this.smooth[i]) * (live ? 0.55 : 0.14);
+      }
+
+      let peak = 0.0001;
+      for (let i = 0; i < N; i++) {
+        const a = Math.abs(this.smooth[i]);
+        if (a > peak) peak = a;
+      }
+      const target = live ? 0.62 : 0.5;
+      const gain = Math.min(target / peak, 5.5);
+      this.gain = this.gain === undefined ? gain : this.gain + (gain - this.gain) * 0.08;
+
+      const amp = h * 0.38 * Math.max(0.85, this.gain);
+      const mid = h / 2;
+
+      c.lineJoin = "round";
+      c.lineCap = "round";
+      c.shadowBlur = live ? 16 : 9;
+      c.shadowColor = this.accent;
+      c.strokeStyle = this.accent;
+      c.globalAlpha = live ? 0.95 : 0.6;
+      c.lineWidth = live ? 2.2 : 1.8;
+      c.beginPath();
+      for (let i = 0; i < N; i++) {
+        const x = (i / (N - 1)) * w;
+        const y = mid - this.smooth[i] * amp;
+        i ? c.lineTo(x, y) : c.moveTo(x, y);
+      }
+      c.stroke();
+
+      const grad = c.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, this.accent + "33");
+      grad.addColorStop(0.5, this.accent + "12");
+      grad.addColorStop(1, this.accent + "00");
+      c.shadowBlur = 0;
+      c.globalAlpha = 1;
+      c.fillStyle = grad;
+      c.lineTo(w, mid);
+      c.lineTo(0, mid);
+      c.closePath();
+      c.fill();
+    }
+
+    start() {
+      if (this.running) return;
+      this.running = true;
+      this.loop();
+    }
+    stop() {
+      this.running = false;
+      if (this.raf) cancelAnimationFrame(this.raf);
+    }
+  }
+
+  const instances = [];
+
+  function sliderHTML(p) {
+    return '' +
+      '<div class="slider-row">' +
+        '<div class="slider-top">' +
+          '<label class="slider-label" for="sl-' + p.key + '"><span class="k">' + p.k + '</span>' + p.label + '</label>' +
+          '<output class="slider-val" id="out-' + p.key + '" for="sl-' + p.key + '">' + fmt(p) + '</output>' +
+        '</div>' +
+        '<input type="range" id="sl-' + p.key + '" data-param="' + p.key + '" ' +
+          'min="' + p.min + '" max="' + p.max + '" step="' + p.step + '" value="' + p.value + '" ' +
+          'aria-label="' + p.label + '">' +
+        '<div class="slider-ends"><span>' + p.ends[0] + '</span><span>' + p.ends[1] + '</span></div>' +
+      '</div>';
+  }
+
+  function fmt(p) {
+    const v = Number(p.value);
+    const shown = p.step < 1 ? v.toFixed(1) : Math.round(v);
+    return shown + (p.unit ? "\u2009" + p.unit : "");
+  }
+
+  function cardHTML(t, i) {
+    return '' +
+    '<section class="card" id="sec-' + t.id + '" data-id="' + t.id + '" data-index="' + i + '" ' +
+      'style="--ac:' + t.accent + '" aria-labelledby="h-' + t.id + '">' +
+      '<div class="card-head">' +
+        '<div class="badge" aria-hidden="true">' + t.letter + '</div>' +
+        '<div class="card-titles">' +
+          '<h2 id="h-' + t.id + '">' + t.name + '</h2>' +
+          '<div class="aka"><span class="tag">' + t.tag + '</span><span>' + t.lead + '</span></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<p class="analogy"><span class="ic" aria-hidden="true">' + analogyIcon(t.id) + '</span>' +
+        '<span>' + t.analogy + '</span></p>' +
+
+      '<div class="console">' +
+        '<div class="scope-wrap">' +
+          '<canvas class="scope" data-scope aria-hidden="true"></canvas>' +
+          '<span class="scope-tag"><i></i>live waveform</span>' +
+          '<span class="scope-read" data-read>idle</span>' +
+        '</div>' +
+        '<div class="controls">' +
+          '<button class="play" type="button" data-play aria-pressed="false">' +
+            '<span class="play-ring" aria-hidden="true"></span>' +
+            '<svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' +
+            '<svg class="ic-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>' +
+            '<span data-play-label>Play Demo Sound</span>' +
+          '</button>' +
+          '<div class="sliders">' + t.params.map(sliderHTML).join("") + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="examples"><span class="lbl">You hear it in</span>' +
+        t.examples.map(e => '<span class="chip">' + e.t + '</span>').join("") +
+      '</div>' +
+
+      '<details class="how">' +
+        '<summary>How it actually works<span class="plus" aria-hidden="true">+</span></summary>' +
+        '<div class="body"><ol>' + t.how.map(s => "<li>" + s + "</li>").join("") + '</ol>' +
+          '<a href="' + t.link + '" target="_blank" rel="noopener noreferrer">' + t.linkText +
+            '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>' +
+          '</a>' +
+        '</div>' +
+      '</details>' +
+    '</section>';
+  }
+
+  function analogyIcon(id) {
+    const icons = {
+      subtractive: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3d63d8" stroke-width="1.7" stroke-linecap="round"><path d="M4 20l7-7 3 3-7 7z"/><path d="M14 12l5.5-5.5a2.1 2.1 0 00-3-3L11 9"/><path d="M17 3l4 4"/></svg>',
+      additive: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#c9801a" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M3 12h18"/><path d="M6 6l12 12M18 6L6 18" opacity=".45"/></svg>',
+      fm: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#8a4fd6" stroke-width="1.7" stroke-linecap="round"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/><path d="M2 19h20" opacity=".4"/></svg>',
+      wavetable: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#2870c9" stroke-width="1.7" stroke-linecap="round"><path d="M2 9c3-5 5-5 8 0s5 5 8 0"/><path d="M2 16h4l2-4 2 8 2-8 2 4h6" opacity=".7"/></svg>',
+      granular: '<svg viewBox="0 0 24 24" width="26" height="26" fill="#b83273"><circle cx="6" cy="8" r="1.7"/><circle cx="12" cy="5" r="1.2"/><circle cx="18" cy="9" r="1.6"/><circle cx="9" cy="14" r="1.1"/><circle cx="15" cy="16" r="1.7"/><circle cx="5" cy="18" r="1.3"/><circle cx="20" cy="17" r="1.1"/></svg>'
+    };
+    return icons[id] || "";
+  }
+
+  function paintSlider(input) {
+    const min = +input.min, max = +input.max, v = +input.value;
+    const pct = ((v - min) / (max - min)) * 100;
+    input.style.setProperty("--fill", pct + "%");
+  }
+
+  function build() {
+    const stack = $("#cards");
+    stack.innerHTML = TYPES.map(cardHTML).join("");
+
+    TYPES.forEach((t, i) => {
+      const el = $("#sec-" + t.id);
+      const inst = {
+        type: t, el, index: i,
+        params: {},
+        playing: false,
+        engine: null,
+        analyser: null,
+        scope: new Scope($("[data-scope]", el), t)
+      };
+      t.params.forEach(p => { inst.params[p.key] = p.value; });
+
+      $$("input[type=range]", el).forEach(input => {
+        paintSlider(input);
+        const key = input.dataset.param;
+        const def = t.params.find(p => p.key === key);
+        const out = $("#out-" + key, el);
+        input.addEventListener("input", () => {
+          paintSlider(input);
+          def.value = +input.value;
+          inst.params[key] = +input.value;
+          if (out) out.textContent = fmt(def);
+          if (inst.engine) inst.engine.set(key, +input.value);
+          pokeRead(inst);
+        });
+      });
+
+      $("[data-play]", el).addEventListener("click", () => toggle(inst));
+
+      instances.push(inst);
+    });
+
+    $("#pills").innerHTML = TYPES.map((t, i) =>
+      '<a class="pill" href="#sec-' + t.id + '" data-pill="' + t.id + '" style="--ac:' + t.accent + '">' +
+        '<span class="dot"></span>' + t.name.replace(" Synthesis", "") +
+      '</a>'
+    ).join("");
+
+    $$(".pill").forEach(pill => {
+      pill.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = $("#sec-" + pill.dataset.pill);
+        if (!target) return;
+        const navH = $("#nav").offsetHeight || 76;
+        const top = target.getBoundingClientRect().top + window.scrollY - navH - 14;
+        window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    });
+  }
+
+  let activeInst = null;
+
+  async function toggle(inst) {
+    if (inst.playing) { stop(inst); return; }
+    const ok = await Audio.unlock();
+    if (!ok) { flashRead(inst, "audio blocked"); return; }
+    const ctx = Audio.ctx;
+    if (activeInst && activeInst !== inst) stop(activeInst);
+
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.75;
+    analyser.connect(Audio.master);
+
+    inst.analyser = analyser;
+    inst.scope.attach(analyser);
+    inst.engine = ENGINES[inst.type.id](ctx, analyser, inst.params);
+
+    inst.playing = true;
+    activeInst = inst;
+    inst.el.classList.add("is-live");
+    const btn = $("[data-play]", inst.el);
+    btn.setAttribute("aria-pressed", "true");
+    const label = $("[data-play-label]", inst.el);
+    if (label) label.textContent = "Stop Sound";
+
+    pulseRing(inst);
+    if (hasGSAP && !reduceMotion) {
+      gsap.fromTo(inst.el, { boxShadow: "0 0 0 0px rgba(255,255,255,0)" },
+        { boxShadow: "0 30px 70px -40px rgba(0,0,0,.95), 0 0 90px -18px " + inst.type.accent, duration: .6, ease: "power2.out" });
+    }
+    flashRead(inst, "playing");
+  }
+
+  function stop(inst) {
+    if (!inst.playing) return;
+    inst.playing = false;
+    if (activeInst === inst) activeInst = null;
+    if (inst.engine) { try { inst.engine.stop(); } catch (e) {} inst.engine = null; }
+    if (inst.analyser) {
+      try { inst.analyser.disconnect(); } catch (e) {}
+      inst.analyser = null;
+    }
+    inst.scope.detach();
+    inst.el.classList.remove("is-live");
+    const btn = $("[data-play]", inst.el);
+    btn.setAttribute("aria-pressed", "false");
+    const label = $("[data-play-label]", inst.el);
+    if (label) label.textContent = "Play Demo Sound";
+    const ring = $(".play-ring", inst.el);
+    if (hasGSAP && ring) {
+      gsap.killTweensOf(ring);
+      gsap.set(ring, { opacity: 0, scale: 1 });
+    }
+    flashRead(inst, "idle");
+  }
+
+  function pulseRing(inst) {
+    const ring = $(".play-ring", inst.el);
+    if (!ring || !hasGSAP || reduceMotion) return;
+    gsap.killTweensOf(ring);
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: .15 });
+    tl.fromTo(ring, { opacity: .85, scale: 1 }, { opacity: 0, scale: 1.16, duration: 1.15, ease: "power1.out" });
+  }
+
+  let readTimer = null;
+  function flashRead(inst, text) {
+    const r = $("[data-read]", inst.el);
+    if (!r) return;
+    r.textContent = text;
+    clearTimeout(readTimer);
+  }
+
+  function pokeRead(inst) {
+    const r = $("[data-read]", inst.el);
+    if (!r) return;
+    r.textContent = inst.playing ? "live · tweaking" : "preview";
+    clearTimeout(readTimer);
+    readTimer = setTimeout(() => {
+      if (r) r.textContent = inst.playing ? "playing" : "idle";
+    }, 1200);
+  }
+
+  function setActivePill(id) {
+    $$(".pill").forEach(p => {
+      const on = p.dataset.pill === id;
+      p.setAttribute("aria-current", on ? "true" : "false");
+      if (on && p.parentElement) {
+        const box = p.parentElement;
+        const left = p.offsetLeft - box.clientWidth / 2 + p.offsetWidth / 2;
+        if (box.scrollWidth > box.clientWidth) {
+          box.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      }
+    });
+  }
+
+  function initProgress() {
+    const fill = $("#progressFill");
+    const head = $("#progressHead");
+    const bar = $("#progress");
+    const apply = (pct) => {
+      fill.style.width = pct + "%";
+      head.style.left = pct + "%";
+      bar.setAttribute("aria-valuenow", Math.round(pct));
+    };
+
+    if (hasST) {
+      ScrollTrigger.create({
+        start: 0,
+        end: "max",
+        onUpdate: (self) => apply(self.progress * 100),
+        onRefresh: (self) => apply(self.progress * 100)
+      });
+    } else {
+      const onScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        apply(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      onScroll();
+    }
+
+    const wave = $("#progressHead path");
+    if (wave && !reduceMotion) {
+      wave.style.strokeDasharray = "5 3";
+      let off = 0;
+      const tick = () => {
+        off -= 0.35;
+        wave.style.strokeDashoffset = off + "px";
+        requestAnimationFrame(tick);
+      };
+      tick();
+    }
+  }
+
+  function initScrollSpy() {
+    if (hasST) {
+      instances.forEach(inst => {
+        ScrollTrigger.create({
+          trigger: inst.el,
+          start: "top 62%",
+          end: "bottom 38%",
+          onToggle: (self) => { if (self.isActive) setActivePill(inst.type.id); }
+        });
+      });
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) setActivePill(e.target.dataset.id);
+        });
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      instances.forEach(i => io.observe(i.el));
+    }
+
+    instances.forEach(inst => {
+      inst.el.addEventListener("focusin", () => setActivePill(inst.type.id));
+    });
+  }
+
+  function initEntrance() {
+    if (!hasGSAP || reduceMotion) {
+      gsapSetVisibleFallback();
+      return;
+    }
+    gsap.from(".hero > *", {
+      y: 26, opacity: 0, duration: .8, stagger: .1, ease: "power3.out"
+    });
+
+    instances.forEach(inst => {
+      gsap.from(inst.el, {
+        y: 64, opacity: 0, scale: .985, duration: .9, ease: "power3.out",
+        scrollTrigger: { trigger: inst.el, start: "top 86%", once: true }
+      });
+      gsap.from($$(".analogy, .console, .examples, .how", inst.el), {
+        y: 22, opacity: 0, duration: .6, stagger: .07, ease: "power2.out",
+        scrollTrigger: { trigger: inst.el, start: "top 76%", once: true }
+      });
+    });
+
+    let guardRuns = 0;
+    const guard = setInterval(() => {
+      guardRuns++;
+      $$(".card").forEach(el => {
+        const r = el.getBoundingClientRect();
+        const onScreen = r.top < window.innerHeight * 0.92 && r.bottom > 0;
+        if (onScreen && parseFloat(getComputedStyle(el).opacity) < 0.9) {
+          gsap.set(el, { opacity: 1, y: 0, scale: 1 });
+        }
+      });
+      if (guardRuns > 40) clearInterval(guard);
+    }, 250);
+    window.addEventListener("load", () => { if (hasST) ScrollTrigger.refresh(); });
+
+    $$(".orb").forEach(orb => {
+      const speed = parseFloat(orb.dataset.orb || "0.04");
+      gsap.to(orb, {
+        y: window.innerHeight * speed * 8,
+        ease: "none",
+        scrollTrigger: { start: 0, end: "max", scrub: 1 }
+      });
+    });
+  }
+
+  function gsapSetVisibleFallback() {
+    $$(".card, .hero > *").forEach(el => { el.style.opacity = "1"; el.style.transform = "none"; });
+  }
+
+  function initScopeVisibility() {
+    if (!window.IntersectionObserver) {
+      instances.forEach(i => scopeVisible.add($("[data-scope]", i.el)));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        const cv = e.target;
+        e.isIntersecting ? scopeVisible.add(cv) : scopeVisible.delete(cv);
+      });
+    }, { rootMargin: "120px 0px" });
+    instances.forEach(i => io.observe($("[data-scope]", i.el)));
+  }
+
+  function boot() {
+    build();
+
+    instances.forEach(i => i.scope.start());
+    initScopeVisibility();
+    initProgress();
+    initScrollSpy();
+    initEntrance();
+    setActivePill(TYPES[0].id);
+
+    if (hasST) {
+      window.addEventListener("load", () => ScrollTrigger.refresh());
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => ScrollTrigger.refresh()).catch(() => {});
+      }
+    }
+
+    const unlockOnce = () => {
+      Audio.unlock();
+      window.removeEventListener("pointerdown", unlockOnce);
+      window.removeEventListener("keydown", unlockOnce);
+    };
+    window.addEventListener("pointerdown", unlockOnce, { once: true });
+    window.addEventListener("keydown", unlockOnce, { once: true });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && activeInst) stop(activeInst);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeInst) stop(activeInst);
+    });
+
+    setTimeout(() => {
+      const boot = $("#audioBoot");
+      if (boot && Audio.ctx && Audio.ctx.state !== "running") boot.hidden = false;
+    }, 900);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

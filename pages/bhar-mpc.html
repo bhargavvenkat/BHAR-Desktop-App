@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHAR MPC — Real-Time Web Beatmaking Workstation</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../css/bhar-mpc.css" />
+
+  <!-- GSAP 3 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <!-- Workstation Engine -->
+  <script src="../js/bhar-mpc.js" defer></script>
+</head>
+<body>
+  <!-- Ambient Aurora Glows -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-orb aurora-orb--violet"></div>
+    <div class="aurora-orb aurora-orb--cyan"></div>
+    <div class="aurora-orb aurora-orb--crimson"></div>
+  </div>
+
+  <main class="workstation-shell">
+    <section class="mpc-chassis" id="mpc-chassis" aria-label="BHAR MPC Beatmaking Workstation">
+      <!-- ================================================================
+           LEFT CONTROL DECK (~32% Width)
+           ================================================================ -->
+      <aside class="control-deck" aria-label="Hardware Control Deck">
+        <!-- 1. Header: Brand, USB MIDI & Kit Selector + User Kit Save -->
+        <header class="glass-panel deck-header gsap-deck-item">
+          <div class="brand-row">
+            <div class="brand-identity">
+              <div class="brand-mark" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="brand-title-group">
+                <h1>BHAR MPC</h1>
+                <p class="brand-subtitle">MK3 Studio Workstation</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="midi-connect-btn"
+              class="midi-btn"
+              title="Connect USB MIDI Class Compliant Controller"
+            >
+              <span class="midi-led" id="midi-led"></span>
+              <span class="midi-label" id="midi-label">USB MIDI: Disconnected</span>
+            </button>
+          </div>
+
+          <div class="kit-selector-row">
+            <label for="kit-select" class="field-tag">Kit</label>
+            <div class="select-wrap">
+              <select id="kit-select" class="kit-select" aria-label="Select Drum Kit">
+                <option value="acoustic-studio">Acoustic Studio Kit</option>
+                <option value="electronic-club">Electronic 808/909 Kit</option>
+                <option value="hybrid-fusion">Hybrid Fusion Kit</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+            <button
+              type="button"
+              id="btn-save-kit"
+              class="kit-action-btn"
+              title="Save current pads, custom samples & tempo as a User Kit"
+              aria-label="Save User Kit"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              <span>Save</span>
+            </button>
+            <button
+              type="button"
+              id="btn-delete-kit"
+              class="kit-action-btn kit-action-btn--danger"
+              title="Delete selected User Kit"
+              aria-label="Delete User Kit"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- 2. Mini OLED Glass Readout -->
+        <section class="oled-panel gsap-deck-item" id="oled-display" aria-label="OLED Status Display">
+          <div class="oled-top-bar">
+            <span id="oled-kit-name">ACOUSTIC STUDIO KIT</span>
+            <span class="oled-status-pill" id="oled-mode-pill">READY</span>
+          </div>
+
+          <div class="oled-main-readout">
+            <span class="oled-pad-id" id="oled-pad">PAD 01</span>
+            <span class="oled-sample-name" id="oled-sample">Acoustic Kick</span>
+          </div>
+
+          <div class="oled-velocity-row">
+            <span class="oled-vel-label" id="oled-vel">VEL 118</span>
+            <div class="oled-vel-track">
+              <div class="oled-vel-fill" id="oled-vel-bar"></div>
+            </div>
+          </div>
+
+          <div class="oled-meta-grid">
+            <div class="oled-meta-cell">
+              <span class="oled-meta-key">TEMPO</span>
+              <span class="oled-meta-val" id="oled-bpm">96 BPM</span>
+            </div>
+            <div class="oled-meta-cell">
+              <span class="oled-meta-key">SIG</span>
+              <span class="oled-meta-val" id="oled-timesig">4/4</span>
+            </div>
+            <div class="oled-meta-cell">
+              <span class="oled-meta-key">STRIP</span>
+              <span class="oled-meta-val oled-meta-val--accent" id="oled-strip-mode">PITCH</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Tempo, Tap, Metronome & Editable Time Signature -->
+        <section class="glass-panel tempo-panel gsap-deck-item" aria-label="Tempo and Time Signature">
+          <div class="section-heading-row">
+            <span class="section-label">Tempo &amp; Clock</span>
+            <div class="beat-leds" id="beat-leds" aria-label="Metronome Beat Indicators">
+              <span class="beat-led is-downbeat"></span>
+              <span class="beat-led"></span>
+              <span class="beat-led"></span>
+              <span class="beat-led"></span>
+            </div>
+          </div>
+
+          <div class="tempo-controls-grid">
+            <div class="bpm-encoder-box" title="Drag vertically or type BPM (40–240)">
+              <button type="button" class="bpm-step-btn" id="bpm-dec" aria-label="Decrease BPM">−</button>
+              <div class="bpm-readout-wrap" id="bpm-drag-zone">
+                <input
+                  type="number"
+                  id="bpm-input"
+                  class="bpm-input"
+                  min="40"
+                  max="240"
+                  value="96"
+                  aria-label="BPM Value"
+                />
+                <span class="bpm-unit">BPM · DRAG</span>
+              </div>
+              <button type="button" class="bpm-step-btn" id="bpm-inc" aria-label="Increase BPM">+</button>
+            </div>
+
+            <div class="tempo-right-stack">
+              <button type="button" class="hw-btn" id="tap-tempo-btn" title="Tap repeatedly to set BPM">
+                Tap
+              </button>
+              <button
+                type="button"
+                class="hw-btn hw-btn--amber"
+                id="metronome-btn"
+                aria-pressed="false"
+                title="Toggle Metronome Click"
+              >
+                Click
+              </button>
+            </div>
+          </div>
+
+          <div class="timesig-row">
+            <span class="field-tag">Time Sig</span>
+            <div class="timesig-editor" title="Edit numerator (beats) and denominator (note value)">
+              <button type="button" class="ts-step-btn" id="ts-num-dec" aria-label="Decrease beats per bar">−</button>
+              <input
+                type="number"
+                id="timesig-num"
+                class="ts-input"
+                min="1"
+                max="32"
+                value="4"
+                aria-label="Time Signature Numerator"
+              />
+              <button type="button" class="ts-step-btn" id="ts-num-inc" aria-label="Increase beats per bar">+</button>
+              <span class="ts-slash">/</span>
+              <input
+                type="number"
+                id="timesig-den"
+                class="ts-input"
+                min="1"
+                max="32"
+                value="4"
+                aria-label="Time Signature Denominator"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Touch Smart Strip -->
+        <section class="glass-panel smartstrip-panel gsap-deck-item" aria-label="Touch Smart Strip">
+          <div class="section-heading-row">
+            <span class="section-label">Smart Strip</span>
+            <span class="strip-value-badge" id="strip-value-badge">0.0 st</span>
+          </div>
+
+          <div class="strip-mode-tabs" id="strip-mode-tabs" role="tablist" aria-label="Smart Strip Mode">
+            <button type="button" class="strip-mode-btn is-active" data-mode="pitch">Pitch</button>
+            <button type="button" class="strip-mode-btn" data-mode="mod">Mod</button>
+            <button type="button" class="strip-mode-btn" data-mode="perform">Perform FX</button>
+            <button type="button" class="strip-mode-btn" data-mode="notes">Notes</button>
+          </div>
+
+          <div
+            class="smart-strip-ribbon"
+            id="smart-strip"
+            role="slider"
+            aria-label="Touch Smart Strip Ribbon"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+            tabindex="0"
+          >
+            <div class="strip-led-array" id="strip-led-array"></div>
+            <div class="strip-cursor" id="strip-cursor"></div>
+          </div>
+        </section>
+
+        <!-- 5. Transport & Pad Utility Controls -->
+        <section class="glass-panel transport-panel gsap-deck-item" aria-label="Transport and Pad Utilities">
+          <div class="section-heading-row">
+            <span class="section-label">Transport &amp; Pad Control</span>
+            <div class="transport-meta-right">
+              <button
+                type="button"
+                class="rate-pill is-active"
+                id="btn-count-in"
+                aria-pressed="true"
+                title="Play a 1-bar count-in before recording starts"
+              >
+                Count-In
+              </button>
+              <span class="field-tag" id="bar-beat-readout">BAR 1.1</span>
+            </div>
+          </div>
+
+          <div class="transport-primary-row">
+            <button type="button" class="hw-btn hw-btn--tall hw-btn--lime" id="btn-play" aria-pressed="false">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8V4z" /></svg>
+              Play
+            </button>
+            <button type="button" class="hw-btn hw-btn--tall hw-btn--crimson" id="btn-rec" aria-pressed="false">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7" /></svg>
+              Rec
+            </button>
+            <button type="button" class="hw-btn hw-btn--tall" id="btn-stop">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2" /></svg>
+              Stop
+            </button>
+            <button type="button" class="hw-btn hw-btn--tall is-active" id="btn-loop" aria-pressed="true">
+              Loop
+            </button>
+          </div>
+
+          <div class="utility-grid">
+            <button type="button" class="hw-btn" id="btn-fixed-vel" aria-pressed="false">Fixed Vel</button>
+            <button type="button" class="hw-btn" id="btn-note-repeat" aria-pressed="false">Note Repeat</button>
+            <button type="button" class="hw-btn hw-btn--crimson" id="btn-mute" aria-pressed="false">Mute/Choke</button>
+            <button type="button" class="hw-btn hw-btn--lime" id="btn-solo" aria-pressed="false">Solo</button>
+            <button type="button" class="hw-btn hw-btn--amber" id="btn-clear-pad">Clear Pad</button>
+            <button type="button" class="hw-btn hw-btn--violet" id="btn-demo-beat" title="Load starter groove for current kit">Groove</button>
+          </div>
+
+          <div class="note-repeat-row">
+            <span class="field-tag">Repeat Rate</span>
+            <div class="repeat-rates" id="repeat-rates">
+              <button type="button" class="rate-pill" data-div="1">1/4</button>
+              <button type="button" class="rate-pill" data-div="2">1/8</button>
+              <button type="button" class="rate-pill is-active" data-div="4">1/16</button>
+              <button type="button" class="rate-pill" data-div="8">1/32</button>
+            </div>
+          </div>
+
+          <div class="take-bar" id="take-bar" hidden>
+            <span class="take-info" id="take-info">Take ready</span>
+            <div class="take-actions">
+              <button type="button" class="rate-pill is-active" id="btn-play-take">Play Take</button>
+              <button type="button" class="rate-pill" id="btn-download-take">Save Audio</button>
+            </div>
+          </div>
+
+          <div class="status-toast" id="status-toast">
+            Engine armed · Click, tap, QWERTY, or drop WAV/MP3/OGG/FLAC onto any pad
+          </div>
+        </section>
+      </aside>
+
+      <!-- ================================================================
+           RIGHT PERFORMANCE GRID (~68% Width, Full Height 4x4 Matrix)
+           ================================================================ -->
+      <section class="performance-deck" aria-label="16-Pad Performance Grid">
+        <!-- 4x4 Velocity-Sensitive Matrix (Ordered bottom-to-top: Pad 1 bottom-left -> Pad 16 top-right) -->
+        <div class="pad-matrix" id="pad-matrix" role="grid" aria-label="16 Velocity-Sensitive Pads">
+          <!-- Row 4 (Top): Pads 13, 14, 15, 16 -->
+          <div class="mpc-pad" data-pad="13" data-color="cyan" tabindex="0" role="gridcell" aria-label="Pad 13">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">1</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 13" aria-label="Import audio sample for Pad 13">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">13</span>
+              <span class="pad-sample-label">Ride Bell</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="14" data-color="violet" tabindex="0" role="gridcell" aria-label="Pad 14">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">2</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 14" aria-label="Import audio sample for Pad 14">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">14</span>
+              <span class="pad-sample-label">Tambourine</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="15" data-color="violet" tabindex="0" role="gridcell" aria-label="Pad 15">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">3</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 15" aria-label="Import audio sample for Pad 15">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">15</span>
+              <span class="pad-sample-label">Shaker</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="16" data-color="amber" tabindex="0" role="gridcell" aria-label="Pad 16">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">4</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 16" aria-label="Import audio sample for Pad 16">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">16</span>
+              <span class="pad-sample-label">Cowbell</span>
+            </div>
+          </div>
+
+          <!-- Row 3: Pads 9, 10, 11, 12 -->
+          <div class="mpc-pad" data-pad="9" data-color="lime" tabindex="0" role="gridcell" aria-label="Pad 9">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">Q</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 9" aria-label="Import audio sample for Pad 9">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">9</span>
+              <span class="pad-sample-label">Low Tom</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="10" data-color="lime" tabindex="0" role="gridcell" aria-label="Pad 10">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">W</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 10" aria-label="Import audio sample for Pad 10">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">10</span>
+              <span class="pad-sample-label">Mid Tom</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="11" data-color="lime" tabindex="0" role="gridcell" aria-label="Pad 11">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">E</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 11" aria-label="Import audio sample for Pad 11">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">11</span>
+              <span class="pad-sample-label">High Tom</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="12" data-color="cyan" tabindex="0" role="gridcell" aria-label="Pad 12">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">R</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 12" aria-label="Import audio sample for Pad 12">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">12</span>
+              <span class="pad-sample-label">Crash Cymbal</span>
+            </div>
+          </div>
+
+          <!-- Row 2: Pads 5, 6, 7, 8 -->
+          <div class="mpc-pad" data-pad="5" data-color="cyan" tabindex="0" role="gridcell" aria-label="Pad 5">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">A</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 5" aria-label="Import audio sample for Pad 5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">5</span>
+              <span class="pad-sample-label">Closed Hat</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="6" data-color="cyan" tabindex="0" role="gridcell" aria-label="Pad 6">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">S</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 6" aria-label="Import audio sample for Pad 6">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">6</span>
+              <span class="pad-sample-label">Pedal Hat</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="7" data-color="cyan" tabindex="0" role="gridcell" aria-label="Pad 7">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">D</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 7" aria-label="Import audio sample for Pad 7">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">7</span>
+              <span class="pad-sample-label">Open Hat</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="8" data-color="violet" tabindex="0" role="gridcell" aria-label="Pad 8">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">F</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 8" aria-label="Import audio sample for Pad 8">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">8</span>
+              <span class="pad-sample-label">Studio Clap</span>
+            </div>
+          </div>
+
+          <!-- Row 1 (Bottom): Pads 1, 2, 3, 4 -->
+          <div class="mpc-pad is-selected" data-pad="1" data-color="crimson" tabindex="0" role="gridcell" aria-label="Pad 1">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">Z</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 1" aria-label="Import audio sample for Pad 1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">1</span>
+              <span class="pad-sample-label">Acoustic Kick</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="2" data-color="amber" tabindex="0" role="gridcell" aria-label="Pad 2">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">X</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 2" aria-label="Import audio sample for Pad 2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">2</span>
+              <span class="pad-sample-label">Studio Snare</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="3" data-color="amber" tabindex="0" role="gridcell" aria-label="Pad 3">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">C</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 3" aria-label="Import audio sample for Pad 3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">3</span>
+              <span class="pad-sample-label">Rimshot</span>
+            </div>
+          </div>
+
+          <div class="mpc-pad" data-pad="4" data-color="amber" tabindex="0" role="gridcell" aria-label="Pad 4">
+            <div class="pad-top">
+              <div class="pad-badges-left">
+                <span class="pad-key-badge">V</span>
+                <span class="pad-state-flag pad-state-flag--mute">M</span>
+                <span class="pad-state-flag pad-state-flag--solo">S</span>
+                <span class="pad-state-flag pad-state-flag--custom">WAV</span>
+              </div>
+              <button type="button" class="pad-upload-btn" title="Load sample to Pad 4" aria-label="Import audio sample for Pad 4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <input type="file" class="pad-file-input" accept=".wav,.mp3,.ogg,.flac,audio/*" />
+            </div>
+            <div class="pad-center-strip"></div>
+            <div class="pad-bottom">
+              <span class="pad-number">4</span>
+              <span class="pad-sample-label">Cross-Stick</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Save User Kit Modal -->
+  <div class="modal-backdrop" id="save-kit-modal" hidden>
+    <div class="glass-panel modal-card" role="dialog" aria-modal="true" aria-labelledby="save-kit-title">
+      <div class="modal-header">
+        <h2 id="save-kit-title">Save User Kit</h2>
+        <button type="button" class="modal-close" id="btn-close-save-modal" aria-label="Close">×</button>
+      </div>
+      <p class="modal-desc">
+        Saves all 16 pad assignments, custom imported samples, mute/solo states, BPM, and time signature.
+      </p>
+      <label class="modal-field-label" for="user-kit-name-input">Kit Name</label>
+      <input
+        type="text"
+        id="user-kit-name-input"
+        class="modal-text-input"
+        maxlength="40"
+        placeholder="e.g., Bhargav Custom 808 Kit"
+      />
+      <div class="modal-actions">
+        <button type="button" class="hw-btn" id="btn-export-kit-json" title="Download kit preset as JSON">
+          Export JSON
+        </button>
+        <button type="button" class="hw-btn is-active" id="btn-confirm-save-kit">
+          Save User Kit
+        </button>
+      </div>
+    </div>
+  </div>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5f89ef88a9d3b17',t:'MTc5NTUyNTQ4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5f89ef88a9d3b17',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

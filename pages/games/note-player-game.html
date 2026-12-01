@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Neon Glass 24-Key Piano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/games/note-player-game.css">
+  <!-- GSAP, Tone.js MIDI Parser & Tone.js Synth -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/build/Midi.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.min.js"></script>
+</head>
+<body>
+  <!-- Vibrant Animated Background Orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <main class="glass-panel">
+    <header class="game-header">
+      <div class="title-group">
+        <h1>Note Player</h1>
+        <p class="subtitle">Track: <strong id="song-title">Mary Had a Little Lamb (8 Bars)</strong></p>
+      </div>
+
+      <!-- Song Selector -->
+      <div class="song-selector" id="song-selector">
+        <div class="song-dropdown-wrapper">
+          <label for="song-select" class="visually-hidden">Select Song</label>
+          <select id="song-select" class="song-dropdown" aria-label="Select a song to play">
+            <option value="">Select a song...</option>
+            <!-- Populated from game.json -->
+          </select>
+          <span class="dropdown-arrow" aria-hidden="true">▼</span>
+        </div>
+        <div class="song-meta" id="song-meta" aria-live="polite"></div>
+      </div>
+
+      <!-- MIDI File Loader, MIDI Status & Notation Toggle -->
+      <div class="header-controls">
+        <div class="midi-loader">
+          <label for="midi-upload" class="btn btn-glass">
+            <span>🎹 Load MIDI</span>
+          </label>
+          <input type="file" id="midi-upload" accept=".mid,.midi" hidden>
+        </div>
+        <div class="midi-status">
+          <button type="button" id="midi-status-btn" class="btn btn-glass" aria-label="MIDI connection status" title="No MIDI devices connected">
+            <span id="midi-icon">🎹</span>
+            <span id="midi-label">No MIDI devices</span>
+          </button>
+        </div>
+        <div class="notation-toggle">
+          <button type="button" id="notation-btn" class="btn btn-glass" aria-label="Switch notation system" title="Toggle Western/Carnatic notation">
+            <span id="notation-icon">🎵</span>
+            <span id="notation-label">Western</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Glass HUD -->
+    <section class="hud">
+      <div class="hud-card">
+        <span class="hud-label">BAR</span>
+        <span class="hud-value" id="chunk-display">1 / 4</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="score">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">STREAK</span>
+        <span class="hud-value" id="streak">0</span>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <button type="button" id="start-btn" class="btn btn-primary">▶ Start Song</button>
+      <button type="button" id="replay-btn" class="btn btn-secondary" disabled>↺ Replay Bar</button>
+      <button type="button" id="freeplay-btn" class="btn btn-glass">Free Play: OFF</button>
+    </section>
+
+    <!-- Mobile Octave Switcher (Visible on Mobile/Tablet) -->
+    <div class="mobile-octave-bar">
+      <button type="button" class="octave-tab active" data-target="4">Octave 4</button>
+      <button type="button" class="octave-tab" data-target="5">Octave 5</button>
+      <button type="button" class="octave-tab" data-target="all">Fit All 24</button>
+    </div>
+
+    <!-- 24-Key Piano -->
+    <div class="piano-chassis">
+      <div class="piano-scroll" id="piano-scroll">
+        <div id="piano" class="piano"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/games/note-player-game.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a601cc601ea7f357',t:'MTc5NTYyMTcxMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a601cc601ea7f357',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
