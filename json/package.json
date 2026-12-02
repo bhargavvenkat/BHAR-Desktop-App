@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "playwright-core": "^1.65.1",
-    "puppeteer": "^24.43.1"
-  }
-}

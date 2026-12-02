@@ -1,11 +1,53 @@
 use serde::{Deserialize, Serialize};
 use std::fs;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .on_permission_request(|_webview, kind| {
+            use tauri::webview::{PermissionKind, PermissionResponse};
+            match kind {
+                PermissionKind::Microphone | PermissionKind::Camera => PermissionResponse::Allow,
+                _ => PermissionResponse::Default,
+            }
+        })
+        .setup(|app| {
+            let mut builder = WebviewWindowBuilder::new(
+                app,
+                "main",
+                WebviewUrl::App("index.html".into()),
+            )
+            .title("BHAR — Music Research")
+            .inner_size(1280.0, 800.0)
+            .min_inner_size(360.0, 500.0)
+            .resizable(true)
+            .center();
+
+            #[cfg(target_os = "macos")]
+            {
+                builder = builder.with_webview_configuration(macos_webview_config());
+            }
+
+            #[allow(unused_variables)]
+            let window = builder.build()?;
+
+            // WebKitGTK disables getUserMedia unless media streams are turned on
+            // in its settings. Tauri's permission handler alone is not enough.
+            #[cfg(target_os = "linux")]
+            {
+                use webkit2gtk::{SettingsExt, WebViewExt};
+                window.with_webview(|webview| {
+                    if let Some(settings) = webview.inner().settings() {
+                        settings.set_enable_media_stream(true);
+                        settings.set_enable_webrtc(true);
+                    }
+                })?;
+            }
+
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             greet,
             get_app_data_dir,
@@ -15,6 +57,25 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running BHAR");
+}
+
+#[cfg(target_os = "macos")]
+fn macos_webview_config() -> objc2::rc::Retained<objc2_web_kit::WKWebViewConfiguration> {
+    use objc2::MainThreadMarker;
+    use objc2_foundation::{ns_string, NSNumber, NSObjectNSKeyValueCoding};
+    use objc2_web_kit::WKWebViewConfiguration;
+
+    let mtm = MainThreadMarker::new().expect("webview must be created on the main thread");
+    let config = unsafe { WKWebViewConfiguration::new(mtm) };
+
+    // WKWebView hides navigator.mediaDevices unless media capture is enabled on
+    // its configuration. This is the same private switch Safari/WKWebView uses.
+    let yes = NSNumber::numberWithBool(true);
+    unsafe {
+        config.setValue_forKey(Some(&yes), ns_string!("mediaCaptureEnabled"));
+    }
+
+    config
 }
 
 #[tauri::command]
